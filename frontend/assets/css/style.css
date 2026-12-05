@@ -238,15 +238,19 @@ input {
 }
 
 /*---------- Keyboard accessibility ----------*/
-/* Visible keyboard focus without changing the default appearance */
-:where(a, button, input, textarea):focus-visible {
-  outline: var(--focus-width) solid var(--first-color-lighter);
-  outline-offset: 3px;
+
+:is(a, button, input, textarea, select):focus-visible {
+  outline: var(--focus-width) solid var(--accent-text-color);
+  outline-offset: var(--space-0-25);
 }
+
+/*---------- Form element constraints ----------*/
 
 :where(input, textarea, button) {
   max-width: 100%;
 }
+
+/*---------- Form labels ----------*/
 
 label {
   display: block;
@@ -326,6 +330,24 @@ label {
 /*=== Hidden Sign In ===*/
 .none {
   display: none;
+}
+
+/*---------- Skip navigation ----------*/
+
+.skip-link {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--page-gutter);
+  padding: var(--space-0-75) var(--space-1);
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  transform: translateY(calc(-100% - var(--space-2)));
+  z-index: var(--z-modal);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /*=============== 08. HEADER & NAVIGATION ===============*/
@@ -532,7 +554,10 @@ label {
   padding: 8rem var(--space-1-5) 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transition-normal);
+  transition:
+    opacity var(--transition-normal),
+    visibility var(--transition-normal);
+  visibility: hidden;
 }
 
 .search-close {
@@ -577,7 +602,8 @@ label {
 /* Show search */
 .show-search {
   opacity: 1;
-  pointer-events: initial;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .show-search .search-form {
@@ -1521,29 +1547,46 @@ body.login-open {
 
 /*=============== 19. SCROLL UP ===============*/
 
+/*---------- Scroll control ----------*/
+
 .scrollup {
   position: fixed;
   right: var(--space-1);
   bottom: -20%;
-  background: var(--first-color);
+  background-color: var(--first-color);
   padding: var(--space-0-5);
   display: flex;
-  opacity: 0.9;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   z-index: var(--z-tooltip);
-  transition: var(--transition-normal);
+  transition:
+    bottom var(--transition-normal),
+    opacity var(--transition-normal),
+    visibility var(--transition-normal);
 }
+
+/*---------- Scroll icon ----------*/
 
 .scrollup-icon {
   color: var(--white-color);
 }
 
-.scrollup:hover {
+/*---------- Interactive states ----------*/
+
+.scrollup:hover,
+.scrollup:focus-visible {
   background-color: var(--first-color-second);
   opacity: 1;
 }
 
+/*---------- Visible state ----------*/
+
 .show-scroll {
   bottom: var(--space-5);
+  opacity: 0.9;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /*=============== 20. SCROLLBAR ===============*/
