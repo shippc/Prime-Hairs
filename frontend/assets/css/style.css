@@ -114,21 +114,9 @@
 
 @import url("components/scroll-up.css");
 
-/*=============== 20. SCROLLBAR ===============*/
+/*=============== 19. SCROLLBAR ===============*/
 
-::-webkit-scrollbar {
-  width: 0.6rem;
-  background-color: var(--scroll-bar-color);
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--scroll-thumb-color);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--text-color-light);
-  transition: 0.6s;
-}
+@import url("components/scrollbar.css");
 
 /*=============== 21. PRELOADER ===============*/
 
