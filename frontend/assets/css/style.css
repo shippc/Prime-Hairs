@@ -118,84 +118,9 @@
 
 @import url("components/scrollbar.css");
 
-/*=============== 21. PRELOADER ===============*/
+/*=============== 20. PRELOADER ===============*/
 
-/*---------- Loading overlay ----------*/
-
-.preloader {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background-color: var(--body-color);
-  z-index: var(--z-preloader);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity var(--transition-normal),
-    visibility var(--transition-normal);
-}
-
-/*---------- Loading state ----------*/
-
-.is-loading .preloader {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-/*---------- Loading content ----------*/
-
-.preloader-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  text-align: center;
-}
-
-/*---------- Spinner ----------*/
-
-.loader {
-  width: var(--space-3-5);
-  height: var(--space-3-5);
-  border: var(--space-0-25) solid var(--border-color);
-  border-top-color: var(--first-color);
-  border-radius: 50%;
-}
-
-.is-loading .loader {
-  animation: spin 0.8s linear infinite;
-}
-
-/*---------- Brand and typography ----------*/
-
-.preloader-brand {
-  color: var(--title-color);
-  font-family: var(--body-font);
-  font-size: var(--h2-font-size);
-  font-weight: var(--font-semi-bold);
-}
-
-.preloader-text {
-  color: var(--text-color);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-regular);
-}
-
-/*---------- Spinner animation ----------*/
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
+@import url("components/preloader.css");
 
 /*=============== 22. SIGN IN & SIGN UP PAGE ===============*/
 
