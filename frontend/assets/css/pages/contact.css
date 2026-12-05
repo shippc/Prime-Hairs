@@ -1,0 +1,127 @@
+/*=============== 16. CONTACT ===============*/
+
+/*---------- Section layout ----------*/
+
+.contact-container {
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--container-color);
+  gap: 0;
+  overflow: var(--img-hidden);
+}
+
+/*---------- Contact content ----------*/
+
+.contact-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-2-5) var(--space-1-5);
+}
+
+.contact-subtitle {
+  display: block;
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--mb-1);
+}
+
+.contact-title {
+  color: var(--title-color);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: var(--font-semi-bold);
+  line-height: 1.2;
+  margin-bottom: var(--mb-1-25);
+}
+
+.contact-description {
+  max-width: 340px;
+  color: var(--text-color);
+  font-size: var(--normal-font-size);
+  line-height: 1.65;
+  margin-bottom: var(--mb-2);
+}
+
+/*---------- Appointment button ----------*/
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-0-75);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-1-5);
+  color: var(--white-color);
+  background-color: var(--first-color);
+  font-weight: var(--font-semi-bold);
+  transition:
+    background-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.contact-button i {
+  font-size: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
+.contact-button:hover,
+.contact-button:focus-visible {
+  background-color: var(--first-color-second);
+  box-shadow: var(--shadow-button);
+}
+
+/*---------- Social media ----------*/
+
+.contact-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: var(--space-2);
+}
+
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--title-color);
+  font-size: var(--icon-size-md);
+  transition:
+    color var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.contact-social-link:hover,
+.contact-social-link:focus-visible {
+  color: var(--accent-text-color);
+  transform: translateY(-3px);
+}
+
+/*---------- Contact image ----------*/
+
+.contact-image {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: var(--img-hidden);
+}
+
+.contact-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--img-transition) ease;
+}
+
+.contact-image:hover .contact-img {
+  transform: var(--img-scale);
+}
