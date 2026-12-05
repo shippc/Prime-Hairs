@@ -1,0 +1,441 @@
+/*=============== 21. SIGN IN & SIGN UP PAGE ===============*/
+
+/*---------- Page layout ----------*/
+
+.sign-in-up {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--header-height) + var(--space-2)) var(--page-gutter)
+    var(--space-2);
+}
+
+.sign-in-up-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-1-5);
+}
+
+.sign-in-up-img {
+  justify-self: center;
+}
+
+.sign-in-up-img img {
+  width: 310px;
+  margin-top: var(--space-1-5);
+  padding-top: 3.75rem;
+}
+
+.sign-in-up-forms {
+  position: relative;
+  width: min(100%, 400px);
+  min-width: 0;
+}
+
+/*---------- Authentication panels ----------*/
+
+.sign-in,
+.sign-up {
+  position: relative;
+  width: 100%;
+  padding: var(--space-2) var(--space-1);
+  background-color: var(--container-color);
+  color: var(--text-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-auth);
+  animation: animate-login var(--transition-normal);
+}
+
+@keyframes animate-login {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(0.98);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*---------- Fields and headings ----------*/
+
+.title-sign-in,
+.title-sign-up {
+  color: var(--title-color);
+  font-size: var(--h1-font-size);
+  margin-bottom: var(--mb-0-5);
+}
+
+.sign-in-up-box {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-0-5);
+  padding: var(--space-1);
+  background-color: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.sign-in-up-box:focus-within {
+  border-color: var(--accent-text-color);
+  box-shadow: var(--shadow-focus);
+}
+
+.sign-in-icon {
+  font-size: var(--icon-size-sm);
+  color: var(--accent-text-color);
+}
+
+.sign-in-up-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--title-color);
+  caret-color: var(--accent-text-color);
+  font-family: var(--body-font);
+  font-size: var(--input-font-size);
+  font-weight: var(--font-regular);
+}
+
+.sign-in-up-input::placeholder {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+/*---------- Actions ----------*/
+
+.sign-in-forgot {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-top: var(--space-0-5);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--accent-text-color);
+}
+
+.sign-in-button {
+  display: block;
+  width: 100%;
+  padding: var(--space-1);
+  margin: var(--space-2) 0;
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  text-align: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+.sign-in-button:hover:not(:disabled) {
+  background-color: var(--first-color-second);
+}
+
+.sign-in-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sign-in-account,
+.sign-up-account {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+}
+
+.sign-in-now,
+.sign-up-now {
+  background-color: transparent;
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+.sign-in-now:hover,
+.sign-up-now:hover,
+.sign-in-forgot:hover {
+  text-decoration: underline;
+}
+
+/*---------- Authentication descriptions ----------*/
+
+.auth-description {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  margin-bottom: var(--space-1-5);
+}
+
+/*---------- Authentication labels ----------*/
+
+.auth-label {
+  display: block;
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  text-align: left;
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-0-5);
+}
+
+.auth-label + .sign-in-up-box {
+  margin-top: 0;
+}
+
+/*---------- Authentication notice ----------*/
+
+.auth-notice {
+  margin-top: var(--space-1);
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  text-align: center;
+}
+
+/*---------- Profile completion page ----------*/
+
+.profile-page .form-container {
+  width: min(calc(100% - 2 * var(--page-gutter)), 960px);
+  margin: 0 auto;
+  padding: calc(var(--header-height) + var(--space-2)) 0 var(--space-3);
+}
+
+.profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+}
+
+.profile-back:hover,
+.profile-skip:hover {
+  text-decoration: underline;
+}
+
+.profile-header {
+  margin: var(--space-2) 0;
+}
+
+.profile-eyebrow {
+  color: var(--accent-text-color);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.1em;
+}
+
+.profile-page .form-title {
+  color: var(--title-color);
+  font-size: var(--big-font-size);
+  text-align: left;
+  margin: var(--space-0-5) 0;
+}
+
+.profile-header p,
+.profile-section-header p {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.6;
+}
+
+.profile-page .profile-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-1-25);
+  background-color: var(--container-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-auth);
+}
+
+.profile-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-0-5);
+  padding: var(--space-0-75);
+  margin-bottom: var(--space-2);
+  background-color: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
+}
+
+.profile-notice i {
+  flex-shrink: 0;
+  font-size: var(--icon-size-sm);
+  color: var(--accent-text-color);
+}
+
+.profile-fields {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-section + .profile-section {
+  border-top: var(--border-width) solid var(--border-color);
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-0-75);
+  margin-bottom: var(--space-1-5);
+}
+
+.profile-section-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--space-2-5);
+  height: var(--space-2-5);
+  background-color: var(--body-color);
+  color: var(--accent-text-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--icon-size-sm);
+}
+
+.profile-page .form-section-title {
+  margin: 0 0 var(--space-0-25);
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+}
+
+.profile-page .grid-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1-25);
+  margin: 0;
+}
+
+.profile-page .grid-item {
+  min-width: 0;
+}
+
+.profile-page .grid-item label {
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  margin-bottom: var(--space-0-5);
+}
+
+.profile-page .form-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--space-3);
+  padding: var(--space-0-75);
+  background-color: var(--body-color);
+  color: var(--title-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--body-font);
+  font-size: var(--input-font-size);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.profile-page .form-input::placeholder {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+.profile-page .form-input:focus {
+  border-color: var(--accent-text-color);
+  box-shadow: var(--shadow-focus);
+}
+
+.profile-page .form-input option {
+  color: var(--title-color);
+  background-color: var(--body-color);
+}
+
+.profile-page .form-input[type="date"] {
+  color-scheme: light;
+}
+
+html.dark-theme .profile-page .form-input[type="date"] {
+  color-scheme: dark;
+}
+
+.profile-span-full {
+  grid-column: 1 / -1;
+}
+
+.profile-page .buttons {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding-top: var(--space-1-5);
+  margin-top: var(--space-2);
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.profile-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-3);
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  text-align: center;
+}
+
+.profile-page .form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0-5);
+  min-height: var(--space-3);
+  padding: var(--space-0-75) var(--space-1-5);
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.profile-page .form-submit:hover:not(:disabled) {
+  background-color: var(--first-color-second);
+}
+
+.profile-page .form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-feedback {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.6;
+  margin-top: var(--space-1);
+}
+
+.profile-feedback:empty {
+  display: none;
+}
