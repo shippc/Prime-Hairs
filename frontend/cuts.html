@@ -1,115 +1,383 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- ===== BOX ICONS ===== -->
-    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/user.css">
-    <title>Prime Hairs</title>
-</head>
-
-<body id="body-user">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cortes | Prime Hairs</title>
+    <!-- Theme initialization -->
+    <script>
+      (() => {
+        try {
+          const theme =
+            localStorage.getItem("prime-hairs-theme") ||
+            localStorage.getItem("selected-theme") ||
+            "light";
+          document.documentElement.classList.toggle(
+            "dark-theme",
+            theme === "dark",
+          );
+        } catch (error) {
+          console.warn("Não foi possível recuperar o tema.", error);
+        }
+      })();
+      document.documentElement.classList.add("is-loading");
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("is-loading");
+      }, 3000);
+    </script>
+    <!-- Remix Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css"
+    />
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="admin-page cuts-page" id="body-user">
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+    <!-- Administrative header -->
     <header class="header-user" id="header-user">
-        <div class="header-toggle-user">
-            <i class="bx bx-menu" id="header-toggle-user"></i>
-        </div>
-        <div class="header-img-user">
-            <img src="assets/img/user-img-perfil.jpg" alt="this image was not found">
-        </div>
+      <div class="product-header-start">
+        <button
+          type="button"
+          class="product-icon-button header-toggle-user"
+          id="header-toggle-user"
+          aria-controls="nav-bar"
+          aria-expanded="false"
+          aria-label="Abrir menu lateral"
+        >
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+        <span class="product-breadcrumb">Área administrativa / Cortes</span>
+        <span class="product-mobile-brand">Prime Hairs</span>
+      </div>
+      <div class="product-header-actions">
+        <button
+          type="button"
+          class="nav-theme change-theme product-icon-button"
+          id="theme-button"
+          aria-label="Alternar tema"
+          aria-pressed="false"
+        >
+          <i class="ri-moon-line" aria-hidden="true"></i>
+        </button>
+        <span class="product-avatar" aria-hidden="true"
+          ><i class="ri-user-line"></i
+        ></span>
+      </div>
     </header>
-    <div class="l-navbar" id="nav-bar">
-        <nav class="nav-user">
-            <div>
-                <a href="#" class="nav-logo-user">
-                    <i class="bx bx-layer nav-logo-icon-user"></i>
-                    <span class="nav-logo-name-user">Prime Hairs</span>
-                </a>
-                <div class="nav-list-user">
-                    <a href="cashback.html" class="nav-link-user">
-                        <i class="bx bx-dollar nav-icon-user"></i>
-                        <span class="nav-name-user">Cashback</span>
-                    </a>
-                    <a href="config.html" class="nav-link-user">
-                        <i class="bx bx-cog nav-icon-user"></i>
-                        <span class="nav-name-user">Configurações</span>
-                    </a>
-                    <a href="cuts.html" class="nav-link-user active">
-                        <i class="bx bx-face nav-icon-user"></i>
-                        <span class="nav-name-user">Estilos</span>
-                    </a>                    
-                    <a href="feedback.html" class="nav-link-user">
-                        <i class="bx bx-star nav-icon-user"></i>
-                        <span class="nav-name-user">Feedbacks</span>
-                    </a>
-                    <a href="history.html" class="nav-link-user">
-                        <i class="bx bx-history nav-icon-user"></i>
-                        <span class="nav-name-user">Histórico</span>
-                    </a>
-                    <a href="produts.html" class="nav-link-user">
-                        <i class="bx bx-package nav-icon-user"></i>
-                        <span class="nav-name-user">Produtos</span>
-                    </a>
-                    <a href="services.html" class="nav-link-user">
-                        <i class="bx bx-cut nav-icon-user"></i>
-                        <span class="nav-name-user">Serviços</span>
-                    </a>
+    <!-- Administrative navigation -->
+    <aside class="l-navbar" id="nav-bar" aria-label="Área administrativa">
+      <nav class="nav-user" aria-label="Menu administrativo">
+        <div class="product-sidebar-top">
+          <a
+            href="index.html"
+            class="nav-logo-user"
+            aria-label="Prime Hairs — página inicial"
+            title="Prime Hairs"
+          >
+            <i class="ri-stack-line nav-logo-icon-user" aria-hidden="true"></i>
+            <span class="nav-logo-name-user">Prime Hairs</span>
+          </a>
+          <button
+            type="button"
+            class="product-icon-button product-sidebar-close"
+            id="product-sidebar-close"
+            aria-label="Fechar menu lateral"
+          >
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="nav-list-user">
+          <a
+            href="cashback.html"
+            class="nav-link-user"
+            aria-label="Cashback"
+            title="Cashback"
+          >
+            <i class="ri-wallet-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Cashback</span>
+          </a>
+          <a
+            href="config.html"
+            class="nav-link-user"
+            aria-label="Configurações"
+            title="Configurações"
+          >
+            <i class="ri-settings-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Configurações</span>
+          </a>
+          <a
+            href="cuts.html"
+            class="nav-link-user active"
+            aria-current="page"
+            aria-label="Cortes"
+            title="Cortes"
+          >
+            <i class="ri-scissors-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Cortes</span>
+          </a>
+          <a
+            href="feedback.html"
+            class="nav-link-user"
+            aria-label="Feedbacks"
+            title="Feedbacks"
+          >
+            <i class="ri-star-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Feedbacks</span>
+          </a>
+          <a
+            href="history.html"
+            class="nav-link-user"
+            aria-label="Histórico"
+            title="Histórico"
+          >
+            <i class="ri-history-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Histórico</span>
+          </a>
+          <a
+            href="produts.html"
+            class="nav-link-user"
+            aria-label="Produtos"
+            title="Produtos"
+          >
+            <i class="ri-box-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Produtos</span>
+          </a>
+          <a
+            href="services.html"
+            class="nav-link-user"
+            aria-label="Serviços"
+            title="Serviços"
+          >
+            <i
+              class="ri-calendar-check-line nav-icon-user"
+              aria-hidden="true"
+            ></i>
+            <span class="nav-name-user">Serviços</span>
+          </a>
+        </div>
+        <a
+          href="index.html"
+          class="nav-link-user product-exit"
+          aria-label="Voltar ao site"
+          title="Voltar ao site"
+        >
+          <i class="ri-arrow-left-line nav-icon-user" aria-hidden="true"></i>
+          <span class="nav-name-user">Voltar ao site</span>
+        </a>
+      </nav>
+    </aside>
+    <button
+      type="button"
+      class="product-sidebar-overlay"
+      id="product-sidebar-overlay"
+      aria-label="Fechar menu lateral"
+      tabindex="-1"
+      hidden
+    ></button>
+    <!-- Cut management -->
+    <main class="product-main" id="main-content" tabindex="-1">
+      <div class="product-page-heading">
+        <span class="product-eyebrow">CATÁLOGO</span>
+        <h1>
+          <span class="product-heading-desktop">Gerenciamento de cortes</span
+          ><span class="product-heading-mobile">Cortes</span>
+        </h1>
+        <p>Cadastre e organize os estilos do salão.</p>
+      </div>
+      <nav class="cuts-navigation" aria-label="Funções de cortes">
+        <button
+          type="button"
+          class="product-action"
+          id="cuts-register"
+          aria-controls="cuts-registration"
+          aria-pressed="true"
+          disabled
+        >
+          <i class="ri-scissors-line" aria-hidden="true"></i> Cadastro
+        </button>
+        <button
+          type="button"
+          class="product-action"
+          id="cuts-list-button"
+          aria-controls="cuts-list-view"
+          aria-pressed="false"
+          disabled
+        >
+          <i class="ri-list-unordered" aria-hidden="true"></i> Listagem
+        </button>
+      </nav>
+      <p class="product-notice">
+        <i class="ri-information-line" aria-hidden="true"></i> Modo
+        demonstração. Os registros são descartados ao atualizar a página.
+      </p>
+      <p
+        id="cuts-feedback"
+        class="product-message cuts-feedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <section id="cuts-registration" aria-labelledby="cuts-form-title">
+        <form
+          class="form product-form cuts-form"
+          id="cuts-form"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <fieldset class="product-fields" id="cuts-fields" disabled>
+            <legend class="product-sr-only">Dados do corte</legend>
+            <div class="product-panel cuts-panel">
+              <header class="product-section-heading">
+                <i class="ri-scissors-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="cuts-form-title">Informações do corte</h2>
+                  <p>Informe os dados básicos do estilo.</p>
                 </div>
+              </header>
+              <div class="grid-form product-grid cuts-info-grid">
+                <div class="grid-item product-field cuts-full">
+                  <label for="nome_estilo">Nome do corte *</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="nome_estilo"
+                    name="nome_estilo"
+                    placeholder="Ex.: Degradê baixo"
+                    maxlength="120"
+                    required
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="media_tempo_gasto">Tempo médio (min) *</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="media_tempo_gasto"
+                    name="media_tempo_gasto"
+                    min="1"
+                    step="1"
+                    max="1440"
+                    inputmode="numeric"
+                    placeholder="Ex.: 40"
+                    required
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="valor_sugerido">Valor sugerido (R$) *</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="valor_sugerido"
+                    name="valor_sugerido"
+                    min="0"
+                    max="999999.99"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                    required
+                  />
+                </div>
+              </div>
+              <section
+                class="cuts-gallery"
+                aria-labelledby="cuts-gallery-title"
+              >
+                <div class="cuts-gallery-heading">
+                  <div>
+                    <h3 id="cuts-gallery-title">Galeria de imagens *</h3>
+                    <p class="product-hint">
+                      A primeira imagem será a capa do corte.
+                    </p>
+                  </div>
+                  <span id="cuts-image-count" class="cuts-count" role="status"
+                    >0 / 6</span
+                  >
+                </div>
+                <div class="cuts-upload">
+                  <i class="ri-image-add-line" aria-hidden="true"></i>
+                  <label for="imagem">Adicionar imagens</label>
+                  <input
+                    type="file"
+                    class="form-input"
+                    id="imagem"
+                    name="imagem"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    aria-describedby="cuts-image-hint"
+                  />
+                  <p id="cuts-image-hint" class="product-hint">
+                    JPEG, PNG ou WebP. Até 6 imagens, 5 MB por arquivo.
+                  </p>
+                </div>
+                <p id="cuts-image-error" class="cuts-error" role="alert"></p>
+                <div
+                  class="cuts-image-grid"
+                  id="cuts-image-grid"
+                  aria-label="Imagens selecionadas"
+                ></div>
+              </section>
             </div>
-            <a href="#" class="nav-link-user">
-                <i class="bx bx-log-out nav-icon-user"></i>
-                <span class="nav-name-user">Deslogar</span>
-            </a>
-        </nav>
-    </div>
-
-    <div class="form-container">
-        <form class="form" action="#" method="post" enctype="multipart/form-data">
-            <h1 class="form-title">Styles Registration</h1>
-            <!-- Campos dos estilos -->
-            <div class="form-group grid-form-cuts">
-                <!-- Nome do Estilo -->
-                <div class="grid-item">
-                    <label for="nome_estilo">Nome do Estilo:</label>
-                    <input class="form-input" type="text" id="nome_estilo" name="nome_estilo" required>
-                </div>
-                <!-- Imagem do Estilo -->
-                <div class="grid-item">
-                    <label for="imagem">Imagem:</label>
-                    <input class="form-input" type="file" id="imagem" name="imagem" required>
-                </div>
-                <!-- Média de Tempo Gasto -->
-                <div class="grid-item">
-                    <label for="media_tempo_gasto">Média de Tempo Gasto:</label>
-                    <input class="form-input" type="text" id="media_tempo_gasto" name="media_tempo_gasto" required>
-                </div>
-                <!-- Valor Sugerido -->
-                <div class="grid-item">
-                    <label for="valor_sugerido">Valor Sugerido:</label>
-                    <input class="form-input" type="number" id="valor_sugerido" name="valor_sugerido" required>
-                </div>
-            </div>
-            <!-- Botões -->
-            <div class="form-group buttons">
-                <input class="form-submit" type="submit" value="Enviar Estilo">
-                <input class="form-submit" type="submit" value="Listar Estilos">
-            </div>
+          </fieldset>
+          <div class="product-footer-actions cuts-footer">
+            <button
+              type="reset"
+              class="product-action"
+              id="cuts-reset"
+              disabled
+            >
+              Limpar
+            </button>
+            <button
+              type="submit"
+              class="product-action product-primary"
+              id="cuts-save"
+              disabled
+            >
+              <i class="ri-save-line" aria-hidden="true"></i> Gravar corte
+            </button>
+          </div>
         </form>
-    </div>
-
-
-
-
-    <!-- PRE LOADER -->
-    <div id="preloader" class="preloader">
+      </section>
+      <!-- Local demonstration list -->
+      <section id="cuts-list-view" aria-labelledby="cuts-list-title" hidden>
+        <div class="cuts-list-header">
+          <div>
+            <h2 id="cuts-list-title">Cortes cadastrados</h2>
+            <p class="product-hint" id="cuts-list-count">0 cortes</p>
+          </div>
+          <button
+            type="button"
+            class="product-action product-primary"
+            id="cuts-new"
+          >
+            <i class="ri-add-line" aria-hidden="true"></i> Novo corte
+          </button>
+        </div>
+        <div class="product-field cuts-search">
+          <label for="cuts-search">Pesquisar cortes</label
+          ><input
+            type="search"
+            class="form-input"
+            id="cuts-search"
+            placeholder="Nome do corte"
+          />
+        </div>
+        <div id="cuts-list" class="cuts-list"></div>
+      </section>
+      <noscript
+        ><p>Ative o JavaScript para utilizar esta demonstração.</p></noscript
+      >
+    </main>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-content">
         <div class="loader"></div>
+        <span class="preloader-brand">Prime Hairs</span>
+        <span class="preloader-text">Carregando...</span>
+      </div>
     </div>
-
-    <!-- MAIN JS -->
-    <script src="assets/js/user.js"></script>
-</body>
-
-
+    <!-- Main script -->
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
