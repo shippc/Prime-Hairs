@@ -29,7 +29,7 @@
   21. PRELOADER
   22. SIGN IN & SIGN UP PAGE
   23. GENERAL FORMS
-  24. PRODUTS
+  24. PRODUCTS
 
   34. RESPONSIVE BREAKPOINTS
 ====================================================================*/
@@ -2276,7 +2276,7 @@ html.dark-theme .profile-page .form-input[type="date"] {
   color: var(--white-color);
 }
 
-/*=============== 24. PRODUTS ===============*/
+/*=============== 24. PRODUCTS ===============*/
 
 /*---------- Product administration page ----------*/
 .products-page {
@@ -2761,11 +2761,144 @@ html.dark-theme .products-page {
   border: 0;
 }
 
+/*---------- Product stock workspace ----------*/
+.products-page .stock-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+  margin-bottom: var(--space-1-5);
+}
+.products-page .stock-navigation [aria-pressed="true"] {
+  background: var(--first-color);
+  border-color: var(--first-color);
+  color: var(--white-color);
+}
+.products-page .stock-view[hidden],
+.products-page .stock-workspace[hidden] {
+  display: none;
+}
+.products-page .stock-workspace {
+  min-width: 0;
+}
+.products-page .stock-summary,
+.products-page .stock-card {
+  min-width: 0;
+  padding: var(--space-1);
+  background: var(--container-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-1);
+}
+.products-page .stock-summary,
+.products-page .stock-adjust-grid,
+.products-page .stock-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  align-items: start;
+}
+.products-page .stock-metric {
+  display: grid;
+  gap: var(--space-0-25);
+  min-width: 0;
+  padding: var(--space-0-75);
+  background: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.products-page .stock-metric span {
+  font-size: var(--small-font-size);
+}
+.products-page .stock-metric strong {
+  color: var(--title-color);
+  font-size: var(--h2-font-size);
+  font-variant-numeric: tabular-nums;
+}
+.products-page .stock-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.products-page .stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--small-font-size);
+}
+.products-page .stock-table th,
+.products-page .stock-table td {
+  padding: var(--space-0-75);
+  border-bottom: var(--border-width) solid var(--border-color);
+  vertical-align: top;
+}
+.products-page .stock-table th {
+  color: var(--title-color);
+  background: var(--body-color);
+  white-space: nowrap;
+}
+.products-page .stock-table td {
+  min-width: 3.5rem;
+}
+.products-page .stock-table td:first-child {
+  white-space: nowrap;
+}
+.products-page .stock-table td:nth-child(6) {
+  min-width: 11rem;
+  overflow-wrap: anywhere;
+}
+.products-page .stock-adjust-fields {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.products-page .stock-full {
+  grid-column: 1 / -1;
+}
+.products-page .stock-projection {
+  margin-top: var(--space-1-5);
+  padding-top: var(--space-1);
+  border-top: var(--border-width) solid var(--border-color);
+}
+.products-page .stock-projection h3 {
+  margin-bottom: var(--space-1);
+}
+.products-page .stock-validation,
+.products-page .stock-feedback {
+  font-size: var(--small-font-size);
+  margin-block: var(--space-0-75);
+  overflow-wrap: anywhere;
+}
+.products-page .stock-validation:empty,
+.products-page .stock-feedback:empty {
+  display: none;
+}
+.products-page .stock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-0-5);
+  margin-top: var(--space-1);
+}
+.products-page .stock-workspace select {
+  color-scheme: light;
+}
+html.dark-theme .products-page .stock-workspace select {
+  color-scheme: dark;
+}
+
 /*=============== 34. RESPONSIVE BREAKPOINTS ===============*/
 
 /* Medium phones and small tablets */
 
 @media screen and (min-width: 568px) {
+  /*---------- Product stock workspace ----------*/
+  .products-page .stock-adjust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .products-page .stock-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /*---------- Search ----------*/
 
   .search {
@@ -2867,6 +3000,14 @@ html.dark-theme .products-page {
 /* Tablets and small landscape layouts */
 
 @media screen and (min-width: 768px) {
+  /*---------- Product stock workspace ----------*/
+  .products-page .stock-summary {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+  .products-page .stock-card {
+    padding: var(--space-1-5);
+  }
+
   /*---------- Design tokens ----------*/
 
   :root {

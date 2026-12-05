@@ -180,459 +180,722 @@
       <div class="product-page-heading">
         <div>
           <span class="product-eyebrow">CATÁLOGO</span>
-          <h1>Cadastro de produtos</h1>
-          <p>Organize as informações comerciais, de estoque e fiscais.</p>
+          <h1>Gerenciamento de produtos</h1>
+          <p>Cadastre produtos e acompanhe as movimentações de estoque.</p>
         </div>
       </div>
-      <div
-        class="product-toolbar"
-        role="group"
-        aria-label="Operações de produtos"
-      >
+      <!-- Product workspace navigation -->
+      <nav class="stock-navigation" aria-label="Funções de produtos">
         <button
           type="button"
-          class="product-action product-primary"
-          id="product-new"
+          class="product-action"
+          data-stock-view="registration"
+          aria-controls="stock-registration"
+          aria-pressed="true"
           disabled
         >
-          <i class="ri-add-line" aria-hidden="true"></i> Incluir
+          <i class="ri-box-3-line" aria-hidden="true"></i> Cadastro
         </button>
-        <button type="button" class="product-action" disabled>
-          <i class="ri-search-line" aria-hidden="true"></i> Pesquisar
+        <button
+          type="button"
+          class="product-action"
+          data-stock-view="entries"
+          aria-controls="stock-entries"
+          aria-pressed="false"
+          disabled
+        >
+          <i class="ri-arrow-down-line" aria-hidden="true"></i> Entradas
         </button>
-        <button type="button" class="product-action" disabled>
-          <i class="ri-list-unordered" aria-hidden="true"></i> Listar
+        <button
+          type="button"
+          class="product-action"
+          data-stock-view="exits"
+          aria-controls="stock-exits"
+          aria-pressed="false"
+          disabled
+        >
+          <i class="ri-arrow-up-line" aria-hidden="true"></i> Saídas
         </button>
-        <button type="button" class="product-action" disabled>
-          <i class="ri-pencil-line" aria-hidden="true"></i> Alterar
+        <button
+          type="button"
+          class="product-action"
+          data-stock-view="adjustment"
+          aria-controls="stock-adjustment"
+          aria-pressed="false"
+          disabled
+        >
+          <i class="ri-equalizer-line" aria-hidden="true"></i> Ajuste de estoque
         </button>
-        <button type="button" class="product-action" disabled>
-          <i class="ri-delete-bin-line" aria-hidden="true"></i> Excluir
-        </button>
-      </div>
-      <p class="product-notice" id="product-prototype-notice">
-        <i class="ri-information-line" aria-hidden="true"></i> Protótipo
-        front-end. Nenhum produto será gravado. Operações de consulta e
-        alteração aguardam a API.
-      </p>
-      <form
-        class="form product-form"
-        id="product-form"
-        method="post"
-        enctype="multipart/form-data"
-        aria-describedby="product-prototype-notice"
+      </nav>
+      <section
+        id="stock-registration"
+        class="stock-view"
+        aria-label="Cadastro de produtos"
       >
-        <fieldset class="product-fields" id="product-fields" disabled>
-          <legend class="product-sr-only">Dados do produto</legend>
-          <!-- Product tabs -->
-          <div
-            class="product-tabs"
-            role="tablist"
-            aria-label="Informações do produto"
-          >
-            <button
-              type="button"
-              class="product-tab"
-              id="product-tab-general"
-              role="tab"
-              aria-controls="product-panel-general"
-              aria-selected="true"
-              tabindex="0"
-            >
-              <i class="ri-box-3-line" aria-hidden="true"></i><span>Geral</span>
-            </button>
-            <button
-              type="button"
-              class="product-tab"
-              id="product-tab-commercial"
-              role="tab"
-              aria-controls="product-panel-commercial"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              <i class="ri-price-tag-3-line" aria-hidden="true"></i
-              ><span>Comercial</span>
-            </button>
-            <button
-              type="button"
-              class="product-tab"
-              id="product-tab-stock"
-              role="tab"
-              aria-controls="product-panel-stock"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              <i class="ri-stack-line" aria-hidden="true"></i
-              ><span>Estoque</span>
-            </button>
-            <button
-              type="button"
-              class="product-tab"
-              id="product-tab-fiscal"
-              role="tab"
-              aria-controls="product-panel-fiscal"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              <i class="ri-file-list-3-line" aria-hidden="true"></i
-              ><span>Fiscal</span>
-            </button>
-            <button
-              type="button"
-              class="product-tab"
-              id="product-tab-extra"
-              role="tab"
-              aria-controls="product-panel-extra"
-              aria-selected="false"
-              tabindex="-1"
-            >
-              <i class="ri-image-line" aria-hidden="true"></i
-              ><span>Complementar</span>
-            </button>
-          </div>
-          <section
-            class="product-panel"
-            id="product-panel-general"
-            role="tabpanel"
-            aria-labelledby="product-tab-general"
-          >
-            <div class="product-section-heading">
-              <i class="ri-box-3-line" aria-hidden="true"></i>
-              <div>
-                <h2 id="product-identification">Identificação</h2>
-                <p>Identifique o item no catálogo.</p>
-              </div>
-            </div>
-            <div class="grid-form product-grid">
-              <div class="grid-item product-field">
-                <label for="codigo">Código</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="codigo"
-                  name="codigo"
-                  placeholder="Gerado pelo sistema"
-                  disabled
-                />
-              </div>
-              <div class="grid-item product-field product-field-full">
-                <label for="descricao">Descrição *</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="descricao"
-                  name="descricao"
-                  placeholder="Ex.: Shampoo hidratante 300 ml"
-                  required
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="marca">Marca *</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="marca"
-                  name="marca"
-                  placeholder="Marca do produto"
-                  required
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="linha">Linha</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="linha"
-                  name="linha"
-                  placeholder="Linha ou coleção"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="codigo_barras">Código de barras</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="codigo_barras"
-                  name="codigo_barras"
-                  placeholder="Informe o código"
-                />
-              </div>
-            </div>
-          </section>
-          <section
-            class="product-panel"
-            id="product-panel-commercial"
-            role="tabpanel"
-            aria-labelledby="product-tab-commercial"
-            hidden
-          >
-            <div class="product-section-heading">
-              <i class="ri-price-tag-3-line" aria-hidden="true"></i>
-              <div>
-                <h2 id="product-commercial">Informações comerciais</h2>
-                <p>Valores e informações de compra.</p>
-              </div>
-            </div>
-            <div class="grid-form product-grid">
-              <div class="grid-item product-field">
-                <label for="preco">Preço de venda (R$) *</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="preco"
-                  name="preco"
-                  min="0"
-                  step="0.01"
-                  inputmode="decimal"
-                  placeholder="0,00"
-                  required
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="preco_custo">Preço de custo (R$)</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="preco_custo"
-                  name="preco_custo"
-                  min="0"
-                  step="0.01"
-                  inputmode="decimal"
-                  placeholder="0,00"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="data_ultima_compra">Data da última compra</label>
-                <input
-                  class="form-input"
-                  type="date"
-                  id="data_ultima_compra"
-                  name="data_ultima_compra"
-                />
-              </div>
-            </div>
-          </section>
-          <section
-            class="product-panel"
-            id="product-panel-stock"
-            role="tabpanel"
-            aria-labelledby="product-tab-stock"
-            hidden
-          >
-            <div class="product-section-heading">
-              <i class="ri-stack-line" aria-hidden="true"></i>
-              <div>
-                <h2 id="product-stock">Controle de estoque</h2>
-                <p>Parâmetros de estoque e validade.</p>
-              </div>
-            </div>
-            <div class="grid-form product-grid">
-              <div class="grid-item product-field">
-                <label for="saldo_estoque">Saldo em estoque</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="saldo_estoque"
-                  name="saldo_estoque"
-                  min="0"
-                  step="1"
-                  inputmode="numeric"
-                  placeholder="0"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="estoque_minimo">Estoque mínimo</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="estoque_minimo"
-                  name="estoque_minimo"
-                  min="0"
-                  step="1"
-                  inputmode="numeric"
-                  placeholder="0"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="estoque_maximo">Estoque máximo</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="estoque_maximo"
-                  name="estoque_maximo"
-                  min="0"
-                  step="1"
-                  inputmode="numeric"
-                  placeholder="0"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="data_validade">Data de validade</label>
-                <input
-                  class="form-input"
-                  type="date"
-                  id="data_validade"
-                  name="data_validade"
-                />
-              </div>
-            </div>
-          </section>
-          <section
-            class="product-panel"
-            id="product-panel-fiscal"
-            role="tabpanel"
-            aria-labelledby="product-tab-fiscal"
-            hidden
-          >
-            <div class="product-section-heading">
-              <i class="ri-file-list-3-line" aria-hidden="true"></i>
-              <div>
-                <h2 id="product-fiscal">Informações fiscais</h2>
-                <p>
-                  Campos provisórios; as regras fiscais serão definidas na
-                  integração.
-                </p>
-              </div>
-            </div>
-            <div class="grid-form product-grid">
-              <div class="grid-item product-field">
-                <label for="ncm">NCM</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="ncm"
-                  name="ncm"
-                  inputmode="numeric"
-                  placeholder="Código NCM"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="icms">ICMS (%)</label>
-                <input
-                  class="form-input"
-                  type="number"
-                  id="icms"
-                  name="icms"
-                  min="0"
-                  max="100"
-                  step="0.01"
-                  inputmode="decimal"
-                  placeholder="0,00"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="cst">CST</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="cst"
-                  name="cst"
-                  placeholder="Código CST"
-                />
-              </div>
-              <div class="grid-item product-field">
-                <label for="csosn">CSOSN</label>
-                <input
-                  class="form-input"
-                  type="text"
-                  id="csosn"
-                  name="csosn"
-                  placeholder="Código CSOSN"
-                />
-              </div>
-            </div>
-          </section>
-          <section
-            class="product-panel"
-            id="product-panel-extra"
-            role="tabpanel"
-            aria-labelledby="product-tab-extra"
-            hidden
-          >
-            <div class="product-section-heading">
-              <i class="ri-image-line" aria-hidden="true"></i>
-              <div>
-                <h2 id="product-information">Informações do produto</h2>
-                <p>Adicione uma imagem e as características do item.</p>
-              </div>
-            </div>
-            <div class="grid-form product-grid">
-              <div class="grid-item product-field product-field-full">
-                <label for="imagem">Imagem</label>
-                <div
-                  class="product-image-preview"
-                  id="product-image-preview"
-                  hidden
-                >
-                  <img id="product-image" alt="Prévia da imagem selecionada" />
-                </div>
-                <input
-                  class="form-input"
-                  type="file"
-                  id="imagem"
-                  name="imagem"
-                  accept="image/jpeg,image/png,image/webp"
-                  aria-describedby="product-image-hint"
-                />
-                <small class="product-hint" id="product-image-hint"
-                  >JPEG, PNG ou WebP. Até 5 MB para a prévia local.</small
-                >
-              </div>
-              <div class="grid-item product-field product-field-full">
-                <label for="ficha_tecnica">Ficha técnica</label>
-                <textarea
-                  class="form-input"
-                  id="ficha_tecnica"
-                  name="ficha_tecnica"
-                  rows="5"
-                  placeholder="Composição, volume, características e modo de uso"
-                ></textarea>
-              </div>
-            </div>
-          </section>
-        </fieldset>
-        <p class="product-hint">
-          * Campos obrigatórios para a validação local.
-        </p>
-        <div class="product-footer-actions">
+        <div
+          class="product-toolbar"
+          role="group"
+          aria-label="Operações de produtos"
+        >
           <button
-            type="reset"
-            class="product-action"
-            id="product-reset"
+            type="button"
+            class="product-action product-primary"
+            id="product-new"
             disabled
           >
-            Limpar
+            <i class="ri-add-line" aria-hidden="true"></i> Incluir
           </button>
-          <div class="product-step-actions">
-            <button
-              type="button"
-              class="product-action"
-              id="product-previous"
-              disabled
+          <button type="button" class="product-action" disabled>
+            <i class="ri-search-line" aria-hidden="true"></i> Pesquisar
+          </button>
+          <button type="button" class="product-action" disabled>
+            <i class="ri-list-unordered" aria-hidden="true"></i> Listar
+          </button>
+          <button type="button" class="product-action" disabled>
+            <i class="ri-pencil-line" aria-hidden="true"></i> Alterar
+          </button>
+          <button type="button" class="product-action" disabled>
+            <i class="ri-delete-bin-line" aria-hidden="true"></i> Excluir
+          </button>
+        </div>
+        <p class="product-notice" id="product-prototype-notice">
+          <i class="ri-information-line" aria-hidden="true"></i> Protótipo
+          front-end. Nenhum produto será gravado. Operações de consulta e
+          alteração aguardam a API.
+        </p>
+        <form
+          class="form product-form"
+          id="product-form"
+          method="post"
+          enctype="multipart/form-data"
+          aria-describedby="product-prototype-notice"
+        >
+          <fieldset class="product-fields" id="product-fields" disabled>
+            <legend class="product-sr-only">Dados do produto</legend>
+            <!-- Product tabs -->
+            <div
+              class="product-tabs"
+              role="tablist"
+              aria-label="Informações do produto"
             >
-              <i class="ri-arrow-left-line" aria-hidden="true"></i> Anterior
-            </button>
-            <button
-              type="button"
-              class="product-action product-primary"
-              id="product-next"
-              disabled
+              <button
+                type="button"
+                class="product-tab"
+                id="product-tab-general"
+                role="tab"
+                aria-controls="product-panel-general"
+                aria-selected="true"
+                tabindex="0"
+              >
+                <i class="ri-box-3-line" aria-hidden="true"></i
+                ><span>Geral</span>
+              </button>
+              <button
+                type="button"
+                class="product-tab"
+                id="product-tab-commercial"
+                role="tab"
+                aria-controls="product-panel-commercial"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <i class="ri-price-tag-3-line" aria-hidden="true"></i
+                ><span>Comercial</span>
+              </button>
+              <button
+                type="button"
+                class="product-tab"
+                id="product-tab-stock"
+                role="tab"
+                aria-controls="product-panel-stock"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <i class="ri-stack-line" aria-hidden="true"></i
+                ><span>Estoque</span>
+              </button>
+              <button
+                type="button"
+                class="product-tab"
+                id="product-tab-fiscal"
+                role="tab"
+                aria-controls="product-panel-fiscal"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <i class="ri-file-list-3-line" aria-hidden="true"></i
+                ><span>Fiscal</span>
+              </button>
+              <button
+                type="button"
+                class="product-tab"
+                id="product-tab-extra"
+                role="tab"
+                aria-controls="product-panel-extra"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <i class="ri-image-line" aria-hidden="true"></i
+                ><span>Complementar</span>
+              </button>
+            </div>
+            <section
+              class="product-panel"
+              id="product-panel-general"
+              role="tabpanel"
+              aria-labelledby="product-tab-general"
             >
-              Próximo <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-            <button
-              type="submit"
-              class="product-action product-primary"
-              id="product-save"
+              <div class="product-section-heading">
+                <i class="ri-box-3-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="product-identification">Identificação</h2>
+                  <p>Identifique o item no catálogo.</p>
+                </div>
+              </div>
+              <div class="grid-form product-grid">
+                <div class="grid-item product-field">
+                  <label for="codigo">Código</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="codigo"
+                    name="codigo"
+                    placeholder="Gerado pelo sistema"
+                    disabled
+                  />
+                </div>
+                <div class="grid-item product-field product-field-full">
+                  <label for="descricao">Descrição *</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="descricao"
+                    name="descricao"
+                    placeholder="Ex.: Shampoo hidratante 300 ml"
+                    required
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="marca">Marca *</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="marca"
+                    name="marca"
+                    placeholder="Marca do produto"
+                    required
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="linha">Linha</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="linha"
+                    name="linha"
+                    placeholder="Linha ou coleção"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="codigo_barras">Código de barras</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="codigo_barras"
+                    name="codigo_barras"
+                    placeholder="Informe o código"
+                  />
+                </div>
+              </div>
+            </section>
+            <section
+              class="product-panel"
+              id="product-panel-commercial"
+              role="tabpanel"
+              aria-labelledby="product-tab-commercial"
               hidden
+            >
+              <div class="product-section-heading">
+                <i class="ri-price-tag-3-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="product-commercial">Informações comerciais</h2>
+                  <p>Valores e informações de compra.</p>
+                </div>
+              </div>
+              <div class="grid-form product-grid">
+                <div class="grid-item product-field">
+                  <label for="preco">Preço de venda (R$) *</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="preco"
+                    name="preco"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                    required
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="preco_custo">Preço de custo (R$)</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="preco_custo"
+                    name="preco_custo"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="data_ultima_compra">Data da última compra</label>
+                  <input
+                    class="form-input"
+                    type="date"
+                    id="data_ultima_compra"
+                    name="data_ultima_compra"
+                  />
+                </div>
+              </div>
+            </section>
+            <section
+              class="product-panel"
+              id="product-panel-stock"
+              role="tabpanel"
+              aria-labelledby="product-tab-stock"
+              hidden
+            >
+              <div class="product-section-heading">
+                <i class="ri-stack-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="product-stock">Controle de estoque</h2>
+                  <p>Parâmetros de estoque e validade.</p>
+                </div>
+              </div>
+              <div class="grid-form product-grid">
+                <div class="grid-item product-field">
+                  <label for="saldo_estoque">Saldo em estoque</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="saldo_estoque"
+                    name="saldo_estoque"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="estoque_minimo">Estoque mínimo</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="estoque_minimo"
+                    name="estoque_minimo"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="estoque_maximo">Estoque máximo</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="estoque_maximo"
+                    name="estoque_maximo"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="data_validade">Data de validade</label>
+                  <input
+                    class="form-input"
+                    type="date"
+                    id="data_validade"
+                    name="data_validade"
+                  />
+                </div>
+              </div>
+            </section>
+            <section
+              class="product-panel"
+              id="product-panel-fiscal"
+              role="tabpanel"
+              aria-labelledby="product-tab-fiscal"
+              hidden
+            >
+              <div class="product-section-heading">
+                <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="product-fiscal">Informações fiscais</h2>
+                  <p>
+                    Campos provisórios; as regras fiscais serão definidas na
+                    integração.
+                  </p>
+                </div>
+              </div>
+              <div class="grid-form product-grid">
+                <div class="grid-item product-field">
+                  <label for="ncm">NCM</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="ncm"
+                    name="ncm"
+                    inputmode="numeric"
+                    placeholder="Código NCM"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="icms">ICMS (%)</label>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="icms"
+                    name="icms"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="cst">CST</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="cst"
+                    name="cst"
+                    placeholder="Código CST"
+                  />
+                </div>
+                <div class="grid-item product-field">
+                  <label for="csosn">CSOSN</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="csosn"
+                    name="csosn"
+                    placeholder="Código CSOSN"
+                  />
+                </div>
+              </div>
+            </section>
+            <section
+              class="product-panel"
+              id="product-panel-extra"
+              role="tabpanel"
+              aria-labelledby="product-tab-extra"
+              hidden
+            >
+              <div class="product-section-heading">
+                <i class="ri-image-line" aria-hidden="true"></i>
+                <div>
+                  <h2 id="product-information">Informações do produto</h2>
+                  <p>Adicione uma imagem e as características do item.</p>
+                </div>
+              </div>
+              <div class="grid-form product-grid">
+                <div class="grid-item product-field product-field-full">
+                  <label for="imagem">Imagem</label>
+                  <div
+                    class="product-image-preview"
+                    id="product-image-preview"
+                    hidden
+                  >
+                    <img
+                      id="product-image"
+                      alt="Prévia da imagem selecionada"
+                    />
+                  </div>
+                  <input
+                    class="form-input"
+                    type="file"
+                    id="imagem"
+                    name="imagem"
+                    accept="image/jpeg,image/png,image/webp"
+                    aria-describedby="product-image-hint"
+                  />
+                  <small class="product-hint" id="product-image-hint"
+                    >JPEG, PNG ou WebP. Até 5 MB para a prévia local.</small
+                  >
+                </div>
+                <div class="grid-item product-field product-field-full">
+                  <label for="ficha_tecnica">Ficha técnica</label>
+                  <textarea
+                    class="form-input"
+                    id="ficha_tecnica"
+                    name="ficha_tecnica"
+                    rows="5"
+                    placeholder="Composição, volume, características e modo de uso"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+          </fieldset>
+          <p class="product-hint">
+            * Campos obrigatórios para a validação local.
+          </p>
+          <div class="product-footer-actions">
+            <button
+              type="reset"
+              class="product-action"
+              id="product-reset"
               disabled
             >
-              <i class="ri-save-line" aria-hidden="true"></i> Gravar produto
+              Limpar
             </button>
+            <div class="product-step-actions">
+              <button
+                type="button"
+                class="product-action"
+                id="product-previous"
+                disabled
+              >
+                <i class="ri-arrow-left-line" aria-hidden="true"></i> Anterior
+              </button>
+              <button
+                type="button"
+                class="product-action product-primary"
+                id="product-next"
+                disabled
+              >
+                Próximo <i class="ri-arrow-right-line" aria-hidden="true"></i>
+              </button>
+              <button
+                type="submit"
+                class="product-action product-primary"
+                id="product-save"
+                hidden
+                disabled
+              >
+                <i class="ri-save-line" aria-hidden="true"></i> Gravar produto
+              </button>
+            </div>
+          </div>
+          <p class="product-message" id="product-message" role="status"></p>
+        </form>
+      </section>
+      <!-- Stock operations use an independent demonstration catalog. -->
+      <section
+        class="stock-workspace"
+        id="stock-workspace"
+        hidden
+        aria-label="Movimentações de estoque"
+      >
+        <p class="product-notice">
+          <i class="ri-information-line" aria-hidden="true"></i> Dados
+          fictícios. Ajustes alteram apenas esta demonstração em memória e são
+          descartados ao recarregar a página.
+        </p>
+        <div class="stock-summary">
+          <div class="product-field">
+            <label for="stock-product">Produto</label>
+            <select class="form-input" id="stock-product" disabled></select>
+          </div>
+          <div class="stock-metric">
+            <span>Saldo atual</span><strong id="stock-current">—</strong>
+          </div>
+          <div class="stock-metric">
+            <span>Custo unitário</span><strong id="stock-cost">—</strong>
           </div>
         </div>
-        <p class="product-message" id="product-message" role="status"></p>
-      </form>
+        <p class="stock-feedback" id="stock-feedback" role="status"></p>
+        <section
+          class="stock-view stock-card"
+          id="stock-entries"
+          aria-labelledby="stock-entries-title"
+          hidden
+        >
+          <div class="product-section-heading">
+            <i class="ri-arrow-down-line" aria-hidden="true"></i>
+            <div>
+              <h2 id="stock-entries-title">Histórico de entradas</h2>
+              <p>Compras, devoluções e ajustes positivos.</p>
+            </div>
+          </div>
+          <div
+            class="stock-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Histórico de entradas"
+          >
+            <table class="stock-table">
+              <caption class="product-sr-only">
+                Histórico de entradas do produto selecionado
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data e hora</th>
+                  <th scope="col">Origem</th>
+                  <th scope="col">Qtd.</th>
+                  <th scope="col">Antes</th>
+                  <th scope="col">Depois</th>
+                  <th scope="col">Motivo</th>
+                  <th scope="col">Responsável</th>
+                </tr>
+              </thead>
+              <tbody id="stock-entries-rows"></tbody>
+            </table>
+          </div>
+          <p class="product-hint" id="stock-entries-count"></p>
+        </section>
+        <section
+          class="stock-view stock-card"
+          id="stock-exits"
+          aria-labelledby="stock-exits-title"
+          hidden
+        >
+          <div class="product-section-heading">
+            <i class="ri-arrow-up-line" aria-hidden="true"></i>
+            <div>
+              <h2 id="stock-exits-title">Histórico de saídas</h2>
+              <p>Vendas, perdas e ajustes negativos.</p>
+            </div>
+          </div>
+          <div
+            class="stock-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Histórico de saídas"
+          >
+            <table class="stock-table">
+              <caption class="product-sr-only">
+                Histórico de saídas do produto selecionado
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data e hora</th>
+                  <th scope="col">Origem</th>
+                  <th scope="col">Qtd.</th>
+                  <th scope="col">Antes</th>
+                  <th scope="col">Depois</th>
+                  <th scope="col">Motivo</th>
+                  <th scope="col">Responsável</th>
+                </tr>
+              </thead>
+              <tbody id="stock-exits-rows"></tbody>
+            </table>
+          </div>
+          <p class="product-hint" id="stock-exits-count"></p>
+        </section>
+        <section
+          class="stock-view stock-card"
+          id="stock-adjustment"
+          aria-labelledby="stock-adjustment-title"
+          hidden
+        >
+          <div class="product-section-heading">
+            <i class="ri-equalizer-line" aria-hidden="true"></i>
+            <div>
+              <h2 id="stock-adjustment-title">Ajuste de estoque</h2>
+              <p>Informe a operação e confira a previsão antes de confirmar.</p>
+            </div>
+          </div>
+          <form id="stock-adjust-form" method="post" novalidate>
+            <fieldset
+              id="stock-adjust-fields"
+              class="stock-adjust-fields"
+              disabled
+            >
+              <legend class="product-sr-only">Dados do ajuste</legend>
+              <div class="stock-adjust-grid">
+                <div class="product-field">
+                  <label for="stock-operation">Tipo de ajuste *</label>
+                  <select class="form-input" id="stock-operation" required>
+                    <option value="add">Adicionar unidades</option>
+                    <option value="remove">Retirar unidades</option>
+                    <option value="count">Corrigir saldo por contagem</option>
+                  </select>
+                </div>
+                <div class="product-field">
+                  <label for="stock-quantity" id="stock-quantity-label"
+                    >Quantidade a adicionar *</label
+                  >
+                  <input
+                    class="form-input"
+                    id="stock-quantity"
+                    type="number"
+                    min="1"
+                    max="1000000000"
+                    step="1"
+                    inputmode="numeric"
+                    required
+                    placeholder="0"
+                  />
+                </div>
+                <div class="product-field stock-full">
+                  <label for="stock-reason">Motivo do ajuste *</label>
+                  <textarea
+                    class="form-input"
+                    id="stock-reason"
+                    required
+                    maxlength="500"
+                    rows="3"
+                    placeholder="Ex.: divergência na contagem física, avaria ou correção de lançamento"
+                  ></textarea>
+                </div>
+              </div>
+              <div
+                class="stock-projection"
+                aria-labelledby="stock-projection-title"
+              >
+                <h3 id="stock-projection-title">Previsão do ajuste</h3>
+                <div
+                  class="stock-preview-grid"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <div class="stock-metric">
+                    <span>Antes</span><strong id="stock-before-units">—</strong
+                    ><span id="stock-before-value">—</span>
+                  </div>
+                  <div class="stock-metric">
+                    <span>Depois</span><strong id="stock-after-units">—</strong
+                    ><span id="stock-after-value">—</span>
+                  </div>
+                  <div class="stock-metric">
+                    <span>Diferença</span
+                    ><strong id="stock-delta-units">—</strong
+                    ><span id="stock-delta-value">—</span>
+                  </div>
+                </div>
+                <p class="product-hint">
+                  Valor estimado = quantidade × custo unitário de demonstração.
+                  Não é uma apuração contábil.
+                </p>
+                <p
+                  id="stock-validation"
+                  class="stock-validation"
+                  role="status"
+                ></p>
+              </div>
+              <div class="stock-actions">
+                <button type="reset" class="product-action">Limpar</button>
+                <button
+                  type="submit"
+                  class="product-action product-primary"
+                  id="stock-confirm"
+                  disabled
+                >
+                  <i class="ri-check-line" aria-hidden="true"></i> Confirmar
+                  ajuste
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </section>
       <noscript
         ><p>
           Ative o JavaScript para utilizar o formulário de demonstração.
