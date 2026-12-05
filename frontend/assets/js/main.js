@@ -99,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const loginMessage = document.getElementById("login-message");
   const loginForgot = document.getElementById("login-forgot");
-  const loginSignup = document.getElementById("login-signup");
   const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
 
@@ -172,11 +171,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle password recovery
   loginForgot?.addEventListener("click", () => {
     showMessage("A recuperação de senha ainda não está disponível.");
-  });
-
-  // Handle account registration
-  loginSignup?.addEventListener("click", () => {
-    showMessage("O cadastro ainda não está disponível.");
   });
 });
 
