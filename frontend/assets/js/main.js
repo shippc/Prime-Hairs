@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /*==================== EMAIL JS ====================*/
-document.addEventListener("DOMContentLoaded", () => {
+/*document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contact-form");
   const contactMessage = document.getElementById("contact-message");
 
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     contactForm.addEventListener("submit", sendEmail);
   }
-});
+});*/
 
 /*==================== SCROLL UP ====================*/
 const scrollUpButton = document.getElementById("scroll-up");
