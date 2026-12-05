@@ -1961,6 +1961,238 @@ body.login-open {
   text-align: center;
 }
 
+/*---------- Profile completion page ----------*/
+
+.profile-page .form-container {
+  width: min(calc(100% - 2 * var(--page-gutter)), 960px);
+  margin: 0 auto;
+  padding: calc(var(--header-height) + var(--space-2)) 0 var(--space-3);
+}
+
+.profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+}
+
+.profile-back:hover,
+.profile-skip:hover {
+  text-decoration: underline;
+}
+
+.profile-header {
+  margin: var(--space-2) 0;
+}
+
+.profile-eyebrow {
+  color: var(--accent-text-color);
+  font-size: var(--smaller-font-size);
+  font-weight: var(--font-semi-bold);
+  letter-spacing: 0.1em;
+}
+
+.profile-page .form-title {
+  color: var(--title-color);
+  font-size: var(--big-font-size);
+  text-align: left;
+  margin: var(--space-0-5) 0;
+}
+
+.profile-header p,
+.profile-section-header p {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.6;
+}
+
+.profile-page .profile-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-1-25);
+  background-color: var(--container-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-auth);
+}
+
+.profile-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-0-5);
+  padding: var(--space-0-75);
+  margin-bottom: var(--space-2);
+  background-color: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
+}
+
+.profile-notice i {
+  flex-shrink: 0;
+  font-size: var(--icon-size-sm);
+  color: var(--accent-text-color);
+}
+
+.profile-fields {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-section + .profile-section {
+  border-top: var(--border-width) solid var(--border-color);
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-0-75);
+  margin-bottom: var(--space-1-5);
+}
+
+.profile-section-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--space-2-5);
+  height: var(--space-2-5);
+  background-color: var(--body-color);
+  color: var(--accent-text-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--icon-size-sm);
+}
+
+.profile-page .form-section-title {
+  margin: 0 0 var(--space-0-25);
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+}
+
+.profile-page .grid-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1-25);
+  margin: 0;
+}
+
+.profile-page .grid-item {
+  min-width: 0;
+}
+
+.profile-page .grid-item label {
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  margin-bottom: var(--space-0-5);
+}
+
+.profile-page .form-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--space-3);
+  padding: var(--space-0-75);
+  background-color: var(--body-color);
+  color: var(--title-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--body-font);
+  font-size: var(--input-font-size);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.profile-page .form-input::placeholder {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+.profile-page .form-input:focus {
+  border-color: var(--accent-text-color);
+  box-shadow: var(--shadow-focus);
+}
+
+.profile-page .form-input option {
+  color: var(--title-color);
+  background-color: var(--body-color);
+}
+
+.profile-page .form-input[type="date"] {
+  color-scheme: light;
+}
+
+html.dark-theme .profile-page .form-input[type="date"] {
+  color-scheme: dark;
+}
+
+.profile-span-full {
+  grid-column: 1 / -1;
+}
+
+.profile-page .buttons {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding-top: var(--space-1-5);
+  margin-top: var(--space-2);
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.profile-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-3);
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  text-align: center;
+}
+
+.profile-page .form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0-5);
+  min-height: var(--space-3);
+  padding: var(--space-0-75) var(--space-1-5);
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.profile-page .form-submit:hover:not(:disabled) {
+  background-color: var(--first-color-second);
+}
+
+.profile-page .form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-feedback {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.6;
+  margin-top: var(--space-1);
+}
+
+.profile-feedback:empty {
+  display: none;
+}
+
 /*=============== 23. GENERAL FORMS ===============*/
 
 /*---------- Form layout ----------*/
@@ -2084,6 +2316,22 @@ body.login-open {
     padding: var(--space-2-5) var(--space-2);
   }
 
+  /*---------- Profile completion page ----------*/
+
+  .profile-page .profile-form {
+    padding: var(--space-2);
+  }
+
+  .profile-page .grid-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-page .buttons {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   /*---------- Services ----------*/
 
   .services-card {
@@ -2144,6 +2392,17 @@ body.login-open {
 
   .sign-in-up-forms {
     width: min(100%, 460px);
+  }
+
+  /*---------- Profile completion page ----------*/
+
+  .profile-page .form-container {
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-4);
+  }
+
+  .profile-page .profile-form {
+    padding: var(--space-2-5);
   }
 
   /*---------- Home ----------*/
@@ -2302,6 +2561,16 @@ body.login-open {
   .sign-in,
   .sign-up {
     padding: var(--space-3) var(--space-2-5);
+  }
+
+  /*---------- Profile completion page ----------*/
+
+  .profile-page .grid-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .profile-page .profile-span-wide {
+    grid-column: span 2;
   }
 
   /*---------- Home ----------*/
