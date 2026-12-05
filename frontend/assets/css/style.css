@@ -1,9 +1,9 @@
 /*====================================================================
   PRIME HAIRS | MAIN STYLESHEET
   Architecture: mobile-first, section-based, single stylesheet.
-  Maintenance: reuse semantic tokens; edit the base component in its numbered section; add
-  responsive overrides only in Section 34. Keep existing public classes
-  and state selectors compatible with the HTML and JavaScript.
+  Maintenance: reuse semantic tokens and edit base styles in their numbered section.
+  Keep responsive overrides in Section 34, in ascending module order.
+  Preserve public selectors and their HTML/JavaScript contracts.
 
   TABLE OF CONTENTS
   01. GOOGLE FONTS
@@ -32,7 +32,7 @@
   24. PRODUCTS & SHARED ADMINISTRATION
   25. CUTS
   26. HAIRCUT SCHEDULING
-  27. SERVICE SCHEDULING
+  27. SERVICE OPERATIONS
   28. CUSTOMER LOYALTY
   29. CUSTOMER HISTORY (SALES & SERVICES)
   30. CUSTOMER FEEDBACK
@@ -3135,8 +3135,6 @@ html.dark-theme .products-page .stock-workspace select {
 
 /*=============== 26. HAIRCUT SCHEDULING ===============*/
 
-/*=============== 26. HAIRCUT SCHEDULING ===============*/
-
 /*---------- Navigation ----------*/
 
 .scheduling-page .booking-navigation {
@@ -3218,22 +3216,14 @@ html.dark-theme .products-page .stock-workspace select {
   overflow-wrap: anywhere;
 }
 
-/*---------- Actions and detail heading ----------*/
+/*---------- Booking actions ----------*/
 
-.scheduling-page .booking-actions,
-.scheduling-page .booking-detail-heading {
+.scheduling-page .booking-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-0-5);
-}
-
-.scheduling-page .booking-actions {
   justify-content: flex-end;
-}
-
-.scheduling-page .booking-detail-heading {
-  justify-content: space-between;
 }
 
 /*---------- Appointment list ----------*/
@@ -3263,6 +3253,35 @@ html.dark-theme .products-page .stock-workspace select {
   color: var(--accent-text-color);
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
+}
+
+/*---------- Customer booking layout ----------*/
+
+.booking-customer .product-main {
+  max-width: 860px;
+}
+
+.booking-customer .header-user {
+  left: 0;
+}
+
+/*---------- Visibility states ----------*/
+
+.scheduling-page [hidden],
+.scheduling-page .product-message:empty {
+  display: none;
+}
+
+/*=============== 27. SERVICE OPERATIONS ===============*/
+
+/*---------- Detail heading ----------*/
+
+.scheduling-page .booking-detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-0-5);
+  justify-content: space-between;
 }
 
 /*---------- Service operation details ----------*/
@@ -3303,59 +3322,6 @@ html.dark-theme .products-page .stock-workspace select {
   border-bottom: var(--border-width) solid var(--border-color);
 }
 
-/*---------- Customer rating ----------*/
-
-.scheduling-page .booking-rating {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-0-5);
-}
-
-.scheduling-page .booking-rating label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-0-25);
-  padding: var(--space-0-5);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-
-.scheduling-page .booking-rating input {
-  accent-color: var(--first-color);
-}
-
-/*---------- Customer booking layout ----------*/
-
-.booking-customer .product-main {
-  max-width: 860px;
-}
-
-.booking-customer .header-user {
-  left: 0;
-}
-
-/*---------- Visibility states ----------*/
-
-.scheduling-page [hidden],
-.scheduling-page .product-message:empty {
-  display: none;
-}
-
-/*=============== 27. SERVICE SCHEDULING ===============*/
-
-/* Reserved for future implementation. Reuse existing shared components. */
-
-/*---------- Calendar and date navigation ----------*/
-
-/*---------- Service and professional selection ----------*/
-
-/*---------- Available time slots ----------*/
-
-/*---------- Booking summary and confirmation ----------*/
-
-/*---------- Appointment states ----------*/
-
 /*=============== 28. CUSTOMER LOYALTY ===============*/
 
 /* Reserved for future implementation. Reuse existing shared components. */
@@ -3382,15 +3348,29 @@ html.dark-theme .products-page .stock-workspace select {
 
 /*=============== 30. CUSTOMER FEEDBACK ===============*/
 
-/* Reserved for future implementation. Reuse existing shared components. */
+/*---------- Customer rating ----------*/
 
-/*---------- Feedback overview and filters ----------*/
+.scheduling-page .booking-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+}
 
-/*---------- Rating and review cards ----------*/
+.scheduling-page .booking-rating label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-25);
+  padding: var(--space-0-5);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
 
-/*---------- Feedback details and responses ----------*/
+.scheduling-page .booking-rating input {
+  accent-color: var(--first-color);
+}
 
-/*---------- Empty and loading states ----------*/
+/* Reserved for future feedback overview and response features. */
 
 /*=============== 31. CASHBACK ===============*/
 
@@ -3424,21 +3404,16 @@ html.dark-theme .products-page .stock-workspace select {
 
 /*=============== 34. RESPONSIVE BREAKPOINTS ===============*/
 
-/* Keep all responsive overrides for modules 26-32 in the existing media queries.
-   Add module-specific rules only when the corresponding HTML is implemented. */
+/* Keep responsive overrides in ascending module order inside each media query.
+   Within each module, follow the base selector order. Include only active rules. */
 
 /* Medium phones and small tablets */
 
 @media screen and (min-width: 568px) {
-  /*---------- Search ----------*/
+  /*---------- 09. SEARCH OVERLAY ----------*/
 
   .search {
     padding-top: var(--space-10);
-  }
-
-  .search-form {
-    max-width: 450px;
-    margin-inline: auto;
   }
 
   .search-close {
@@ -3450,13 +3425,53 @@ html.dark-theme .products-page .stock-workspace select {
     font-size: 2rem;
   }
 
-  /*---------- Login modal ----------*/
+  .search-form {
+    max-width: 450px;
+    margin-inline: auto;
+  }
+
+  /*---------- 10. LOGIN MODAL ----------*/
 
   .login-form {
     padding: var(--space-3) var(--space-2) var(--space-2);
   }
 
-  /*---------- Sign in & sign up page ----------*/
+  /*---------- 13. SERVICES ----------*/
+
+  .services-card {
+    width: min(65%, 315px);
+  }
+
+  /*---------- 14. HAIRS ----------*/
+
+  .hair-container {
+    grid-template-columns: repeat(2, minmax(0, 265px));
+  }
+
+  .hair-card {
+    aspect-ratio: 265 / 315;
+  }
+
+  /*---------- 15. FEATURES / EXPERIENCE ----------*/
+
+  .features-img {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /*---------- 16. CONTACT ----------*/
+
+  .contact-data {
+    padding: var(--space-3);
+  }
+
+  /*---------- 18. FOOTER ----------*/
+
+  .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-2-25);
+  }
+
+  /*---------- 22. SIGN IN & SIGN UP PAGE ----------*/
 
   .sign-in-up-forms {
     width: min(100%, 440px);
@@ -3466,8 +3481,6 @@ html.dark-theme .products-page .stock-workspace select {
   .sign-up {
     padding: var(--space-2-5) var(--space-2);
   }
-
-  /*---------- Profile completion page ----------*/
 
   .profile-page .profile-form {
     padding: var(--space-2);
@@ -3483,7 +3496,8 @@ html.dark-theme .products-page .stock-workspace select {
     justify-content: space-between;
   }
 
-  /*---------- Product administration ----------*/
+  /*---------- 24. PRODUCTS & SHARED ADMINISTRATION ----------*/
+
   :is(.products-page, .admin-page) .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3492,215 +3506,55 @@ html.dark-theme .products-page .stock-workspace select {
     grid-column: span 2;
   }
 
-  /*---------- Cuts ----------*/
-  .cuts-page .product-grid.cuts-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-image-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /*---------- Product stock workspace ----------*/
   .products-page .stock-adjust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .products-page .stock-preview-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /*---------- Haircut scheduling ----------*/
+  /*---------- 25. CUTS ----------*/
 
-  .scheduling-page .booking-grid {
+  .cuts-page .product-grid.cuts-info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .cuts-page .cuts-image-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cuts-page .cuts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /*---------- 26. HAIRCUT SCHEDULING ----------*/
 
   .scheduling-page .booking-content {
     padding: var(--space-1-5);
   }
 
-  /*---------- Services ----------*/
-
-  .services-card {
-    width: min(65%, 315px);
-  }
-
-  /*---------- Hairs ----------*/
-
-  .hair-container {
-    grid-template-columns: repeat(2, minmax(0, 265px));
-  }
-
-  .hair-card {
-    aspect-ratio: 265 / 315;
-  }
-
-  /*---------- Features / Experience ----------*/
-
-  .features-img {
+  .scheduling-page .booking-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /*---------- Contact ----------*/
-
-  .contact-data {
-    padding: var(--space-3);
-  }
-
-  /*---------- Footer ----------*/
-
-  .footer-content {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-2-25);
   }
 }
 
 /* Tablets and small landscape layouts */
 
 @media screen and (min-width: 768px) {
-  /*---------- Design tokens ----------*/
+  /*---------- 02. DESIGN TOKENS ----------*/
 
   :root {
     --page-gutter: 1.5rem;
   }
 
-  /*---------- Shared layout ----------*/
+  /*---------- 05. SHARED LAYOUT ----------*/
 
   .section {
     padding: 7rem 0 var(--space-2);
   }
 
-  /*---------- Sign in & sign up page ----------*/
-
-  .sign-in-up {
-    padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--space-3);
-  }
-
-  .sign-in-up-forms {
-    width: min(100%, 460px);
-  }
-
-  /*---------- Profile completion page ----------*/
-
-  .profile-page .form-container {
-    padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--space-4);
-  }
-
-  .profile-page .profile-form {
-    padding: var(--space-2-5);
-  }
-
-  /*---------- Product administration ----------*/
-  :is(.products-page, .admin-page) .product-panel {
-    min-height: 22rem;
-    padding: var(--space-1-5);
-  }
-
-  :is(.products-page, .admin-page) .product-page-heading h1 {
-    font-size: var(--h1-font-size);
-  }
-
-  .products-page .product-tab {
-    flex: 1 0 auto;
-  }
-
-  :is(.products-page, .admin-page) .product-footer-actions {
-    padding: var(--space-1) var(--space-1-5);
-  }
-
-  /*---------- Cuts ----------*/
-  .cuts-page .cuts-navigation {
-    display: flex;
-    margin-bottom: var(--space-1-5);
-  }
-  .cuts-page .cuts-navigation .product-action {
-    flex-direction: row;
-    min-height: var(--space-2-5);
-    padding: var(--space-0-5) var(--space-1);
-  }
-  .cuts-page .product-panel.cuts-panel {
-    min-height: 0;
-  }
-
-  /*---------- Full product navigation ----------*/
-  :is(.products-page, .admin-page) .product-breadcrumb,
-  :is(.products-page, .admin-page) .product-heading-desktop,
-  .products-page .product-notice-extra {
-    display: inline;
-  }
-
-  :is(.products-page, .admin-page) .product-mobile-brand,
-  :is(.products-page, .admin-page) .product-heading-mobile,
-  .products-page .product-more-toggle,
-  .products-page .product-mobile-tabs {
-    display: none;
-  }
-
-  .products-page .product-tabs {
-    display: flex;
-  }
-
-  .products-page .product-toolbar {
-    flex-wrap: wrap;
-    margin-bottom: var(--space-1);
-  }
-  :is(.products-page, .admin-page) #product-new {
-    flex: 0 0 auto;
-  }
-  .products-page .product-more-actions,
-  .products-page
-    .product-more-toggle[aria-expanded="true"]
-    + .product-more-actions {
-    display: contents;
-  }
-  .products-page .product-more-actions .product-action {
-    width: auto;
-    justify-content: center;
-  }
-  .products-page .stock-navigation {
-    display: flex;
-    flex-wrap: wrap;
-    margin-bottom: var(--space-1-5);
-  }
-  .products-page .stock-navigation .product-action {
-    flex-direction: row;
-    min-height: var(--space-2-5);
-    padding: var(--space-0-5) var(--space-1);
-  }
-  .products-page .stock-navigation .product-action i {
-    font-size: inherit;
-  }
-  :is(.products-page, .admin-page) .product-page-heading {
-    margin-bottom: var(--space-1-5);
-  }
-  :is(.products-page, .admin-page) .product-notice {
-    margin-bottom: var(--space-1-5);
-    padding: var(--space-0-75);
-  }
-
-  /*---------- Product stock workspace ----------*/
-  .products-page .stock-summary {
-    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-  }
-  .products-page .stock-card {
-    padding: var(--space-1-5);
-  }
-
-  /*---------- Haircut scheduling ----------*/
-
-  .scheduling-page .booking-navigation {
-    display: flex;
-  }
-
-  .scheduling-page .booking-navigation .product-action {
-    flex-direction: row;
-  }
-
-  /*---------- Home ----------*/
+  /*---------- 11. HOME ----------*/
 
   .home-container {
     align-content: end;
@@ -3713,12 +3567,7 @@ html.dark-theme .products-page .stock-workspace select {
     column-gap: var(--space-1-75);
   }
 
-  /*---------- About ----------*/
-
-  .about-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-  }
+  /*---------- 12. ABOUT ----------*/
 
   .about-data,
   .about-title {
@@ -3729,19 +3578,24 @@ html.dark-theme .products-page .stock-workspace select {
     margin-bottom: var(--mb-1-5);
   }
 
-  /*---------- Services ----------*/
+  .about-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  /*---------- 13. SERVICES ----------*/
 
   .services-container {
     padding-top: var(--space-2);
   }
 
-  /*---------- Hairs ----------*/
+  /*---------- 14. HAIRS ----------*/
 
   .hair-container {
     padding-top: var(--space-2);
   }
 
-  /*---------- Features / Experience ----------*/
+  /*---------- 15. FEATURES / EXPERIENCE ----------*/
 
   .features-content {
     margin-block: var(--mb-1);
@@ -3752,7 +3606,7 @@ html.dark-theme .products-page .stock-workspace select {
     gap: var(--space-1-5);
   }
 
-  /*---------- Contact ----------*/
+  /*---------- 16. CONTACT ----------*/
 
   .contact-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3766,7 +3620,8 @@ html.dark-theme .products-page .stock-workspace select {
     aspect-ratio: auto;
     min-height: 400px;
   }
-  /*---------- Footer ----------*/
+
+  /*---------- 18. FOOTER ----------*/
 
   .footer-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3779,12 +3634,149 @@ html.dark-theme .products-page .stock-workspace select {
     justify-content: space-between;
     gap: var(--space-1-5);
   }
+
+  /*---------- 22. SIGN IN & SIGN UP PAGE ----------*/
+
+  .sign-in-up {
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-3);
+  }
+
+  .sign-in-up-forms {
+    width: min(100%, 460px);
+  }
+
+  .profile-page .form-container {
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-4);
+  }
+
+  .profile-page .profile-form {
+    padding: var(--space-2-5);
+  }
+
+  /*---------- 24. PRODUCTS & SHARED ADMINISTRATION ----------*/
+
+  :is(.products-page, .admin-page) .product-breadcrumb,
+  :is(.products-page, .admin-page) .product-heading-desktop,
+  .products-page .product-notice-extra {
+    display: inline;
+  }
+
+  :is(.products-page, .admin-page) .product-page-heading {
+    margin-bottom: var(--space-1-5);
+  }
+
+  :is(.products-page, .admin-page) .product-page-heading h1 {
+    font-size: var(--h1-font-size);
+  }
+
+  :is(.products-page, .admin-page) .product-notice {
+    margin-bottom: var(--space-1-5);
+    padding: var(--space-0-75);
+  }
+
+  :is(.products-page, .admin-page) .product-footer-actions {
+    padding: var(--space-1) var(--space-1-5);
+  }
+
+  .products-page .product-toolbar {
+    flex-wrap: wrap;
+    margin-bottom: var(--space-1);
+  }
+
+  :is(.products-page, .admin-page) .product-panel {
+    min-height: 22rem;
+    padding: var(--space-1-5);
+  }
+
+  .products-page .product-tabs {
+    display: flex;
+  }
+
+  .products-page .product-tab {
+    flex: 1 0 auto;
+  }
+
+  :is(.products-page, .admin-page) .product-mobile-brand,
+  :is(.products-page, .admin-page) .product-heading-mobile,
+  .products-page .product-more-toggle,
+  .products-page .product-mobile-tabs {
+    display: none;
+  }
+
+  :is(.products-page, .admin-page) #product-new {
+    flex: 0 0 auto;
+  }
+
+  .products-page .product-more-actions,
+  .products-page
+    .product-more-toggle[aria-expanded="true"]
+    + .product-more-actions {
+    display: contents;
+  }
+
+  .products-page .product-more-actions .product-action {
+    width: auto;
+    justify-content: center;
+  }
+
+  .products-page .stock-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-1-5);
+  }
+
+  .products-page .stock-navigation .product-action {
+    flex-direction: row;
+    min-height: var(--space-2-5);
+    padding: var(--space-0-5) var(--space-1);
+  }
+
+  .products-page .stock-navigation .product-action i {
+    font-size: inherit;
+  }
+
+  .products-page .stock-summary {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .products-page .stock-card {
+    padding: var(--space-1-5);
+  }
+
+  /*---------- 25. CUTS ----------*/
+
+  .cuts-page .cuts-navigation {
+    display: flex;
+    margin-bottom: var(--space-1-5);
+  }
+
+  .cuts-page .cuts-navigation .product-action {
+    flex-direction: row;
+    min-height: var(--space-2-5);
+    padding: var(--space-0-5) var(--space-1);
+  }
+
+  .cuts-page .product-panel.cuts-panel {
+    min-height: 0;
+  }
+
+  /*---------- 26. HAIRCUT SCHEDULING ----------*/
+
+  .scheduling-page .booking-navigation {
+    display: flex;
+  }
+
+  .scheduling-page .booking-navigation .product-action {
+    flex-direction: row;
+  }
 }
 
 /* Original desktop typography */
 
 @media screen and (min-width: 968px) {
-  /*---------- Design tokens ----------*/
+  /*---------- 02. DESIGN TOKENS ----------*/
 
   :root {
     --biggest-font-size: 4rem;
@@ -3800,14 +3792,14 @@ html.dark-theme .products-page .stock-workspace select {
 /* Desktops: match the navigation breakpoint used by JavaScript */
 
 @media screen and (min-width: 1024px) {
-  /*---------- Design tokens ----------*/
+  /*---------- 02. DESIGN TOKENS ----------*/
 
   :root {
     --header-height: 5.5rem;
     --h2-font-size: 1.5rem;
   }
 
-  /*---------- Header and navigation ----------*/
+  /*---------- 08. HEADER & NAVIGATION ----------*/
 
   .nav {
     column-gap: clamp(var(--space-1), 2vw, var(--space-2));
@@ -3815,6 +3807,11 @@ html.dark-theme .products-page .stock-workspace select {
 
   .container-logo {
     flex: 0 0 auto;
+  }
+
+  .nav-toggle,
+  .nav-close {
+    display: none;
   }
 
   .container-menu {
@@ -3846,95 +3843,7 @@ html.dark-theme .products-page .stock-workspace select {
     white-space: nowrap;
   }
 
-  .nav-toggle,
-  .nav-close {
-    display: none;
-  }
-
-  /*---------- Sign in & sign up page ----------*/
-
-  .sign-in,
-  .sign-up {
-    padding: var(--space-3) var(--space-2-5);
-  }
-
-  /*---------- Profile completion page ----------*/
-
-  .profile-page .grid-form {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .profile-page .profile-span-wide {
-    grid-column: span 2;
-  }
-
-  /*---------- Product administration ----------*/
-  :is(.products-page, .admin-page).sidebar-collapsed {
-    --products-sidebar-active-width: var(--nav-width);
-  }
-
-  :is(.products-page, .admin-page) .l-navbar {
-    width: var(--products-sidebar-active-width);
-    transform: none;
-    visibility: visible;
-  }
-
-  :is(.products-page, .admin-page) .header-user {
-    left: var(--products-sidebar-active-width);
-    transition: left var(--transition-normal);
-  }
-
-  :is(.products-page, .admin-page) {
-    padding-left: var(--products-sidebar-active-width);
-    transition: padding-left var(--transition-normal);
-  }
-
-  :is(.products-page, .admin-page) .product-main {
-    margin-inline: auto;
-  }
-
-  :is(.products-page, .admin-page) .product-sidebar-close,
-  :is(.products-page, .admin-page) .product-sidebar-overlay {
-    display: none;
-  }
-
-  :is(.products-page, .admin-page).sidebar-collapsed .nav-logo-name-user,
-  :is(.products-page, .admin-page).sidebar-collapsed .nav-name-user {
-    display: none;
-  }
-
-  :is(.products-page, .admin-page).sidebar-collapsed .nav-logo-user,
-  :is(.products-page, .admin-page).sidebar-collapsed .nav-link-user {
-    justify-content: center;
-    padding-inline: var(--space-0-5);
-  }
-
-  :is(.products-page, .admin-page) .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /*---------- Cuts ----------*/
-  .cuts-page .product-grid.cuts-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-image-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /*---------- Haircut scheduling ----------*/
-
-  .booking-customer.admin-page {
-    padding-left: 0;
-  }
-
-  .booking-customer.admin-page .header-user {
-    left: 0;
-  }
-
-  /*---------- Home ----------*/
+  /*---------- 11. HOME ----------*/
 
   .home-info {
     width: min(100%, 328px);
@@ -3945,7 +3854,7 @@ html.dark-theme .products-page .stock-workspace select {
     font-size: var(--normal-font-size);
   }
 
-  /*---------- About ----------*/
+  /*---------- 12. ABOUT ----------*/
 
   .about-img-overlay:first-child {
     flex-basis: 240px;
@@ -3955,7 +3864,7 @@ html.dark-theme .products-page .stock-workspace select {
     flex-basis: 290px;
   }
 
-  /*---------- Services ----------*/
+  /*---------- 13. SERVICES ----------*/
 
   .services-container {
     width: min(calc(100% - 2 * var(--page-gutter)), 920px);
@@ -3977,7 +3886,7 @@ html.dark-theme .products-page .stock-workspace select {
     font-size: var(--h2-font-size);
   }
 
-  /*---------- Hairs ----------*/
+  /*---------- 14. HAIRS ----------*/
 
   .hair-container {
     grid-template-columns: repeat(3, minmax(0, 315px));
@@ -3988,14 +3897,10 @@ html.dark-theme .products-page .stock-workspace select {
     aspect-ratio: 315 / 325;
   }
 
-  /*---------- Contact ----------*/
+  /*---------- 16. CONTACT ----------*/
 
   .contact-data {
     padding: var(--space-3-5);
-  }
-
-  .contact-image {
-    min-height: 450px;
   }
 
   .contact-title {
@@ -4006,17 +3911,106 @@ html.dark-theme .products-page .stock-workspace select {
     padding: var(--space-1-25) var(--space-2);
   }
 
-  /*---------- Footer ----------*/
+  .contact-image {
+    min-height: 450px;
+  }
+
+  /*---------- 18. FOOTER ----------*/
 
   .footer-content {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /*---------- 22. SIGN IN & SIGN UP PAGE ----------*/
+
+  .sign-in,
+  .sign-up {
+    padding: var(--space-3) var(--space-2-5);
+  }
+
+  .profile-page .grid-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .profile-page .profile-span-wide {
+    grid-column: span 2;
+  }
+
+  /*---------- 24. PRODUCTS & SHARED ADMINISTRATION ----------*/
+
+  :is(.products-page, .admin-page).sidebar-collapsed {
+    --products-sidebar-active-width: var(--nav-width);
+  }
+
+  :is(.products-page, .admin-page) {
+    padding-left: var(--products-sidebar-active-width);
+    transition: padding-left var(--transition-normal);
+  }
+
+  :is(.products-page, .admin-page) .header-user {
+    left: var(--products-sidebar-active-width);
+    transition: left var(--transition-normal);
+  }
+
+  :is(.products-page, .admin-page) .l-navbar {
+    width: var(--products-sidebar-active-width);
+    transform: none;
+    visibility: visible;
+  }
+
+  :is(.products-page, .admin-page) .product-sidebar-close,
+  :is(.products-page, .admin-page) .product-sidebar-overlay {
+    display: none;
+  }
+
+  :is(.products-page, .admin-page).sidebar-collapsed .nav-logo-user,
+  :is(.products-page, .admin-page).sidebar-collapsed .nav-link-user {
+    justify-content: center;
+    padding-inline: var(--space-0-5);
+  }
+
+  :is(.products-page, .admin-page).sidebar-collapsed .nav-logo-name-user,
+  :is(.products-page, .admin-page).sidebar-collapsed .nav-name-user {
+    display: none;
+  }
+
+  :is(.products-page, .admin-page) .product-main {
+    margin-inline: auto;
+  }
+
+  :is(.products-page, .admin-page) .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*---------- 25. CUTS ----------*/
+
+  .cuts-page .product-grid.cuts-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cuts-page .cuts-image-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cuts-page .cuts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*---------- 26. HAIRCUT SCHEDULING ----------*/
+
+  .booking-customer.admin-page {
+    padding-left: 0;
+  }
+
+  .booking-customer.admin-page .header-user {
+    left: 0;
   }
 }
 
 /* Wide desktops */
 
 @media screen and (min-width: 1150px) {
-  /*---------- Header and navigation ----------*/
+  /*---------- 08. HEADER & NAVIGATION ----------*/
 
   .nav-logo {
     font-size: var(--h2-font-size);
@@ -4028,20 +4022,16 @@ html.dark-theme .products-page .stock-workspace select {
 }
 
 @media screen and (min-width: 1200px) {
-  /*---------- Design tokens ----------*/
+  /*---------- 02. DESIGN TOKENS ----------*/
 
   :root {
     --content-width: 1024px;
   }
 
-  /*---------- Header and navigation ----------*/
+  /*---------- 08. HEADER & NAVIGATION ----------*/
 
   .nav-logo {
     font-size: 1.45rem;
-  }
-
-  .nav-link {
-    font-size: 1.15rem;
   }
 
   .nav-theme,
@@ -4049,23 +4039,27 @@ html.dark-theme .products-page .stock-workspace select {
     font-size: 1.58rem;
   }
 
-  /*---------- Search ----------*/
+  .nav-link {
+    font-size: 1.15rem;
+  }
+
+  /*---------- 09. SEARCH OVERLAY ----------*/
 
   .search-form {
     max-width: 650px;
   }
 
-  /*---------- Home ----------*/
-
-  .home-info {
-    width: min(100%, 300px);
-  }
+  /*---------- 11. HOME ----------*/
 
   .home-data-title {
     font-size: 3rem;
   }
 
-  /*---------- About ----------*/
+  .home-info {
+    width: min(100%, 300px);
+  }
+
+  /*---------- 12. ABOUT ----------*/
 
   .about-img-overlay:first-child {
     flex-basis: 220px;
@@ -4080,7 +4074,7 @@ html.dark-theme .products-page .stock-workspace select {
     object-fit: cover;
   }
 
-  /*---------- Hairs ----------*/
+  /*---------- 14. HAIRS ----------*/
 
   .hair-container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4092,7 +4086,7 @@ html.dark-theme .products-page .stock-workspace select {
     height: 275px;
   }
 
-  /*---------- Contact ----------*/
+  /*---------- 16. CONTACT ----------*/
 
   .contact-data {
     padding: var(--space-4);
@@ -4102,7 +4096,7 @@ html.dark-theme .products-page .stock-workspace select {
     min-height: 480px;
   }
 
-  /*---------- Footer ----------*/
+  /*---------- 18. FOOTER ----------*/
 
   .footer-content {
     row-gap: var(--space-2-5);
@@ -4119,54 +4113,133 @@ html.dark-theme .products-page .stock-workspace select {
 /* Reduced motion preference */
 
 @media (prefers-reduced-motion: reduce) {
+  /*---------- 04. BASE & RESET ----------*/
+
   html {
     scroll-behavior: auto;
   }
 
-  .login[open],
-  .sign-in,
-  .sign-up {
-    animation: none;
-  }
+  /*---------- 06. BUTTON COMPONENTS ----------*/
 
-  .nav-menu,
-  .login button,
-  .login-field,
-  .button,
-  .home-info-img,
-  .about-img-one,
-  .about-img-two,
-  .services-img,
-  .features-img-one,
-  .features-img-two,
-  .hair-img,
-  .contact-button,
-  .contact-social-link,
-  .contact-img,
-  :is(.products-page, .admin-page),
-  :is(.products-page, .admin-page) .l-navbar,
-  :is(.products-page, .admin-page) .header-user,
-  :is(.products-page, .admin-page) .product-main,
-  :is(.products-page, .admin-page) .product-action,
-  .scrollup,
-  .preloader {
+  .button {
     transition: none;
   }
 
-  .home-info-img:hover,
+  /*---------- 08. HEADER & NAVIGATION ----------*/
+
+  .nav-menu {
+    transition: none;
+  }
+
+  /*---------- 10. LOGIN MODAL ----------*/
+
+  .login button,
+  .login-field {
+    transition: none;
+  }
+
+  .login[open] {
+    animation: none;
+  }
+
+  /*---------- 11. HOME ----------*/
+
+  .home-info-img {
+    transition: none;
+  }
+
+  .home-info-img:hover {
+    transform: none;
+  }
+
+  /*---------- 12. ABOUT ----------*/
+
+  .about-img-one,
+  .about-img-two {
+    transition: none;
+  }
+
   .about-img-one:hover,
-  .about-img-two:hover,
-  .services-img:hover,
+  .about-img-two:hover {
+    transform: none;
+  }
+
+  /*---------- 13. SERVICES ----------*/
+
+  .services-img {
+    transition: none;
+  }
+
+  .services-img:hover {
+    transform: none;
+  }
+
+  /*---------- 14. HAIRS ----------*/
+
+  .hair-img {
+    transition: none;
+  }
+
+  .hair-card:hover .hair-img {
+    transform: none;
+  }
+
+  /*---------- 15. FEATURES / EXPERIENCE ----------*/
+
+  .features-img-one,
+  .features-img-two {
+    transition: none;
+  }
+
   .features-img-one:hover,
-  .features-img-two:hover,
-  .hair-card:hover .hair-img,
+  .features-img-two:hover {
+    transform: none;
+  }
+
+  /*---------- 16. CONTACT ----------*/
+
+  .contact-button,
+  .contact-social-link,
+  .contact-img {
+    transition: none;
+  }
+
   .contact-social-link:hover,
   .contact-social-link:focus-visible,
   .contact-image:hover .contact-img {
     transform: none;
   }
 
+  /*---------- 19. SCROLL UP ----------*/
+
+  .scrollup {
+    transition: none;
+  }
+
+  /*---------- 21. PRELOADER ----------*/
+
+  .preloader {
+    transition: none;
+  }
+
   .is-loading .loader {
     animation: none;
+  }
+
+  /*---------- 22. SIGN IN & SIGN UP PAGE ----------*/
+
+  .sign-in,
+  .sign-up {
+    animation: none;
+  }
+
+  /*---------- 24. PRODUCTS & SHARED ADMINISTRATION ----------*/
+
+  :is(.products-page, .admin-page),
+  :is(.products-page, .admin-page) .l-navbar,
+  :is(.products-page, .admin-page) .header-user,
+  :is(.products-page, .admin-page) .product-main,
+  :is(.products-page, .admin-page) .product-action {
+    transition: none;
   }
 }
