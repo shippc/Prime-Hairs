@@ -80,9 +80,14 @@
               </li>
             </ul>
             <!-- Close button -->
-            <div class="nav-close" id="nav-close">
-              <i class="ri-close-line"></i>
-            </div>
+            <button
+              type="button"
+              class="nav-close"
+              id="nav-close"
+              aria-label="Fechar menu"
+            >
+              <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
         <div class="container-icons">
@@ -112,9 +117,16 @@
               <i class="ri-user-line" aria-hidden="true"></i>
             </button>
             <!-- Toggle button -->
-            <div class="nav-toggle" id="nav-toggle">
-              <i class="ri-menu-line"></i>
-            </div>
+            <button
+              type="button"
+              class="nav-toggle"
+              id="nav-toggle"
+              aria-label="Abrir ou fechar menu"
+              aria-controls="nav-menu"
+              aria-expanded="false"
+            >
+              <i class="ri-menu-line" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </nav>
