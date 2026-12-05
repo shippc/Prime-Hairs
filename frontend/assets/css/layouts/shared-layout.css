@@ -1,0 +1,38 @@
+/*=============== 05. SHARED LAYOUT ===============*/
+
+/*---------- Section layout ----------*/
+
+.section {
+  padding: var(--space-4-5) 0 var(--space-2-5);
+}
+
+.section-title {
+  font-size: var(--h2-font-size);
+  color: var(--title-color);
+  text-align: center;
+  text-transform: capitalize;
+  margin-bottom: var(--mb-2);
+}
+
+/*---------- Content container ----------*/
+
+.container {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/*---------- Grid layout ----------*/
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1-5);
+}
+
+/*---------- Main content ----------*/
+
+.main {
+  position: relative;
+  min-height: 100vh;
+}
