@@ -1,79 +1,396 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- ===== BOX ICONS ===== -->
-    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/user.css">
-    <title>Prime Hairs</title>
-</head>
-
-<body id="body-user">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendamentos e serviços | Prime Hairs</title>
+    <!-- Theme initialization -->
+    <script>
+      (() => {
+        try {
+          const theme =
+            localStorage.getItem("prime-hairs-theme") ||
+            localStorage.getItem("selected-theme") ||
+            "light";
+          document.documentElement.classList.toggle(
+            "dark-theme",
+            theme === "dark",
+          );
+        } catch (error) {
+          console.warn("Não foi possível recuperar o tema.", error);
+        }
+      })();
+      document.documentElement.classList.add("is-loading");
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("is-loading");
+      }, 3000);
+    </script>
+    <!-- Remix Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css"
+    />
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="admin-page scheduling-page" id="body-user">
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+    <!-- Administrative header -->
     <header class="header-user" id="header-user">
-        <div class="header-toggle-user">
-            <i class="bx bx-menu" id="header-toggle-user"></i>
-        </div>
-        <div class="header-img-user">
-            <img src="assets/img/user-img-perfil.jpg" alt="this image was not found">
-        </div>
+      <div class="product-header-start">
+        <button
+          type="button"
+          class="product-icon-button header-toggle-user"
+          id="header-toggle-user"
+          aria-controls="nav-bar"
+          aria-expanded="false"
+          aria-label="Abrir menu lateral"
+        >
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+        <span class="product-breadcrumb">Área administrativa / Serviços</span>
+        <span class="product-mobile-brand">Prime Hairs</span>
+      </div>
+      <div class="product-header-actions">
+        <button
+          type="button"
+          class="nav-theme change-theme product-icon-button"
+          id="theme-button"
+          aria-label="Alternar tema"
+          aria-pressed="false"
+        >
+          <i class="ri-moon-line" aria-hidden="true"></i>
+        </button>
+        <span class="product-avatar" aria-hidden="true"
+          ><i class="ri-user-line"></i
+        ></span>
+      </div>
     </header>
-    <div class="l-navbar" id="nav-bar">
-        <nav class="nav-user">
-            <div>
-                <a href="" class="nav-logo-user">
-                    <i class="bx bx-layer nav-logo-icon-user"></i>
-                    <span class="nav-logo-name-user">Prime Hairs</span>
-                </a>
-                <div class="nav-list-user">
-                    <a href="cashback.html" class="nav-link-user">
-                        <i class="bx bx-dollar nav-icon-user"></i>
-                        <span class="nav-name-user">Cashback</span>
-                    </a>
-                    <a href="config.html" class="nav-link-user">
-                        <i class="bx bx-cog nav-icon-user"></i>
-                        <span class="nav-name-user">Configurações</span>
-                    </a>
-                    <a href="cuts.html" class="nav-link-user">
-                        <i class="bx bx-face nav-icon-user"></i>
-                        <span class="nav-name-user">Estilos</span>
-                    </a>                    
-                    <a href="feedback.html" class="nav-link-user">
-                        <i class="bx bx-star nav-icon-user"></i>
-                        <span class="nav-name-user">Feedbacks</span>
-                    </a>
-                    <a href="history.html" class="nav-link-user">
-                        <i class="bx bx-history nav-icon-user"></i>
-                        <span class="nav-name-user">Histórico</span>
-                    </a>
-                    <a href="produts.html" class="nav-link-user">
-                        <i class="bx bx-package nav-icon-user"></i>
-                        <span class="nav-name-user">Produtos</span>
-                    </a>
-                    <a href="services.html" class="nav-link-user active">
-                        <i class="bx bx-cut nav-icon-user"></i>
-                        <span class="nav-name-user">Serviços</span>
-                    </a>
+    <!-- Administrative navigation -->
+    <aside class="l-navbar" id="nav-bar" aria-label="Área administrativa">
+      <nav class="nav-user" aria-label="Menu administrativo">
+        <div class="product-sidebar-top">
+          <a
+            href="index.html"
+            class="nav-logo-user"
+            aria-label="Prime Hairs — página inicial"
+            title="Prime Hairs"
+          >
+            <i class="ri-stack-line nav-logo-icon-user" aria-hidden="true"></i>
+            <span class="nav-logo-name-user">Prime Hairs</span>
+          </a>
+          <button
+            type="button"
+            class="product-icon-button product-sidebar-close"
+            id="product-sidebar-close"
+            aria-label="Fechar menu lateral"
+          >
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="nav-list-user">
+          <a
+            href="cashback.html"
+            class="nav-link-user"
+            aria-label="Cashback"
+            title="Cashback"
+          >
+            <i class="ri-wallet-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Cashback</span>
+          </a>
+          <a
+            href="config.html"
+            class="nav-link-user"
+            aria-label="Configurações"
+            title="Configurações"
+          >
+            <i class="ri-settings-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Configurações</span>
+          </a>
+          <a
+            href="cuts.html"
+            class="nav-link-user"
+            aria-label="Cortes"
+            title="Cortes"
+          >
+            <i class="ri-scissors-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Cortes</span>
+          </a>
+          <a
+            href="feedback.html"
+            class="nav-link-user"
+            aria-label="Feedbacks"
+            title="Feedbacks"
+          >
+            <i class="ri-star-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Feedbacks</span>
+          </a>
+          <a
+            href="history.html"
+            class="nav-link-user"
+            aria-label="Histórico"
+            title="Histórico"
+          >
+            <i class="ri-history-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Histórico</span>
+          </a>
+          <a
+            href="produts.html"
+            class="nav-link-user"
+            aria-label="Produtos"
+            title="Produtos"
+          >
+            <i class="ri-box-3-line nav-icon-user" aria-hidden="true"></i>
+            <span class="nav-name-user">Produtos</span>
+          </a>
+          <a
+            href="services.html"
+            class="nav-link-user active"
+            aria-current="page"
+            aria-label="Serviços"
+            title="Serviços"
+          >
+            <i
+              class="ri-calendar-check-line nav-icon-user"
+              aria-hidden="true"
+            ></i>
+            <span class="nav-name-user">Serviços</span>
+          </a>
+        </div>
+        <a
+          href="index.html"
+          class="nav-link-user product-exit"
+          aria-label="Voltar ao site"
+          title="Voltar ao site"
+        >
+          <i class="ri-arrow-left-line nav-icon-user" aria-hidden="true"></i>
+          <span class="nav-name-user">Voltar ao site</span>
+        </a>
+      </nav>
+    </aside>
+    <button
+      type="button"
+      class="product-sidebar-overlay"
+      id="product-sidebar-overlay"
+      aria-label="Fechar menu lateral"
+      tabindex="-1"
+      hidden
+    ></button>
+    <main class="product-main" id="main-content" tabindex="-1">
+      <div class="product-page-heading">
+        <span class="product-eyebrow">ATENDIMENTOS</span>
+        <h1>Agendamentos e serviços</h1>
+        <p>Reserve horários e acompanhe os atendimentos do salão.</p>
+      </div>
+      <nav class="booking-navigation" aria-label="Funções de agendamento">
+        <button
+          class="product-action"
+          type="button"
+          data-booking-view="booking"
+          aria-controls="booking-view"
+          aria-pressed="true"
+          disabled
+        >
+          <i class="ri-calendar-line" aria-hidden="true"></i> Agendar corte</button
+        ><button
+          class="product-action"
+          type="button"
+          data-booking-view="operations"
+          aria-controls="operations-view"
+          aria-pressed="false"
+          disabled
+        >
+          <i class="ri-scissors-line" aria-hidden="true"></i> Controle de
+          serviços
+        </button>
+      </nav>
+      <p class="product-notice">
+        <i class="ri-information-line" aria-hidden="true"></i> Protótipo local.
+        Utilize somente dados fictícios. Nenhuma informação será enviada ou
+        persistida.
+      </p>
+      <section
+        id="booking-view"
+        class="booking-panel product-form"
+        aria-labelledby="booking-title"
+      >
+        <form id="booking-form" method="post" novalidate>
+          <fieldset id="booking-fields" class="product-fields" disabled>
+            <legend class="product-sr-only">Dados do agendamento</legend>
+            <div class="booking-content">
+              <h2 id="booking-title">Novo agendamento</h2>
+              <div class="booking-grid">
+                <div class="product-field booking-wide">
+                  <label for="booking-name">Nome completo *</label
+                  ><input
+                    class="form-input"
+                    id="booking-name"
+                    autocomplete="name"
+                    required
+                    maxlength="120"
+                  />
                 </div>
+                <div class="product-field">
+                  <label for="booking-cpf">CPF *</label
+                  ><input
+                    class="form-input"
+                    id="booking-cpf"
+                    inputmode="numeric"
+                    maxlength="14"
+                    placeholder="000.000.000-00"
+                    required
+                  />
+                </div>
+                <div class="product-field">
+                  <label for="booking-phone">Telefone *</label
+                  ><input
+                    class="form-input"
+                    type="tel"
+                    id="booking-phone"
+                    autocomplete="tel"
+                    maxlength="15"
+                    placeholder="(00) 00000-0000"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="booking-divider"></div>
+              <h3>Atendimento</h3>
+              <div class="booking-grid">
+                <div class="product-field">
+                  <label for="booking-cut">Corte *</label
+                  ><select
+                    class="form-input"
+                    id="booking-cut"
+                    required
+                  ></select>
+                </div>
+                <div class="product-field">
+                  <label for="booking-barber">Barbeiro(a) *</label
+                  ><select
+                    class="form-input"
+                    id="booking-barber"
+                    required
+                  ></select>
+                </div>
+                <div class="product-field">
+                  <label for="booking-date">Data *</label
+                  ><input
+                    class="form-input"
+                    type="date"
+                    id="booking-date"
+                    required
+                  />
+                </div>
+                <div class="product-field">
+                  <label for="booking-time">Horário disponível *</label
+                  ><select
+                    class="form-input"
+                    id="booking-time"
+                    required
+                  ></select>
+                </div>
+              </div>
+              <p
+                class="product-hint"
+                id="booking-availability"
+                role="status"
+              ></p>
+              <div class="booking-summary">
+                <div>
+                  <span>Duração estimada</span
+                  ><strong id="booking-duration">—</strong>
+                </div>
+                <div>
+                  <span>Valor sugerido</span
+                  ><strong id="booking-price">—</strong>
+                </div>
+              </div>
+              <p id="booking-message" class="product-message" role="status"></p>
+              <div class="booking-actions">
+                <button type="reset" class="product-action">Limpar</button
+                ><button type="submit" class="product-action product-primary">
+                  Confirmar agendamento
+                </button>
+              </div>
             </div>
-            <a href="#" class="nav-link-user">
-                <i class="bx bx-log-out nav-icon-user"></i>
-                <span class="nav-name-user">Deslogar</span>
-            </a>
-        </nav>
-    </div>
-
-
-    <!-- PRE LOADER -->
-    <div id="preloader" class="preloader">
+          </fieldset>
+        </form>
+      </section>
+      <section id="operations-view" hidden aria-labelledby="operations-title">
+        <div class="booking-panel booking-content">
+          <h2 id="operations-title">Atendimentos agendados</h2>
+          <div class="booking-grid booking-filters">
+            <div class="product-field">
+              <label for="operations-date">Data</label
+              ><input class="form-input" type="date" id="operations-date" />
+            </div>
+            <div class="product-field">
+              <label for="operations-barber">Profissional</label
+              ><select class="form-input" id="operations-barber"></select>
+            </div>
+            <div class="product-field">
+              <label for="operations-status">Status</label
+              ><select class="form-input" id="operations-status">
+                <option value="">Todos</option>
+                <option value="scheduled">Agendado</option>
+                <option value="present">Presença confirmada</option>
+                <option value="running">Em atendimento</option>
+                <option value="finished">Finalizado</option>
+                <option value="closed">Baixado</option>
+                <option value="cancelled">Cancelado</option>
+              </select>
+            </div>
+            <div class="product-field">
+              <label for="operations-search"
+                >Cliente, CPF, telefone ou corte</label
+              ><input
+                class="form-input"
+                type="search"
+                id="operations-search"
+                placeholder="Pesquisar"
+              />
+            </div>
+          </div>
+          <div class="booking-actions">
+            <button class="product-action" id="operations-clear" type="button">
+              Limpar filtros
+            </button>
+          </div>
+          <p class="product-hint" id="operations-count" role="status"></p>
+          <div id="operations-list" class="booking-list"></div>
+        </div>
+        <section
+          class="booking-panel booking-content"
+          id="operations-detail"
+          hidden
+          aria-labelledby="operations-detail-title"
+        >
+          <div class="booking-detail-heading">
+            <h2 id="operations-detail-title" tabindex="-1">
+              Detalhes do atendimento
+            </h2>
+            <button type="button" id="operations-close" class="product-action">
+              Fechar
+            </button>
+          </div>
+          <div id="operations-body" class="booking-content"></div>
+          <p class="product-message" id="operations-message" role="status"></p>
+        </section>
+      </section>
+      <noscript
+        ><p>Ative o JavaScript para utilizar esta demonstração.</p></noscript
+      >
+    </main>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-content">
         <div class="loader"></div>
+        <span class="preloader-brand">Prime Hairs</span>
+        <span class="preloader-text">Carregando...</span>
+      </div>
     </div>
-
-    <!-- MAIN JS -->
-    <script src="assets/js/user.js"></script>
-</body>
-
-
+    <!-- Main script -->
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>

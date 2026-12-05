@@ -3135,17 +3135,212 @@ html.dark-theme .products-page .stock-workspace select {
 
 /*=============== 26. HAIRCUT SCHEDULING ===============*/
 
-/* Reserved for future implementation. Reuse existing shared components. */
+/*=============== 26. HAIRCUT SCHEDULING ===============*/
 
-/*---------- Calendar and date navigation ----------*/
+/*---------- Navigation ----------*/
 
-/*---------- Haircut and professional selection ----------*/
+.scheduling-page .booking-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-0-5);
+  margin-bottom: var(--space-1);
+}
 
-/*---------- Available time slots ----------*/
+.scheduling-page .booking-navigation .product-action {
+  flex-direction: column;
+  white-space: normal;
+  text-align: center;
+}
 
-/*---------- Booking summary and confirmation ----------*/
+.scheduling-page .booking-navigation [aria-pressed="true"] {
+  background: var(--first-color);
+  color: var(--white-color);
+  border-color: var(--first-color);
+}
 
-/*---------- Appointment states ----------*/
+/*---------- Panel and content ----------*/
+
+.scheduling-page .booking-panel {
+  min-width: 0;
+  background: var(--container-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.scheduling-page .booking-content {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-1);
+}
+
+.scheduling-page .booking-content h2 {
+  font-size: var(--h2-font-size);
+}
+
+/*---------- Form layout ----------*/
+
+.scheduling-page .booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.scheduling-page .booking-wide {
+  grid-column: 1 / -1;
+}
+
+.scheduling-page .booking-divider {
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+/*---------- Booking summary ----------*/
+
+.scheduling-page .booking-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-0-75);
+  padding: var(--space-1);
+  background: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.scheduling-page .booking-summary span {
+  display: block;
+  font-size: var(--small-font-size);
+}
+
+.scheduling-page .booking-summary strong {
+  display: block;
+  color: var(--title-color);
+  font-size: var(--h3-font-size);
+  overflow-wrap: anywhere;
+}
+
+/*---------- Actions and detail heading ----------*/
+
+.scheduling-page .booking-actions,
+.scheduling-page .booking-detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.scheduling-page .booking-actions {
+  justify-content: flex-end;
+}
+
+.scheduling-page .booking-detail-heading {
+  justify-content: space-between;
+}
+
+/*---------- Appointment list ----------*/
+
+.scheduling-page .booking-list {
+  display: grid;
+  gap: var(--space-0-75);
+}
+
+.scheduling-page .booking-card {
+  display: grid;
+  gap: var(--space-0-5);
+  padding: var(--space-1);
+  background: var(--body-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.scheduling-page .booking-card h3 {
+  font-size: var(--h3-font-size);
+}
+
+/*---------- Appointment status ----------*/
+
+.scheduling-page .booking-status {
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+}
+
+/*---------- Service operation details ----------*/
+
+.scheduling-page #operations-detail {
+  margin-top: var(--space-1);
+  scroll-margin-top: var(--header-height);
+}
+
+.scheduling-page #operations-body {
+  padding: 0;
+}
+
+/*---------- Attendance confirmation ----------*/
+
+.scheduling-page .booking-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  color: var(--title-color);
+}
+
+.scheduling-page .booking-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--first-color);
+}
+
+/*---------- Additional products ----------*/
+
+.scheduling-page .booking-product-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-0-5);
+  padding-block: var(--space-0-5);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+/*---------- Customer rating ----------*/
+
+.scheduling-page .booking-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+}
+
+.scheduling-page .booking-rating label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-25);
+  padding: var(--space-0-5);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.scheduling-page .booking-rating input {
+  accent-color: var(--first-color);
+}
+
+/*---------- Customer booking layout ----------*/
+
+.booking-customer .product-main {
+  max-width: 860px;
+}
+
+.booking-customer .header-user {
+  left: 0;
+}
+
+/*---------- Visibility states ----------*/
+
+.scheduling-page [hidden],
+.scheduling-page .product-message:empty {
+  display: none;
+}
 
 /*=============== 27. SERVICE SCHEDULING ===============*/
 
@@ -3235,25 +3430,6 @@ html.dark-theme .products-page .stock-workspace select {
 /* Medium phones and small tablets */
 
 @media screen and (min-width: 568px) {
-  /*---------- Cuts ----------*/
-  .cuts-page .product-grid.cuts-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-image-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /*---------- Product stock workspace ----------*/
-  .products-page .stock-adjust-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .products-page .stock-preview-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   /*---------- Search ----------*/
 
   .search {
@@ -3316,6 +3492,35 @@ html.dark-theme .products-page .stock-workspace select {
     grid-column: span 2;
   }
 
+  /*---------- Cuts ----------*/
+  .cuts-page .product-grid.cuts-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cuts-page .cuts-image-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cuts-page .cuts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /*---------- Product stock workspace ----------*/
+  .products-page .stock-adjust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .products-page .stock-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*---------- Haircut scheduling ----------*/
+
+  .scheduling-page .booking-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scheduling-page .booking-content {
+    padding: var(--space-1-5);
+  }
+
   /*---------- Services ----------*/
 
   .services-card {
@@ -3355,6 +3560,58 @@ html.dark-theme .products-page .stock-workspace select {
 /* Tablets and small landscape layouts */
 
 @media screen and (min-width: 768px) {
+  /*---------- Design tokens ----------*/
+
+  :root {
+    --page-gutter: 1.5rem;
+  }
+
+  /*---------- Shared layout ----------*/
+
+  .section {
+    padding: 7rem 0 var(--space-2);
+  }
+
+  /*---------- Sign in & sign up page ----------*/
+
+  .sign-in-up {
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-3);
+  }
+
+  .sign-in-up-forms {
+    width: min(100%, 460px);
+  }
+
+  /*---------- Profile completion page ----------*/
+
+  .profile-page .form-container {
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-4);
+  }
+
+  .profile-page .profile-form {
+    padding: var(--space-2-5);
+  }
+
+  /*---------- Product administration ----------*/
+  :is(.products-page, .admin-page) .product-panel {
+    min-height: 22rem;
+    padding: var(--space-1-5);
+  }
+
+  :is(.products-page, .admin-page) .product-page-heading h1 {
+    font-size: var(--h1-font-size);
+  }
+
+  .products-page .product-tab {
+    flex: 1 0 auto;
+  }
+
+  :is(.products-page, .admin-page) .product-footer-actions {
+    padding: var(--space-1) var(--space-1-5);
+  }
+
   /*---------- Cuts ----------*/
   .cuts-page .cuts-navigation {
     display: flex;
@@ -3433,56 +3690,14 @@ html.dark-theme .products-page .stock-workspace select {
     padding: var(--space-1-5);
   }
 
-  /*---------- Design tokens ----------*/
+  /*---------- Haircut scheduling ----------*/
 
-  :root {
-    --page-gutter: 1.5rem;
+  .scheduling-page .booking-navigation {
+    display: flex;
   }
 
-  /*---------- Shared layout ----------*/
-
-  .section {
-    padding: 7rem 0 var(--space-2);
-  }
-
-  /*---------- Sign in & sign up page ----------*/
-
-  .sign-in-up {
-    padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--space-3);
-  }
-
-  .sign-in-up-forms {
-    width: min(100%, 460px);
-  }
-
-  /*---------- Profile completion page ----------*/
-
-  .profile-page .form-container {
-    padding-top: calc(var(--header-height) + var(--space-3));
-    padding-bottom: var(--space-4);
-  }
-
-  .profile-page .profile-form {
-    padding: var(--space-2-5);
-  }
-
-  /*---------- Product administration ----------*/
-  :is(.products-page, .admin-page) .product-panel {
-    min-height: 22rem;
-    padding: var(--space-1-5);
-  }
-
-  :is(.products-page, .admin-page) .product-page-heading h1 {
-    font-size: var(--h1-font-size);
-  }
-
-  .products-page .product-tab {
-    flex: 1 0 auto;
-  }
-
-  :is(.products-page, .admin-page) .product-footer-actions {
-    padding: var(--space-1) var(--space-1-5);
+  .scheduling-page .booking-navigation .product-action {
+    flex-direction: row;
   }
 
   /*---------- Home ----------*/
@@ -3585,17 +3800,6 @@ html.dark-theme .products-page .stock-workspace select {
 /* Desktops: match the navigation breakpoint used by JavaScript */
 
 @media screen and (min-width: 1024px) {
-  /*---------- Cuts ----------*/
-  .cuts-page .product-grid.cuts-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-image-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .cuts-page .cuts-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   /*---------- Design tokens ----------*/
 
   :root {
@@ -3707,6 +3911,27 @@ html.dark-theme .products-page .stock-workspace select {
 
   :is(.products-page, .admin-page) .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*---------- Cuts ----------*/
+  .cuts-page .product-grid.cuts-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cuts-page .cuts-image-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cuts-page .cuts-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*---------- Haircut scheduling ----------*/
+
+  .booking-customer.admin-page {
+    padding-left: 0;
+  }
+
+  .booking-customer.admin-page .header-user {
+    left: 0;
   }
 
   /*---------- Home ----------*/
