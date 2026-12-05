@@ -49,6 +49,7 @@
           <i class="ri-menu-line" aria-hidden="true"></i>
         </button>
         <span class="product-breadcrumb">Área administrativa / Produtos</span>
+        <span class="product-mobile-brand">Prime Hairs</span>
       </div>
       <div class="product-header-actions">
         <button
@@ -180,8 +181,18 @@
       <div class="product-page-heading">
         <div>
           <span class="product-eyebrow">CATÁLOGO</span>
-          <h1>Gerenciamento de produtos</h1>
-          <p>Cadastre produtos e acompanhe as movimentações de estoque.</p>
+          <h1>
+            <span class="product-heading-desktop"
+              >Gerenciamento de produtos</span
+            ><span class="product-heading-mobile">Produtos</span>
+          </h1>
+          <p>
+            <span class="product-heading-desktop"
+              >Cadastre produtos e acompanhe as movimentações de estoque.</span
+            ><span class="product-heading-mobile"
+              >Gerencie seu catálogo e estoque.</span
+            >
+          </p>
         </div>
       </div>
       <!-- Product workspace navigation -->
@@ -194,7 +205,7 @@
           aria-pressed="true"
           disabled
         >
-          <i class="ri-box-3-line" aria-hidden="true"></i> Cadastro
+          <i class="ri-box-3-line" aria-hidden="true"></i><span>Cadastro</span>
         </button>
         <button
           type="button"
@@ -204,7 +215,8 @@
           aria-pressed="false"
           disabled
         >
-          <i class="ri-arrow-down-line" aria-hidden="true"></i> Entradas
+          <i class="ri-arrow-down-line" aria-hidden="true"></i
+          ><span>Entradas</span>
         </button>
         <button
           type="button"
@@ -214,7 +226,7 @@
           aria-pressed="false"
           disabled
         >
-          <i class="ri-arrow-up-line" aria-hidden="true"></i> Saídas
+          <i class="ri-arrow-up-line" aria-hidden="true"></i><span>Saídas</span>
         </button>
         <button
           type="button"
@@ -224,7 +236,8 @@
           aria-pressed="false"
           disabled
         >
-          <i class="ri-equalizer-line" aria-hidden="true"></i> Ajuste de estoque
+          <i class="ri-equalizer-line" aria-hidden="true"></i
+          ><span>Ajuste de estoque</span>
         </button>
       </nav>
       <section
@@ -245,23 +258,41 @@
           >
             <i class="ri-add-line" aria-hidden="true"></i> Incluir
           </button>
-          <button type="button" class="product-action" disabled>
-            <i class="ri-search-line" aria-hidden="true"></i> Pesquisar
+          <button
+            type="button"
+            class="product-action product-more-toggle"
+            id="product-more-toggle"
+            aria-controls="product-more-actions"
+            aria-expanded="false"
+            aria-label="Mais operações"
+            disabled
+          >
+            <i class="ri-more-2-fill" aria-hidden="true"></i>
           </button>
-          <button type="button" class="product-action" disabled>
-            <i class="ri-list-unordered" aria-hidden="true"></i> Listar
-          </button>
-          <button type="button" class="product-action" disabled>
-            <i class="ri-pencil-line" aria-hidden="true"></i> Alterar
-          </button>
-          <button type="button" class="product-action" disabled>
-            <i class="ri-delete-bin-line" aria-hidden="true"></i> Excluir
-          </button>
+          <div class="product-more-actions" id="product-more-actions">
+            <button type="button" class="product-action" disabled>
+              <i class="ri-search-line" aria-hidden="true"></i> Pesquisar
+            </button>
+            <button type="button" class="product-action" disabled>
+              <i class="ri-list-unordered" aria-hidden="true"></i> Listar
+            </button>
+            <button type="button" class="product-action" disabled>
+              <i class="ri-pencil-line" aria-hidden="true"></i> Alterar
+            </button>
+            <button type="button" class="product-action" disabled>
+              <i class="ri-delete-bin-line" aria-hidden="true"></i> Excluir
+            </button>
+          </div>
         </div>
         <p class="product-notice" id="product-prototype-notice">
-          <i class="ri-information-line" aria-hidden="true"></i> Protótipo
-          front-end. Nenhum produto será gravado. Operações de consulta e
-          alteração aguardam a API.
+          <i class="ri-information-line" aria-hidden="true"></i>
+          <span
+            >Modo demonstração. Nenhum produto será gravado.<span
+              class="product-notice-extra"
+            >
+              Operações de consulta e alteração aguardam a API.</span
+            ></span
+          >
         </p>
         <form
           class="form product-form"
@@ -272,6 +303,19 @@
         >
           <fieldset class="product-fields" id="product-fields" disabled>
             <legend class="product-sr-only">Dados do produto</legend>
+            <!-- Compact mobile tab selector -->
+            <div class="product-mobile-tabs">
+              <label for="product-tab-select" class="product-mobile-tab-label"
+                >Seção do cadastro</label
+              >
+              <select class="form-input" id="product-tab-select">
+                <option value="0">01 — Geral</option>
+                <option value="1">02 — Comercial</option>
+                <option value="2">03 — Estoque</option>
+                <option value="3">04 — Fiscal</option>
+                <option value="4">05 — Complementar</option>
+              </select>
+            </div>
             <!-- Product tabs -->
             <div
               class="product-tabs"
