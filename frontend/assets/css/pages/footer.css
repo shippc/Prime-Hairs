@@ -1,0 +1,88 @@
+/*=============== 18. FOOTER ===============*/
+
+/*---------- Footer layout ----------*/
+
+.footer-container {
+  row-gap: var(--space-5);
+  text-align: center;
+}
+
+.footer-content {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  row-gap: var(--space-3-5);
+  overflow-wrap: anywhere;
+}
+
+/*---------- Brand and headings ----------*/
+
+.footer-title,
+.footer-subtitle {
+  font-size: var(--h3-font-size);
+}
+
+.footer-title {
+  margin-bottom: var(--mb-0-5);
+}
+
+.footer-description {
+  margin-bottom: var(--mb-0-75);
+}
+
+/*---------- Social links ----------*/
+
+.footer-social-link {
+  font-size: 1.48rem;
+  color: var(--title-color);
+  margin-right: var(--mb-0-75);
+}
+
+.footer-social-link:hover {
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
+}
+
+/*---------- Navigation links ----------*/
+
+.footer-subtitle {
+  margin-bottom: var(--mb-1);
+}
+
+.footer-item {
+  margin-bottom: var(--mb-0-75);
+}
+
+.footer-link {
+  color: var(--text-color);
+}
+
+.footer-link:hover {
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
+}
+
+/*---------- Copyright and legal links ----------*/
+
+.footer-rights {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-1-5);
+  text-align: center;
+}
+
+.footer-copy,
+.footer-terms-link {
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+}
+
+.footer-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-75) var(--space-1-5);
+  justify-content: center;
+}
+
+.footer-terms-link:hover {
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
+}
