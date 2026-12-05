@@ -199,6 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   const servicesContainer = document.querySelector(".services-container");
+  const autoplayButton = document.getElementById("services-autoplay");
 
   // Validate the library and carousel container
   if (typeof Swiper !== "function" || !servicesContainer) return;
@@ -219,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  new Swiper(servicesContainer, {
+  const swiper = new Swiper(servicesContainer, {
     // Coverflow effect
     effect: "coverflow",
     coverflowEffect: {
@@ -281,6 +282,53 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         : false,
   });
+
+  // Validate autoplay availability
+  if (
+    !autoplayButton ||
+    reducedMotion ||
+    slides.length <= 1 ||
+    typeof swiper.autoplay?.start !== "function" ||
+    typeof swiper.autoplay?.stop !== "function"
+  ) {
+    return;
+  }
+
+  const autoplayIcon = autoplayButton.querySelector("i");
+  const autoplayText = autoplayButton.querySelector("span");
+
+  // Synchronize the autoplay control
+  const updateAutoplayButton = () => {
+    const isPlaying = swiper.autoplay.running;
+
+    autoplayIcon?.classList.toggle("ri-pause-line", isPlaying);
+    autoplayIcon?.classList.toggle("ri-play-line", !isPlaying);
+
+    if (autoplayText) {
+      autoplayText.textContent = isPlaying
+        ? "Pausar animação"
+        : "Retomar animação";
+    }
+  };
+
+  // Toggle automatic slide transitions
+  autoplayButton.addEventListener("click", () => {
+    if (swiper.autoplay.running) {
+      swiper.autoplay.stop();
+    } else {
+      swiper.autoplay.start();
+    }
+
+    updateAutoplayButton();
+  });
+
+  // Synchronize autoplay state changes
+  swiper.on("autoplayStart", updateAutoplayButton);
+  swiper.on("autoplayStop", updateAutoplayButton);
+
+  // Initialize and display the control
+  updateAutoplayButton();
+  autoplayButton.hidden = false;
 });
 
 /*==================== EMAIL JS ====================*/

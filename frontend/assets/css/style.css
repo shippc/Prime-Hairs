@@ -1107,6 +1107,37 @@ body.login-open {
   align-items: center;
 }
 
+/*---------- Autoplay control ----------*/
+
+.services-autoplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0-5);
+  margin: var(--space-1-5) auto 0;
+  padding: var(--space-0-5) var(--space-0-75);
+  background-color: transparent;
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: color var(--transition-normal);
+}
+
+.services-autoplay i {
+  font-size: var(--icon-size-sm);
+  line-height: 1;
+}
+
+.services-autoplay:hover,
+.services-autoplay:focus-visible {
+  color: var(--accent-text-color);
+}
+
+.services-autoplay[hidden] {
+  display: none;
+}
+
 /*=============== 14. HAIRS ===============*/
 
 /*---------- Card grid ----------*/
