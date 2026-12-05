@@ -198,11 +198,28 @@ document.addEventListener("DOMContentLoaded", () => {
 /*==================== SWIPER SERVICES ====================*/
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (typeof Swiper !== "function") return;
+  const servicesContainer = document.querySelector(".services-container");
 
-  if (!document.querySelector(".services-container")) return;
+  // Validate the library and carousel container
+  if (typeof Swiper !== "function" || !servicesContainer) return;
 
-  new Swiper(".services-container", {
+  // Prevent duplicate initialization
+  if (servicesContainer.swiper) return;
+
+  const slides = servicesContainer.querySelectorAll(".swiper-slide");
+  const pagination = servicesContainer.querySelector(".swiper-pagination");
+  const nextButton = servicesContainer.querySelector(".swiper-button-next");
+  const prevButton = servicesContainer.querySelector(".swiper-button-prev");
+
+  // Validate available slides
+  if (!slides.length) return;
+
+  // Respect the user's motion preference
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  new Swiper(servicesContainer, {
     // Coverflow effect
     effect: "coverflow",
     coverflowEffect: {
@@ -213,31 +230,56 @@ document.addEventListener("DOMContentLoaded", () => {
     },
 
     // General settings
-    grabCursor: true,
+    grabCursor: slides.length > 1,
     centeredSlides: true,
     slidesPerView: "auto",
-    loop: true,
+    loop: slides.length > 1,
     spaceBetween: 32,
-    speed: 800,
+    speed: reducedMotion ? 0 : 800,
 
     // Automatic slide transition
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
+    autoplay:
+      reducedMotion || slides.length <= 1
+        ? false
+        : {
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          },
+
+    // Keyboard navigation
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true,
+      pageUpDown: false,
     },
 
-    // Pagination
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
+    // Accessibility
+    a11y: {
+      enabled: true,
+      prevSlideMessage: "Serviço anterior",
+      nextSlideMessage: "Próximo serviço",
+      firstSlideMessage: "Primeiro serviço",
+      lastSlideMessage: "Último serviço",
+      paginationBulletMessage: "Ir para o serviço {{index}}",
     },
 
-    // Navigation
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
+    // Optional pagination
+    pagination: pagination
+      ? {
+          el: pagination,
+          clickable: true,
+        }
+      : false,
+
+    // Optional navigation controls
+    navigation:
+      nextButton && prevButton
+        ? {
+            nextEl: nextButton,
+            prevEl: prevButton,
+          }
+        : false,
   });
 });
 
