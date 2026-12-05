@@ -158,7 +158,7 @@
 
 /*=============== 03. DARK THEME ===============*/
 
-body.dark-theme {
+html.dark-theme {
   --first-color-second: hsl(230, 60%, 40%);
   --title-color: hsl(230, 100%, 98%);
   --text-color: hsl(230, 20%, 85%);

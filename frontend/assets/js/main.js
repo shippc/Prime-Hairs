@@ -425,20 +425,23 @@ document.addEventListener("DOMContentLoaded", () => {
 /*==================== DARK LIGHT THEME ====================*/
 
 document.addEventListener("DOMContentLoaded", () => {
+  const root = document.documentElement;
   const themeButton = document.getElementById("theme-button");
+  const themeIcon = themeButton?.querySelector("i");
 
-  if (!themeButton) return;
-
-  const themeIcon = themeButton.querySelector("i");
   const darkThemeClass = "dark-theme";
   const storageKey = "prime-hairs-theme";
 
-  /* Apply the selected theme */
+  // Check the current theme
+  const isDarkTheme = () => {
+    return root.classList.contains(darkThemeClass);
+  };
 
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
+  // Synchronize the theme button
+  const updateThemeButton = () => {
+    if (!themeButton) return;
 
-    document.body.classList.toggle(darkThemeClass, isDark);
+    const isDark = isDarkTheme();
 
     themeIcon?.classList.toggle("ri-moon-line", !isDark);
     themeIcon?.classList.toggle("ri-sun-line", isDark);
@@ -451,26 +454,32 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   };
 
-  /* Restore the saved theme preference */
+  // Apply the selected theme
+  const applyTheme = (theme) => {
+    root.classList.toggle(darkThemeClass, theme === "dark");
 
-  let savedTheme = "light";
+    updateThemeButton();
+  };
 
+  // Restore the saved theme preference
   try {
-    savedTheme =
+    const savedTheme =
       localStorage.getItem(storageKey) ||
       localStorage.getItem("selected-theme") ||
       "light";
+
+    applyTheme(savedTheme);
   } catch (error) {
+    updateThemeButton();
     console.warn("Não foi possível recuperar o tema.", error);
   }
 
-  applyTheme(savedTheme);
+  // Validate the theme control
+  if (!themeButton) return;
 
-  /* Toggle the theme */
-
+  // Toggle and persist the selected theme
   themeButton.addEventListener("click", () => {
-    const isDark = document.body.classList.contains(darkThemeClass);
-    const newTheme = isDark ? "light" : "dark";
+    const newTheme = isDarkTheme() ? "light" : "dark";
 
     applyTheme(newTheme);
 
