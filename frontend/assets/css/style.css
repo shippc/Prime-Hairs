@@ -1,7 +1,7 @@
 /*====================================================================
   PRIME HAIRS | MAIN STYLESHEET
   Architecture: mobile-first, section-based, single stylesheet.
-  Maintenance: edit the base component in its numbered section; add
+  Maintenance: reuse semantic tokens; edit the base component in its numbered section; add
   responsive overrides only in Section 24. Keep existing public classes
   and state selectors compatible with the HTML and JavaScript.
 
@@ -62,6 +62,13 @@
   --scroll-bar-color: hsl(var(--hue-color), 12%, 90%);
   --scroll-thumb-color: hsl(var(--hue-color), 12%, 75%);
 
+  /*========== Semantic colors ==========*/
+  --accent-text-color: var(--first-color);
+  --search-overlay-color: hsl(230, 75%, 32%);
+  --modal-backdrop-color: hsla(230, 75%, 10%, 0.55);
+  --success-color: #4caf50;
+  --danger-color: #f44336;
+
   /*========== Font and typography ==========*/
   /*.5rem = 8px | 1rem = 16px ...*/
   --body-font: "Syne", sans-serif;
@@ -79,24 +86,72 @@
   --font-regular: 400;
   --font-medium: 500;
   --font-semi-bold: 600;
+  --font-bold: 700;
 
-  /*========== Bottom margins ==========*/
-  --mb-0-25: 0.25rem;
-  --mb-0-5: 0.5rem;
-  --mb-0-75: 0.75rem;
-  --mb-1: 1rem;
-  --mb-1-25: 1.25rem;
-  --mb-1-5: 1.5rem;
-  --mb-2: 2rem;
-  --mb-2-5: 2.5rem;
+  /*========== Fixed control and icon sizes ==========*/
+  --input-font-size: 1rem;
+  --icon-size-sm: 1.25rem;
+  --icon-size-md: var(--big-font-size);
+
+  /*========== Spacing scale ==========*/
+  --space-0-25: 0.25rem;
+  --space-0-5: 0.5rem;
+  --space-0-75: 0.75rem;
+  --space-1: 1rem;
+  --space-1-25: 1.25rem;
+  --space-1-5: 1.5rem;
+  --space-1-75: 1.75rem;
+  --space-2: 2rem;
+  --space-2-25: 2.25rem;
+  --space-2-5: 2.5rem;
+  --space-3: 3rem;
+  --space-3-5: 3.5rem;
+  --space-4: 4rem;
+  --space-4-5: 4.5rem;
+  --space-5: 5rem;
+  --space-10: 10rem;
+
+  /*========== Bottom margin aliases (public tokens) ==========*/
+  --mb-0-25: var(--space-0-25);
+  --mb-0-5: var(--space-0-5);
+  --mb-0-75: var(--space-0-75);
+  --mb-1: var(--space-1);
+  --mb-1-25: var(--space-1-25);
+  --mb-1-5: var(--space-1-5);
+  --mb-2: var(--space-2);
+  --mb-2-5: var(--space-2-5);
+
+  /*========== Borders and radii ==========*/
+  --border-width: 1px;
+  --focus-width: 2px;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-form-control: 5px;
+
+  /*========== Motion ==========*/
+  --transition-fast: 0.3s;
+  --transition-normal: 0.4s;
+  --transition-slow: 0.5s;
+
+  /*========== Shadows ==========*/
+  --shadow-header: 0 2px 16px hsla(230, 75%, 32%, 0.15);
+  --shadow-menu: 0 8px 16px hsla(230, 75%, 32%, 0.15);
+  --shadow-search: 0 8px 32px hsla(230, 75%, 15%, 0.2);
+  --shadow-modal: 0 16px 48px hsla(230, 75%, 15%, 0.25);
+  --shadow-focus: 0 0 0 3px
+    color-mix(in srgb, var(--first-color) 15%, transparent);
+  --shadow-button: 0 4px 20px
+    color-mix(in srgb, var(--first-color) 25%, transparent);
+  --shadow-auth: 0 8px 20px rgba(35, 0, 77, 0.2);
 
   /*========== z index ==========*/
   --z-tooltip: 10;
   --z-fixed: 100;
   --z-modal: 1000;
+  --z-preloader: 9999;
 
   /*========== Hover overlay ==========*/
-  --img-transition: 0.3s;
+  --img-transition: var(--transition-fast);
   --img-hidden: hidden;
   --img-scale: scale(1.1);
 }
@@ -115,6 +170,7 @@ body.dark-theme {
   --input-color-sign-in-up: hsl(233, 55%, 20%);
   --scroll-bar-color: hsl(230, 12%, 48%);
   --scroll-thumb-color: hsl(230, 12%, 36%);
+  --accent-text-color: var(--first-color-lighter);
 }
 
 /*=============== 04. BASE & RESET ===============*/
@@ -184,7 +240,7 @@ input {
 /*---------- Keyboard accessibility ----------*/
 /* Visible keyboard focus without changing the default appearance */
 :where(a, button, input, textarea):focus-visible {
-  outline: 2px solid var(--first-color-lighter);
+  outline: var(--focus-width) solid var(--first-color-lighter);
   outline-offset: 3px;
 }
 
@@ -201,7 +257,7 @@ label {
 
 /*---------- Section layout ----------*/
 .section {
-  padding: 4.5rem 0 2.5rem;
+  padding: var(--space-4-5) 0 var(--space-2-5);
 }
 
 .section-title {
@@ -222,7 +278,7 @@ label {
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-1-5);
 }
 
 /*---------- Main content ----------*/
@@ -236,9 +292,9 @@ label {
 .button {
   display: inline-block;
   background-color: var(--first-color);
-  padding: 1rem 2rem;
+  padding: var(--space-1) var(--space-2);
   font-weight: var(--font-semi-bold);
-  transition: 0.3s;
+  transition: var(--transition-fast);
 }
 
 .button:hover {
@@ -248,7 +304,7 @@ label {
 .button-flex {
   display: flex;
   align-items: center;
-  column-gap: 0.25rem;
+  column-gap: var(--space-0-25);
 }
 
 .button-link {
@@ -281,7 +337,7 @@ label {
   left: 0;
   width: 100%;
   background-color: var(--body-color);
-  box-shadow: 0 2px 16px hsla(230, 75%, 32%, 0.15);
+  box-shadow: var(--shadow-header);
   z-index: var(--z-fixed);
 }
 
@@ -290,7 +346,7 @@ label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: clamp(0.5rem, 2vw, 1rem);
+  gap: clamp(var(--space-0-5), 2vw, var(--space-1));
 }
 
 /*---------- Brand ----------*/
@@ -304,24 +360,24 @@ label {
   font-weight: var(--font-semi-bold);
   font-size: clamp(0.8rem, 4vw, 1rem);
   white-space: nowrap;
-  transition: color 0.4s;
+  transition: color var(--transition-normal);
 }
 
 /*---------- Navigation controls ----------*/
 .nav-actions {
   display: flex;
   align-items: center;
-  column-gap: clamp(0.5rem, 3vw, 1rem);
+  column-gap: clamp(var(--space-0-5), 3vw, var(--space-1));
 }
 
 .nav-search,
 .nav-login,
 .nav-toggle,
 .nav-close {
-  font-size: 1.25rem;
+  font-size: var(--icon-size-sm);
   color: var(--title-color);
   cursor: pointer;
-  transition: color 0.4s;
+  transition: color var(--transition-normal);
 }
 
 .nav-login {
@@ -338,7 +394,7 @@ label {
 }
 
 .nav-login:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: var(--focus-width) solid var(--first-color);
   outline-offset: 5px;
 }
 
@@ -349,10 +405,10 @@ label {
   background-color: transparent;
   border: none;
   padding: 0;
-  font-size: 1.25rem;
+  font-size: var(--icon-size-sm);
   color: var(--title-color);
   cursor: pointer;
-  transition: color 0.4s;
+  transition: color var(--transition-normal);
 }
 
 :is(
@@ -367,7 +423,7 @@ label {
 }
 
 .nav-theme:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: var(--focus-width) solid var(--first-color);
   outline-offset: 5px;
 }
 
@@ -392,14 +448,14 @@ label {
   max-height: 100dvh;
   overflow-y: auto;
   background-color: var(--body-color);
-  box-shadow: 0 8px 16px hsla(230, 75%, 32%, 0.15);
-  padding: 4.5rem var(--page-gutter) 4rem;
+  box-shadow: var(--shadow-menu);
+  padding: var(--space-4-5) var(--page-gutter) var(--space-4);
   transform: translateY(-100%);
   visibility: hidden;
   pointer-events: none;
   transition:
-    transform 0.4s,
-    visibility 0.4s;
+    transform var(--transition-normal),
+    visibility var(--transition-normal);
 }
 
 .nav-toggle,
@@ -412,7 +468,7 @@ label {
 
 .nav-toggle:focus-visible,
 .nav-close:focus-visible {
-  outline: 2px solid var(--first-color-lighter);
+  outline: var(--focus-width) solid var(--first-color-lighter);
   outline-offset: 4px;
 }
 
@@ -420,20 +476,20 @@ label {
 .nav-list {
   display: flex;
   flex-direction: column;
-  row-gap: 2.5rem;
+  row-gap: var(--space-2-5);
   text-align: center;
 }
 
 .nav-link {
   color: var(--title-color);
   font-weight: var(--font-semi-bold);
-  transition: color 0.4s;
+  transition: color var(--transition-normal);
 }
 
 .nav-close {
   position: absolute;
   top: 1.15rem;
-  right: 1.5rem;
+  right: var(--space-1-5);
 }
 
 /*---------- Menu states ----------*/
@@ -455,7 +511,7 @@ label {
   background-color: var(--title-color);
   width: 100%;
   height: 2px;
-  bottom: -0.75rem;
+  bottom: calc(-1 * var(--space-0-75));
   left: 0;
 }
 
@@ -469,22 +525,22 @@ label {
   width: 100%;
   height: 100%;
   z-index: var(--z-modal);
-  background-color: hsla(230, 75%, 32%, 1);
+  background-color: var(--search-overlay-color);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   /* Safari support */
-  padding: 8rem 1.5rem 0;
+  padding: 8rem var(--space-1-5) 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s;
+  transition: opacity var(--transition-normal);
 }
 
 .search-close {
   position: absolute;
-  top: 2rem;
-  right: 2rem;
-  font-size: 1.5rem;
-  color: var(--title-color);
+  top: var(--space-2);
+  right: var(--space-2);
+  font-size: var(--icon-size-md);
+  color: var(--white-color);
   cursor: pointer;
 }
 
@@ -492,23 +548,23 @@ label {
 .search-form {
   display: flex;
   align-items: center;
-  column-gap: 0.5rem;
+  column-gap: var(--space-0-5);
   background-color: var(--container-color);
-  box-shadow: 0 8px 32px hsla(230, 75%, 15%, 0.2);
-  padding-inline: 1rem;
-  border-radius: 0.5rem;
+  box-shadow: var(--shadow-search);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-sm);
   transform: translateY(-1rem);
-  transition: transform 0.4s;
+  transition: transform var(--transition-normal);
 }
 
 .search-icon {
-  font-size: 1.25rem;
+  font-size: var(--icon-size-sm);
   color: var(--title-color);
 }
 
 .search-input {
   width: 100%;
-  padding-block: 1rem;
+  padding-block: var(--space-1);
   background-color: var(--container-color);
   color: var(--text-color);
 }
@@ -534,23 +590,23 @@ label {
 .login {
   position: fixed;
   inset: 0;
-  width: min(calc(100% - 2rem), 420px);
+  width: min(calc(100% - var(--space-2)), 420px);
   height: fit-content;
-  max-height: calc(100vh - 2rem);
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100vh - var(--space-2));
+  max-height: calc(100dvh - var(--space-2));
   margin: auto;
   padding: 0;
   overflow-y: auto;
   background-color: var(--container-color);
   color: var(--text-color);
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  box-shadow: 0 16px 48px hsla(230, 75%, 15%, 0.25);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
   z-index: var(--z-modal);
 }
 
 .login::backdrop {
-  background-color: hsla(230, 75%, 10%, 0.55);
+  background-color: var(--modal-backdrop-color);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -560,24 +616,24 @@ label {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 1.25rem;
-  padding: 2.5rem clamp(0.85rem, 5vw, 1.5rem) 2rem;
+  row-gap: var(--space-1-25);
+  padding: var(--space-2-5) clamp(0.85rem, 5vw, var(--space-1-5)) var(--space-2);
 }
 
 .login-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: var(--space-1);
+  right: var(--space-1);
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   background-color: transparent;
   color: var(--title-color);
-  border-radius: 0.5rem;
-  font-size: 1.5rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--icon-size-md);
   cursor: pointer;
-  transition: color 0.3s;
+  transition: color var(--transition-fast);
 }
 
 .login-close:hover {
@@ -594,10 +650,10 @@ label {
   place-items: center;
   width: 64px;
   height: 64px;
-  margin: 0 auto 1rem;
+  margin: 0 auto var(--space-1);
   background-color: var(--input-color);
-  border: 1px solid var(--border-color);
-  color: var(--first-color);
+  border: var(--border-width) solid var(--border-color);
+  color: var(--accent-text-color);
   border-radius: 50%;
   font-size: 1.75rem;
 }
@@ -606,7 +662,7 @@ label {
   color: var(--title-color);
   font-size: var(--h1-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--mb-0-5);
 }
 
 .login-description {
@@ -618,7 +674,7 @@ label {
 /*---------- Form fields ----------*/
 .login-group {
   display: grid;
-  row-gap: 1.25rem;
+  row-gap: var(--space-1-25);
 }
 
 .login-label {
@@ -626,42 +682,42 @@ label {
   color: var(--title-color);
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--mb-0-5);
 }
 
 .login-field {
   display: flex;
   align-items: center;
-  column-gap: 0.75rem;
-  padding-inline: 1rem;
+  column-gap: var(--space-0-75);
+  padding-inline: var(--space-1);
   background-color: var(--input-color);
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
   transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .login-field:focus-within {
   border-color: var(--first-color);
-  box-shadow: 0 0 0 3px hsla(230, 75%, 56%, 0.15);
+  box-shadow: var(--shadow-focus);
 }
 
 .login-field i {
   flex-shrink: 0;
   color: var(--text-color);
-  font-size: 1.25rem;
+  font-size: var(--icon-size-sm);
 }
 
 .login-input {
   width: 100%;
   min-width: 0;
-  padding-block: 1rem;
+  padding-block: var(--space-1);
   background-color: transparent;
   color: var(--title-color);
   border: none;
   outline: none;
-  font-size: 1rem;
+  font-size: var(--input-font-size);
 }
 
 .login-input::placeholder {
@@ -673,7 +729,7 @@ label {
 .login-forgot {
   justify-self: end;
   background-color: transparent;
-  color: var(--first-color);
+  color: var(--accent-text-color);
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
   cursor: pointer;
@@ -686,20 +742,20 @@ label {
 /*---------- Submit button ----------*/
 .login-button {
   width: 100%;
-  padding: 1rem;
+  padding: var(--space-1);
   background-color: var(--first-color);
   color: var(--white-color);
   font-weight: var(--font-semi-bold);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    background-color 0.3s,
-    box-shadow 0.3s;
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .login-button:hover {
-  background-color: hsl(230, 75%, 48%);
-  box-shadow: 0 4px 20px hsla(230, 75%, 40%, 0.25);
+  background-color: var(--first-color-second);
+  box-shadow: var(--shadow-button);
 }
 
 /*---------- Feedback ----------*/
@@ -721,14 +777,14 @@ label {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-1-25);
+  border-top: var(--border-width) solid var(--border-color);
   font-size: var(--small-font-size);
 }
 
 .login-signup button {
   background-color: transparent;
-  color: var(--first-color);
+  color: var(--accent-text-color);
   font-size: inherit;
   font-weight: var(--font-semi-bold);
   cursor: pointer;
@@ -740,14 +796,8 @@ label {
 
 /*---------- Accessibility and theme ----------*/
 .login button:focus-visible {
-  outline: 2px solid var(--first-color);
+  outline: var(--focus-width) solid var(--first-color);
   outline-offset: 4px;
-}
-
-body.dark-theme .login-icon,
-body.dark-theme .login-forgot,
-body.dark-theme .login-signup button {
-  color: var(--first-color-lighter);
 }
 
 /*---------- Dialog states and animation ----------*/
@@ -782,7 +832,7 @@ body.login-open {
 .home {
   position: relative;
   isolation: isolate;
-  background-color: var(--title-color);
+  background-color: var(--first-color-second);
 }
 
 .home-img {
@@ -803,9 +853,9 @@ body.login-open {
   grid-template-columns: max-content minmax(0, 1fr);
   align-content: center;
   align-items: end;
-  column-gap: clamp(0.5rem, 3vw, 1.5rem);
-  row-gap: clamp(1.5rem, 5vh, 3rem);
-  padding-block: calc(var(--header-height) + 1.5rem) 1.5rem;
+  column-gap: clamp(var(--space-0-5), 3vw, var(--space-1-5));
+  row-gap: clamp(var(--space-1-5), 5vh, var(--space-3));
+  padding-block: calc(var(--header-height) + var(--space-1-5)) var(--space-1-5);
 }
 
 /*---------- Hero content ----------*/
@@ -821,7 +871,6 @@ body.login-open {
 }
 
 .home-social-link,
-/*---------- Featured style teaser ----------*/
 .home-info {
   color: var(--first-color);
 }
@@ -844,7 +893,7 @@ body.login-open {
 .home-social {
   display: flex;
   flex-direction: column;
-  row-gap: 1.5rem;
+  row-gap: var(--space-1-5);
   align-self: end;
 }
 
@@ -856,15 +905,17 @@ body.login-open {
 
 .home-social-link:hover {
   color: var(--first-color);
-  transition: 0.5s;
+  transition: var(--transition-slow);
 }
 
+/*---------- Featured style teaser ----------*/
 .home-info {
   background-color: var(--first-color);
   display: flex;
-  padding: clamp(0.75rem, 4vw, 1.5rem) clamp(0.65rem, 3vw, 1rem);
+  padding: clamp(var(--space-0-75), 4vw, var(--space-1-5))
+    clamp(0.65rem, 3vw, var(--space-1));
   align-items: center;
-  column-gap: 0.5rem;
+  column-gap: var(--space-0-5);
   justify-self: end;
   align-self: end;
   width: min(100%, 278px);
@@ -913,7 +964,7 @@ body.login-open {
 }
 
 .about-container {
-  row-gap: 2.5rem;
+  row-gap: var(--space-2-5);
 }
 
 .about-description {
@@ -923,7 +974,7 @@ body.login-open {
 /*---------- Image composition ----------*/
 .about-img {
   display: flex;
-  column-gap: 1rem;
+  column-gap: var(--space-1);
   align-items: center;
   justify-content: center;
   min-width: 0;
@@ -953,7 +1004,7 @@ body.login-open {
 .services-container {
   width: min(calc(100% - 2 * var(--page-gutter)), 610px);
   min-width: 0;
-  overflow: hidden;
+  overflow: var(--img-hidden);
   position: relative;
 }
 
@@ -976,9 +1027,9 @@ body.login-open {
 
 .services-data {
   position: absolute;
-  bottom: 1.5rem;
-  left: 1rem;
-  right: 1rem;
+  bottom: var(--space-1-5);
+  left: var(--space-1);
+  right: var(--space-1);
   overflow-wrap: anywhere;
 }
 
@@ -1018,7 +1069,7 @@ body.login-open {
 
 /*---------- Section action ----------*/
 .services-info-container {
-  row-gap: 2.5rem;
+  row-gap: var(--space-2-5);
 }
 
 .services-info-data {
@@ -1062,7 +1113,7 @@ body.login-open {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0.75rem 0.75rem 0.1rem;
+  padding: var(--space-0-75) var(--space-0-75) 0.1rem;
 }
 
 /*---------- Rating and metadata ----------*/
@@ -1104,7 +1155,7 @@ body.login-open {
   position: absolute;
   right: 0;
   bottom: 0;
-  padding: 0.75rem 1rem;
+  padding: var(--space-0-75) var(--space-1);
 }
 
 .hair-img {
@@ -1121,7 +1172,7 @@ body.login-open {
 
 /*---------- Section action ----------*/
 .hair-info-container {
-  row-gap: 2.5rem;
+  row-gap: var(--space-2-5);
 }
 
 .hair-info-data {
@@ -1138,7 +1189,7 @@ body.login-open {
 /*---------- Section layout ----------*/
 
 .features-container {
-  row-gap: 2.5rem;
+  row-gap: var(--space-2-5);
   justify-items: center;
 }
 
@@ -1148,7 +1199,7 @@ body.login-open {
   width: 100%;
   max-width: 650px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(0.5rem, 3vw, 1rem);
+  column-gap: clamp(var(--space-0-5), 3vw, var(--space-1));
   justify-items: center;
   padding-inline: 0;
   text-align: center;
@@ -1170,7 +1221,7 @@ body.login-open {
 .features-img {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: var(--space-1);
   width: 100%;
   max-width: 900px;
   margin-inline: auto;
@@ -1195,7 +1246,7 @@ body.login-open {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.6s ease;
+  transition: transform var(--img-transition) ease;
 }
 
 /*---------- Image interaction ----------*/
@@ -1207,89 +1258,130 @@ body.login-open {
 
 /*=============== 16. CONTACT ===============*/
 
-/*---------- Form layout ----------*/
+/*---------- Section layout ----------*/
+
 .contact-container {
-  row-gap: 4rem;
-}
-
-.contact-group,
-.contact-form {
-  gap: 1rem;
-}
-
-.contact-form {
-  position: relative;
-}
-
-/*---------- Form fields ----------*/
-.contact-input {
-  width: 100%;
-  min-width: 0;
-  padding: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
   background-color: var(--container-color);
-  color: var(--title-color);
-  font-family: var(--body-font);
+  gap: 0;
+  overflow: var(--img-hidden);
+}
+
+/*---------- Contact content ----------*/
+
+.contact-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-2-5) var(--space-1-5);
+}
+
+.contact-subtitle {
+  display: block;
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--mb-1);
 }
 
-.contact-input::placeholder {
-  color: var(--text-color-light);
+.contact-title {
+  color: var(--title-color);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: var(--font-semi-bold);
+  line-height: 1.2;
+  margin-bottom: var(--mb-1-25);
 }
 
-.contact-area {
-  height: 10rem;
-  resize: none;
+.contact-description {
+  max-width: 340px;
+  color: var(--text-color);
+  font-size: var(--normal-font-size);
+  line-height: 1.65;
+  margin-bottom: var(--mb-2);
 }
+
+/*---------- Appointment button ----------*/
 
 .contact-button {
-  margin-top: var(--mb-1);
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-0-75);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-1-5);
+  color: var(--white-color);
+  background-color: var(--first-color);
+  font-weight: var(--font-semi-bold);
+  transition:
+    background-color var(--transition-normal),
+    box-shadow var(--transition-normal);
 }
 
-/*---------- Social links ----------*/
+.contact-button i {
+  font-size: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
+.contact-button:hover,
+.contact-button:focus-visible {
+  background-color: var(--first-color-second);
+  box-shadow: var(--shadow-button);
+}
+
+/*---------- Social media ----------*/
+
 .contact-social {
-  margin-top: var(--mb-1-5);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.75rem clamp(0.65rem, 4vw, 2rem);
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  margin-top: var(--space-2);
 }
 
 .contact-social-link {
-  color: var(--title-color);
   display: inline-flex;
-  column-gap: 0.25rem;
   align-items: center;
-  transition: 0.5s;
-}
-
-.contact-social-link i {
-  font-size: 1.5rem;
-}
-
-.contact-social-link span {
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
-}
-
-.contact-social-link:hover {
-  color: var(--first-color);
-}
-
-/*---------- Feedback states ----------*/
-.contact-message {
-  position: absolute;
-  left: 0;
-  bottom: -2rem;
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
+  justify-content: center;
   color: var(--title-color);
-  display: none;
+  font-size: var(--icon-size-md);
+  transition:
+    color var(--transition-normal),
+    transform var(--transition-normal);
 }
 
-.contact-message-show {
-  display: block;
+.contact-social-link:hover,
+.contact-social-link:focus-visible {
+  color: var(--accent-text-color);
+  transform: translateY(-3px);
+}
+
+/*---------- Contact image ----------*/
+
+.contact-image {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: var(--img-hidden);
+}
+
+.contact-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--img-transition) ease;
+}
+
+.contact-image:hover .contact-img {
+  transform: var(--img-scale);
 }
 
 /*=============== 17. NEWSLETTER ===============*/
@@ -1297,7 +1389,7 @@ body.login-open {
 /*---------- Section background and copy ----------*/
 .subscribe-bg {
   background-color: var(--first-color);
-  padding: 2.5rem var(--page-gutter);
+  padding: var(--space-2-5) var(--page-gutter);
 }
 
 .subscribe-title,
@@ -1316,10 +1408,10 @@ body.login-open {
   max-width: 470px;
   margin-inline: auto;
   background-color: var(--input-color);
-  padding: 0.5rem;
+  padding: var(--space-0-5);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-0-5);
   align-items: stretch;
 }
 
@@ -1327,14 +1419,14 @@ body.login-open {
   flex: 1 1 140px;
   min-width: 0;
   width: 100%;
-  padding: 0.75rem 0.5rem;
+  padding: var(--space-0-75) var(--space-0-5);
   background-color: var(--input-color);
   color: var(--text-color);
 }
 
 .subscribe-form .button {
   flex: 1 0 auto;
-  padding-inline: 1rem;
+  padding-inline: var(--space-1);
   color: var(--white-color);
   cursor: pointer;
 }
@@ -1347,19 +1439,18 @@ body.login-open {
 
 /*---------- Footer layout ----------*/
 .footer-container {
-  row-gap: 5rem;
+  row-gap: var(--space-5);
   text-align: center;
 }
 
 .footer-content {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  row-gap: 3.5rem;
+  row-gap: var(--space-3-5);
   overflow-wrap: anywhere;
 }
 
 /*---------- Brand and headings ----------*/
 .footer-title,
-/*---------- Navigation links ----------*/
 .footer-subtitle {
   font-size: var(--h3-font-size);
 }
@@ -1380,10 +1471,11 @@ body.login-open {
 }
 
 .footer-social-link:hover {
-  color: var(--first-color);
-  transition: 0.5s;
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
 }
 
+/*---------- Navigation links ----------*/
 .footer-subtitle {
   margin-bottom: var(--mb-1);
 }
@@ -1397,15 +1489,15 @@ body.login-open {
 }
 
 .footer-link:hover {
-  color: var(--first-color);
-  transition: 0.5s;
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
 }
 
 /*---------- Copyright and legal links ----------*/
 .footer-rights {
   display: flex;
   flex-direction: column;
-  row-gap: 1.5rem;
+  row-gap: var(--space-1-5);
   text-align: center;
 }
 
@@ -1418,27 +1510,27 @@ body.login-open {
 .footer-terms {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  gap: var(--space-0-75) var(--space-1-5);
   justify-content: center;
 }
 
 .footer-terms-link:hover {
-  color: var(--first-color);
-  transition: 0.5s;
+  color: var(--accent-text-color);
+  transition: var(--transition-slow);
 }
 
 /*=============== 19. SCROLL UP ===============*/
 
 .scrollup {
   position: fixed;
-  right: 1rem;
+  right: var(--space-1);
   bottom: -20%;
   background: var(--first-color);
-  padding: 0.5rem;
+  padding: var(--space-0-5);
   display: flex;
   opacity: 0.9;
   z-index: var(--z-tooltip);
-  transition: 0.4s;
+  transition: var(--transition-normal);
 }
 
 .scrollup-icon {
@@ -1451,7 +1543,7 @@ body.login-open {
 }
 
 .show-scroll {
-  bottom: 5rem;
+  bottom: var(--space-5);
 }
 
 /*=============== 20. SCROLLBAR ===============*/
@@ -1480,17 +1572,17 @@ body.login-open {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: white;
+  background-color: var(--body-color);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
+  z-index: var(--z-preloader);
 }
 
 /*---------- Spinner ----------*/
 /* Loader animation */
 .loader {
-  border: 16px solid #f3f3f3;
+  border: 16px solid var(--border-color);
   border-top: 16px solid var(--first-color);
   border-radius: 50%;
   width: 120px;
@@ -1521,14 +1613,14 @@ body.login-open {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-height: 70vh;
-  padding-top: calc(var(--header-height) + 2rem);
+  padding-top: calc(var(--header-height) + var(--space-2));
   margin-inline: var(--page-gutter);
 }
 
 .sign-in-up-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-1-5);
 }
 
 .sign-in-up-img {
@@ -1537,7 +1629,7 @@ body.login-open {
 
 .sign-in-up-img img {
   width: 310px;
-  margin-top: 1.5rem;
+  margin-top: var(--space-1-5);
   padding-top: 3.75rem;
 }
 
@@ -1553,11 +1645,11 @@ body.login-open {
 .sign-up {
   position: relative;
   width: 100%;
-  padding: 2rem 1rem;
-  border-radius: 1rem;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-md);
   text-align: center;
-  box-shadow: 0 8px 20px rgba(35, 0, 77, 0.2);
-  animation: animate-login 0.4s;
+  box-shadow: var(--shadow-auth);
+  animation: animate-login var(--transition-normal);
 }
 
 @keyframes animate-login {
@@ -1577,21 +1669,21 @@ body.login-open {
 /*---------- Fields and headings ----------*/
 .title-sign-up {
   font-size: var(--h1-font-size);
-  margin-bottom: 2rem;
+  margin-bottom: var(--mb-2);
 }
 
 .sign-in-up-box {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 0.5rem;
-  padding: 1.125rem 1rem;
+  column-gap: var(--space-0-5);
+  padding: 1.125rem var(--space-1);
   background-color: var(--input-color-sign-in-up);
-  margin-top: 1rem;
-  border-radius: 0.5rem;
+  margin-top: var(--space-1);
+  border-radius: var(--radius-sm);
 }
 
 .sign-in-icon {
-  font-size: 1.5rem;
+  font-size: var(--icon-size-md);
   color: var(--first-color-lighter);
 }
 
@@ -1601,7 +1693,7 @@ body.login-open {
   border: none;
   outline: none;
   font-size: var(--normal-font-size);
-  font-weight: 700;
+  font-weight: var(--font-bold);
   color: var(--first-color-lighter);
   background-color: var(--input-color-sign-in-up);
 }
@@ -1617,22 +1709,22 @@ body.login-open {
   display: block;
   width: max-content;
   margin-left: auto;
-  margin-top: 0.5rem;
+  margin-top: var(--space-0-5);
   font-size: var(--small-font-size);
-  font-weight: 600;
+  font-weight: var(--font-semi-bold);
   color: var(--first-color-lighter);
 }
 
 .sign-in-button {
   display: block;
-  padding: 1rem;
-  margin: 2rem 0;
+  padding: var(--space-1);
+  margin: var(--space-2) 0;
   background-color: var(--first-color);
   color: var(--white-color);
-  font-weight: 600;
+  font-weight: var(--font-semi-bold);
   text-align: center;
-  border-radius: 0.5rem;
-  transition: 0.4s;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
 }
 
 .sign-in-button:hover {
@@ -1642,7 +1734,7 @@ body.login-open {
 .sign-in-account,
 .sign-up-now,
 .sign-in-now {
-  font-weight: 600;
+  font-weight: var(--font-semi-bold);
   font-size: var(--small-font-size);
 }
 
@@ -1656,7 +1748,7 @@ body.login-open {
 
 /*---------- Form layout ----------*/
 .form-container {
-  margin-top: 10rem;
+  margin-top: var(--space-10);
   padding: 0;
 }
 
@@ -1670,7 +1762,7 @@ body.login-open {
   /* Increase the maximum form width */
   margin: 0 auto;
   padding: 20px;
-  border: 1px solid #ccc;
+  border: var(--border-width) solid var(--border-color);
   border-radius: 10px;
 }
 
@@ -1678,7 +1770,7 @@ body.login-open {
 .form-section-title {
   margin-top: 30px;
   font-size: 1.2em;
-  font-weight: bold;
+  font-weight: var(--font-bold);
 }
 
 .form-group {
@@ -1703,15 +1795,15 @@ body.login-open {
 .form-input {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-form-control);
 }
 
 /*---------- Form actions ----------*/
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-0-75);
   justify-content: space-between;
 }
 
@@ -1719,18 +1811,18 @@ body.login-open {
 .form-reset {
   padding: 10px 20px;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-form-control);
   cursor: pointer;
 }
 
 .form-submit {
-  background-color: #4caf50;
-  color: #fff;
+  background-color: var(--success-color);
+  color: var(--white-color);
 }
 
 .form-reset {
-  background-color: #f44336;
-  color: #fff;
+  background-color: var(--danger-color);
+  color: var(--white-color);
 }
 
 /*=============== 24. RESPONSIVE BREAKPOINTS ===============*/
@@ -1741,7 +1833,7 @@ body.login-open {
   /*---------- Search ----------*/
 
   .search {
-    padding-top: 10rem;
+    padding-top: var(--space-10);
   }
 
   .search-form {
@@ -1751,7 +1843,7 @@ body.login-open {
 
   .search-close {
     width: max-content;
-    top: 5rem;
+    top: var(--space-5);
     left: 0;
     right: 0;
     margin-inline: auto;
@@ -1761,7 +1853,7 @@ body.login-open {
   /*---------- Login modal ----------*/
 
   .login-form {
-    padding: 3rem 2rem 2rem;
+    padding: var(--space-3) var(--space-2) var(--space-2);
   }
 
   /*---------- Services ----------*/
@@ -1784,14 +1876,19 @@ body.login-open {
 
   .features-img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+  }
+
+  /*---------- Contact ----------*/
+
+  .contact-data {
+    padding: var(--space-3);
   }
 
   /*---------- Footer ----------*/
 
   .footer-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2.25rem;
+    row-gap: var(--space-2-25);
   }
 }
 
@@ -1807,20 +1904,20 @@ body.login-open {
   /*---------- Shared layout ----------*/
 
   .section {
-    padding: 7rem 0 2rem;
+    padding: 7rem 0 var(--space-2);
   }
 
   /*---------- Home ----------*/
 
   .home-container {
     align-content: end;
-    padding-bottom: 3rem;
+    padding-bottom: var(--space-3);
   }
 
   .home-social {
     flex-direction: row;
     flex-wrap: wrap;
-    column-gap: 1.75rem;
+    column-gap: var(--space-1-75);
   }
 
   /*---------- About ----------*/
@@ -1842,50 +1939,52 @@ body.login-open {
   /*---------- Services ----------*/
 
   .services-container {
-    padding-top: 2rem;
+    padding-top: var(--space-2);
   }
 
   /*---------- Hairs ----------*/
 
   .hair-container {
-    padding-top: 2rem;
+    padding-top: var(--space-2);
   }
 
   /*---------- Features / Experience ----------*/
 
   .features-content {
     margin-block: var(--mb-1);
-    column-gap: 3.5rem;
+    column-gap: var(--space-3-5);
   }
 
   .features-img {
-    gap: 1.5rem;
+    gap: var(--space-1-5);
   }
 
-  /*---------- Newsletter ----------*/
+  /*---------- Contact ----------*/
 
-  .subscribe-bg {
-    background: none;
-    padding: 0;
+  .contact-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .subscribe-container {
-    background-color: var(--first-color);
-    padding: 3.5rem var(--page-gutter);
+  .contact-data {
+    padding: var(--space-2-5);
   }
 
+  .contact-image {
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
   /*---------- Footer ----------*/
 
   .footer-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 1.5rem;
+    row-gap: var(--space-1-5);
   }
 
   .footer-rights {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: var(--space-1-5);
   }
 }
 
@@ -1918,7 +2017,7 @@ body.login-open {
   /*---------- Header and navigation ----------*/
 
   .nav {
-    column-gap: clamp(1rem, 2vw, 2rem);
+    column-gap: clamp(var(--space-1), 2vw, var(--space-2));
   }
 
   .container-logo {
@@ -1947,7 +2046,7 @@ body.login-open {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    column-gap: clamp(0.8rem, 2vw, 2rem);
+    column-gap: clamp(0.8rem, 2vw, var(--space-2));
   }
 
   .nav-link {
@@ -1963,7 +2062,7 @@ body.login-open {
 
   .home-info {
     width: min(100%, 328px);
-    column-gap: 1.5rem;
+    column-gap: var(--space-1-5);
   }
 
   .home-info-title {
@@ -1993,9 +2092,9 @@ body.login-open {
   }
 
   .services-data {
-    left: 1.5rem;
-    bottom: 2rem;
-    right: 1.5rem;
+    left: var(--space-1-5);
+    bottom: var(--space-2);
+    right: var(--space-1-5);
   }
 
   .services-title {
@@ -2006,22 +2105,29 @@ body.login-open {
 
   .hair-container {
     grid-template-columns: repeat(3, minmax(0, 315px));
-    gap: 1rem 1.5rem;
+    gap: var(--space-1) var(--space-1-5);
   }
 
   .hair-card {
     aspect-ratio: 315 / 325;
   }
 
-  /*---------- Features ----------*/
+  /*---------- Contact ----------*/
 
-  .features-content {
-    margin-block: var(--mb-1);
-    column-gap: 3.5rem;
+  .contact-data {
+    padding: var(--space-3-5);
   }
 
-  .features-img {
-    width: min(100%, 912px);
+  .contact-image {
+    min-height: 450px;
+  }
+
+  .contact-title {
+    font-size: 2.75rem;
+  }
+
+  .contact-button {
+    padding: var(--space-1-25) var(--space-2);
   }
 
   /*---------- Footer ----------*/
@@ -2102,7 +2208,7 @@ body.login-open {
 
   .hair-container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: var(--space-0-5);
   }
 
   .hair-card {
@@ -2110,10 +2216,20 @@ body.login-open {
     height: 275px;
   }
 
+  /*---------- Contact ----------*/
+
+  .contact-data {
+    padding: var(--space-4);
+  }
+
+  .contact-image {
+    min-height: 480px;
+  }
+
   /*---------- Footer ----------*/
 
   .footer-content {
-    row-gap: 2.5rem;
+    row-gap: var(--space-2-5);
   }
 
   .footer-social-link {
@@ -2148,6 +2264,9 @@ body.login-open {
   .features-img-one,
   .features-img-two,
   .hair-img,
+  .contact-button,
+  .contact-social-link,
+  .contact-img,
   .scrollup {
     transition: none;
   }
@@ -2158,7 +2277,10 @@ body.login-open {
   .services-img:hover,
   .features-img-one:hover,
   .features-img-two:hover,
-  .hair-card:hover .hair-img {
+  .hair-card:hover .hair-img,
+  .contact-social-link:hover,
+  .contact-social-link:focus-visible,
+  .contact-image:hover .contact-img {
     transform: none;
   }
 }
