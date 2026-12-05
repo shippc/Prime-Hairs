@@ -1,937 +1,675 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- REMIXICONS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css"
-    />
-    <!-- SWIPER CSS -->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
 
-    <!--==================== THEME INITIALIZATION ====================-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- REMIXICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css" />
+  <!-- SWIPER CSS -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
 
-    <script>
-      (() => {
-        try {
-          const savedTheme =
-            localStorage.getItem("prime-hairs-theme") ||
-            localStorage.getItem("selected-theme") ||
-            "light";
+  <!--==================== THEME INITIALIZATION ====================-->
 
-          document.documentElement.classList.toggle(
-            "dark-theme",
-            savedTheme === "dark",
-          );
-        } catch (error) {
-          console.warn("Não foi possível recuperar o tema.", error);
-        }
-      })();
-    </script>
+  <script>
+    (() => {
+      try {
+        const savedTheme =
+          localStorage.getItem("prime-hairs-theme") ||
+          localStorage.getItem("selected-theme") ||
+          "light";
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <title>Prime Hairs</title>
+        document.documentElement.classList.toggle(
+          "dark-theme",
+          savedTheme === "dark",
+        );
+      } catch (error) {
+        console.warn("Não foi possível recuperar o tema.", error);
+      }
+    })();
+  </script>
 
-    <!--==================== PRELOADER INITIALIZATION ====================-->
-    <script>
-      document.documentElement.classList.add("is-loading");
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <title>Prime Hairs</title>
 
-      // Prevent the loading screen from blocking the page indefinitely.
-      window.setTimeout(() => {
-        document.documentElement.classList.remove("is-loading");
-      }, 3000);
-    </script>
-  </head>
+  <!--==================== PRELOADER INITIALIZATION ====================-->
+  <script>
+    document.documentElement.classList.add("is-loading");
 
-  <body>
-    <!--==================== SKIP LINK ====================-->
+    // Prevent the loading screen from blocking the page indefinitely.
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("is-loading");
+    }, 3000);
+  </script>
+</head>
 
-    <a href="#main-content" class="skip-link"> Ir para o conteúdo principal </a>
+<body>
+  <!--==================== SKIP LINK ====================-->
 
-    <!-- Header -->
-    <header class="header" id="header">
-      <nav class="nav container">
-        <div class="container-logo">
-          <a href="" class="nav-logo">Prime Hairs</a>
+  <a href="#main-content" class="skip-link"> Ir para o conteúdo principal </a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <div class="container-logo">
+        <a href="" class="nav-logo">Prime Hairs</a>
+      </div>
+      <div class="container-menu">
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#home" class="nav-link">Início</a>
+            </li>
+            <li class="nav-item">
+              <a href="#about" class="nav-link">Sobre</a>
+            </li>
+            <li class="nav-item">
+              <a href="#services" class="nav-link">Serviços</a>
+            </li>
+            <li class="nav-item">
+              <a href="#hairs" class="nav-link">Estilos</a>
+            </li>
+            <li class="nav-item">
+              <a href="#features" class="nav-link">Experiência</a>
+            </li>
+            <li class="nav-item">
+              <a href="#contact" class="nav-link">Contato</a>
+            </li>
+          </ul>
+          <!-- Close button -->
+          <button type="button" class="nav-close" id="nav-close" aria-label="Fechar menu">
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="container-menu">
-          <div class="nav-menu" id="nav-menu">
-            <ul class="nav-list">
-              <li class="nav-item">
-                <a href="#home" class="nav-link">Início</a>
-              </li>
-              <li class="nav-item">
-                <a href="#about" class="nav-link">Sobre</a>
-              </li>
-              <li class="nav-item">
-                <a href="#services" class="nav-link">Serviços</a>
-              </li>
-              <li class="nav-item">
-                <a href="#hairs" class="nav-link">Estilos</a>
-              </li>
-              <li class="nav-item">
-                <a href="#features" class="nav-link">Experiência</a>
-              </li>
-              <li class="nav-item">
-                <a href="#contact" class="nav-link">Contato</a>
-              </li>
-            </ul>
-            <!-- Close button -->
-            <button
-              type="button"
-              class="nav-close"
-              id="nav-close"
-              aria-label="Fechar menu"
-            >
-              <i class="ri-close-line" aria-hidden="true"></i>
+      </div>
+      <div class="container-icons">
+        <div class="nav-actions">
+          <!-- Search button -->
+          <!-- <i class="ri-search-line nav-search" id="search-btn"></i> -->
+          <div class="nav-dark">
+            <button type="button" class="nav-theme change-theme" id="theme-button" aria-label="Alternar tema"
+              aria-pressed="false">
+              <i class="ri-moon-line" aria-hidden="true"></i>
             </button>
           </div>
-        </div>
-        <div class="container-icons">
-          <div class="nav-actions">
-            <!-- Search button -->
-            <!-- <i class="ri-search-line nav-search" id="search-btn"></i> -->
-            <div class="nav-dark">
-              <button
-                type="button"
-                class="nav-theme change-theme"
-                id="theme-button"
-                aria-label="Alternar tema"
-                aria-pressed="false"
-              >
-                <i class="ri-moon-line" aria-hidden="true"></i>
-              </button>
-            </div>
-            <!-- Login button -->
-            <button
-              type="button"
-              class="nav-login"
-              id="login-btn"
-              aria-label="Acessar minha conta"
-              aria-haspopup="dialog"
-              aria-controls="login"
-            >
-              <i class="ri-user-line" aria-hidden="true"></i>
-            </button>
-            <!-- Toggle button -->
-            <button
-              type="button"
-              class="nav-toggle"
-              id="nav-toggle"
-              aria-label="Abrir ou fechar menu"
-              aria-controls="nav-menu"
-              aria-expanded="false"
-            >
-              <i class="ri-menu-line" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-      </nav>
-    </header>
-    <!-- SEARCH -->
-    <div class="search" id="search">
-      <form action="" class="search-form">
-        <i class="ri-search-line search-icon"></i>
-        <input
-          type="search"
-          placeholder="What are you looking for?"
-          class="search-input"
-        />
-      </form>
-      <i class="ri-close-line search-close" id="search-close"></i>
-    </div>
-    <!--==================== LOGIN ====================-->
-    <dialog class="login" id="login" aria-labelledby="login-title">
-      <form class="login-form" id="login-form" method="post">
-        <!-- Close Modal -->
-        <button
-          type="button"
-          class="login-close"
-          id="login-close"
-          aria-label="Fechar login"
-        >
-          <i class="ri-close-line" aria-hidden="true"></i>
-        </button>
-        <!-- Header -->
-        <div class="login-header">
-          <div class="login-icon">
+          <!-- Login button -->
+          <button type="button" class="nav-login" id="login-btn" aria-label="Acessar minha conta" aria-haspopup="dialog"
+            aria-controls="login">
             <i class="ri-user-line" aria-hidden="true"></i>
-          </div>
-          <h2 class="login-title" id="login-title">Bem-vindo!</h2>
-          <p class="login-description">Acesse sua conta Prime Hairs.</p>
+          </button>
+          <!-- Toggle button -->
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir ou fechar menu"
+            aria-controls="nav-menu" aria-expanded="false">
+            <i class="ri-menu-line" aria-hidden="true"></i>
+          </button>
         </div>
-        <!-- Fields -->
-        <div class="login-group">
+      </div>
+    </nav>
+  </header>
+  <!-- SEARCH -->
+  <div class="search" id="search">
+    <form action="" class="search-form">
+      <i class="ri-search-line search-icon"></i>
+      <input type="search" placeholder="What are you looking for?" class="search-input" />
+    </form>
+    <i class="ri-close-line search-close" id="search-close"></i>
+  </div>
+  <!--==================== LOGIN ====================-->
+  <dialog class="login" id="login" aria-labelledby="login-title">
+    <form class="login-form" id="login-form" method="post">
+      <!-- Close Modal -->
+      <button type="button" class="login-close" id="login-close" aria-label="Fechar login" autofocus>
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+      <!-- Header -->
+      <div class="login-header">
+        <div class="login-icon">
+          <i class="ri-user-line" aria-hidden="true"></i>
+        </div>
+        <h2 class="login-title" id="login-title">Bem-vindo!</h2>
+        <p class="login-description">Acesse sua conta Prime Hairs.</p>
+      </div>
+      <!-- Fields -->
+      <div class="login-group">
+        <div>
+          <label for="email" class="login-label"> E-mail </label>
+          <div class="login-field">
+            <i class="ri-mail-line" aria-hidden="true"></i>
+            <input type="email" name="email" id="email" class="login-input" placeholder="Digite seu e-mail"
+              autocomplete="email" required />
+          </div>
+        </div>
+        <div>
+          <label for="password" class="login-label"> Senha </label>
+          <div class="login-field">
+            <i class="ri-lock-line" aria-hidden="true"></i>
+            <input type="password" name="password" id="password" class="login-input" placeholder="Digite sua senha"
+              autocomplete="current-password" required />
+          </div>
+        </div>
+      </div>
+      <!-- Password Recovery -->
+      <button type="button" class="login-forgot" id="login-forgot">
+        Esqueceu sua senha?
+      </button>
+      <!-- Sign In -->
+      <button type="submit" class="login-button">Entrar</button>
+      <!-- Feedback -->
+      <p class="login-message" id="login-message" role="status"></p>
+      <!-- Sign Up -->
+      <div class="login-signup">
+        <p>Ainda não possui conta?</p>
+        <a href="register.html" id="login-signup">Cadastre-se</a>
+      </div>
+    </form>
+  </dialog>
+  <!-- MAIN -->
+  <main class="main" id="main-content" tabindex="-1">
+    <!-- HOME -->
+    <section class="home" id="home">
+      <img src="assets/img/bg-image.jpg" alt="" class="home-img" loading="eager" fetchpriority="high" />
+      <div class="home-container container grid">
+        <div class="home-data">
+          <span class="home-data-subtitle">Descubra seu melhor corte</span>
+          <h1 class="home-data-title">
+            Explore os <br />
+            Melhores <b>Estilos</b>
+          </h1>
+          <a href="#" class="button">Explore</a>
+        </div>
+        <div class="home-social">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="home-social-link"
+            aria-label="Facebook">
+            <i class="ri-facebook-box-fill" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="home-social-link"
+            aria-label="Instagram">
+            <i class="ri-instagram-fill" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="home-social-link"
+            aria-label="YouTube">
+            <i class="ri-youtube-fill" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="home-info">
           <div>
-            <label for="email" class="login-label"> E-mail </label>
-            <div class="login-field">
+            <span class="home-info-title">5 melhores cortes para você</span>
+            <a href="#" class="button button-flex button-link home-info-button">
+              Veja <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+          <div class="home-info-overlay">
+            <img src="assets/img/info-image.jpg" alt="this image was not found" class="home-info-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT US -->
+    <section class="about section" id="about">
+      <div class="about-container container grid">
+        <div class="about-data">
+          <h2 class="section-title about-title">
+            Mais Informações <br />
+            Sobre os Melhores Estilos
+          </h2>
+          <p class="about-description">
+            Você pode encontrar os mais lindos e agradáveis cortes de cabelos
+            nos seus melhores preços com descontos especiais, basta você
+            escolher o estilo e nós vamos guiar você em todo o caminho para te
+            trazer o seu melhor estilo agora.
+          </p>
+          <a href="#" class="button">Agenda de Horários</a>
+        </div>
+        <div class="about-img">
+          <div class="about-img-overlay">
+            <img src="assets/img/agendamento-1.jpg" alt="this image was not found" class="about-img-one" loading="lazy"
+              decoding="async" />
+          </div>
+          <div class="about-img-overlay">
+            <img src="assets/img/agendamento-2.jpg" alt="this image was not found" class="about-img-two" loading="lazy"
+              decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+      <h2 class="section-title">Serviços</h2>
+      <div class="services-container container swiper-container">
+        <div class="swiper-wrapper">
+          <!-- SERVICES 1 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-1.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Corte Fem</h2>
+                <span class="services-description">Estilo, forma & personalidade</span>
+            </div>
+          </div>
+          <!-- SERVICES 2 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-2.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Manicure</h2>
+                <span class="services-description">Cuidados, beleza & unhas</span>
+            </div>
+          </div>
+          <!-- SERVICES 3 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-3.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Barba</h2>
+                <span class="services-description">Estilo, cuidado & identidade</span>
+            </div>
+          </div>
+          <!-- SERVICES 4 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-5.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Maquiagem</h2>
+                <span class="services-description">Realce, expressão & beleza</span>
+            </div>
+          </div>
+          <!-- SERVICES 5 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-4.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Corte Masc</h2>
+                <span class="services-description">Estilo, precisão & personalidade</span>
+            </div>
+          </div>
+          <!-- SERVICES 6 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-7.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Babyliss</h2>
+                <span class="services-description">Ondas, volume & textura</span>
+            </div>
+          </div>
+          <!-- SERVICES 7 -->
+          <div class="services-card swiper-slide">
+            <img src="assets/img/services-11.jpg" alt="this imagem was not found" class="services-img" loading="lazy"
+              decoding="async" />
+            <div class="services-data">
+              <h3 class="services-title">Tatuagem</h2>
+                <span class="services-description">Arte, criatividade & expressão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Autoplay control -->
+      <button type="button" class="services-autoplay" id="services-autoplay" hidden>
+        <i class="ri-pause-line" aria-hidden="true"></i>
+        <span>Pausar animação</span>
+      </button>
+    </section>
+    <div class="services-info-container container grid">
+      <div class="services-info-data">
+        <a href="#" class="button button-services-info">Serviços</a>
+      </div>
+    </div>
+    <!-- HAIRS -->
+    <section class="hairs section" id="hairs">
+      <h2 class="section-title">Estilos</h2>
+      <div class="hair-container container grid">
+        <!-- HAIRS CARD 1 -->
+        <div class="hair-card">
+          <img src="assets/img/style-1.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 2 -->
+        <div class="hair-card">
+          <img src="assets/img/style-2.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 3 -->
+        <div class="hair-card">
+          <img src="assets/img/style-4.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 4 -->
+        <div class="hair-card">
+          <img src="assets/img/style-3.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 5 -->
+        <div class="hair-card">
+          <img src="assets/img/style-5.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 6 -->
+        <div class="hair-card">
+          <img src="assets/img/style-6.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 7 -->
+        <div class="hair-card">
+          <img src="assets/img/style-7.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+        <!-- HAIRS CARD 8 -->
+        <div class="hair-card">
+          <img src="assets/img/style-8.jpg" alt="this image was not found" class="hair-img" />
+          <div class="hair-content">
+            <span class="hair-rating">
+              <i class="ri-star-line hair-rating-icon"></i>
+              <span class="hair-rating-number">4,8</span>
+            </span>
+            <div class="hair-data">
+              <h3 class="hair-title">Bali</h3>
+              <span class="hair-subtitle">Indones</span>
+              <span class="hair-price">$2499</span>
+            </div>
+          </div>
+          <button type="button" class="button button-flex hair-button" aria-label="Ver detalhes do estilo">
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="hair-info-container container grid">
+      <div class="hair-info-data">
+        <a href="#" class="button button-hair-info">Estilos</a>
+      </div>
+    </div>
+    <!-- FEATURES -->
+    <section class="features section" id="features">
+      <h2 class="section-title">Experiência</h2>
+      <div class="features-container container grid">
+        <div class="features-content grid">
+          <div class="features-data">
+            <h2 class="features-number">20</h2>
+            <span class="features-description">Anos <br />
+              de Experiência</span>
+          </div>
+          <div class="features-data">
+            <h2 class="features-number">5873</h2>
+            <span class="features-description">Serviços <br />
+              Completados</span>
+          </div>
+          <div class="features-data">
+            <h2 class="features-number">+2150</h2>
+            <span class="features-description">Clientes <br />
+              Satisfeitos</span>
+          </div>
+        </div>
+        <div class="features-img grid">
+          <div class="features-overlay">
+            <img src="assets/img/features-2.jpg" alt="this image was not found" class="features-img-one" loading="lazy"
+              decoding="async" />
+          </div>
+          <div class="features-overlay">
+            <img src="assets/img/features-1.jpg" alt="this image was not found" class="features-img-two" loading="lazy"
+              decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CONCTACT -->
+    <!--==================== CONTACT ====================-->
+    <section class="contact section" id="contact">
+      <div class="contact-container container grid">
+        <!-- Contact content -->
+        <div class="contact-data">
+          <span class="contact-subtitle"> Prime Hairs </span>
+
+          <h2 class="contact-title">Pronto para transformar seu estilo?</h2>
+
+          <p class="contact-description">
+            Agende seu próximo atendimento e tenha uma experiência
+            personalizada.
+          </p>
+
+          <!-- Appointment button -->
+          <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer" class="button contact-button">
+            <i class="ri-calendar-line" aria-hidden="true"></i>
+            <span>Agendar horário</span>
+          </a>
+
+          <!-- Social media -->
+          <div class="contact-social">
+            <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer" class="contact-social-link"
+              aria-label="WhatsApp">
+              <i class="ri-whatsapp-line" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.instagram.com/SEUUSUARIO/" target="_blank" rel="noopener noreferrer"
+              class="contact-social-link" aria-label="Instagram">
+              <i class="ri-instagram-line" aria-hidden="true"></i>
+            </a>
+
+            <a href="mailto:SEUEMAIL" class="contact-social-link" aria-label="E-mail">
               <i class="ri-mail-line" aria-hidden="true"></i>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                class="login-input"
-                placeholder="Digite seu e-mail"
-                autocomplete="email"
-                required
-              />
-            </div>
+            </a>
           </div>
+        </div>
+
+        <!-- Contact image -->
+        <div class="contact-image">
+          <img src="assets/img/contact-1.jfif" alt="Interior do salão Prime Hairs" class="contact-img" loading="lazy"
+            decoding="async" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- FOOTER -->
+  <footer class="footer section" id="footer">
+    <div class="footer-container container grid">
+      <div class="footer-content grid">
+        <div class="footer-data">
+          <h3 class="footer-title">Prime Hairs</h3>
+          <p class="footer-description">
+            Os melhores estilos <br />
+            de todos os <br />
+            lugares.
+          </p>
           <div>
-            <label for="password" class="login-label"> Senha </label>
-            <div class="login-field">
-              <i class="ri-lock-line" aria-hidden="true"></i>
-              <input
-                type="password"
-                name="password"
-                id="password"
-                class="login-input"
-                placeholder="Digite sua senha"
-                autocomplete="current-password"
-                required
-              />
-            </div>
-          </div>
-        </div>
-        <!-- Password Recovery -->
-        <button type="button" class="login-forgot" id="login-forgot">
-          Esqueceu sua senha?
-        </button>
-        <!-- Sign In -->
-        <button type="submit" class="login-button">Entrar</button>
-        <!-- Feedback -->
-        <p class="login-message" id="login-message" role="status"></p>
-        <!-- Sign Up -->
-        <div class="login-signup">
-          <p>Ainda não possui conta?</p>
-           <a href="register.html" id="login-signup">Cadastre-se</a>
-        </div>
-      </form>
-    </dialog>
-    <!-- MAIN -->
-    <main class="main" id="main-content" tabindex="-1">
-      <!-- HOME -->
-      <section class="home" id="home">
-        <img
-          src="assets/img/bg-image.jpg"
-          alt=""
-          class="home-img"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div class="home-container container grid">
-          <div class="home-data">
-            <span class="home-data-subtitle">Descubra seu melhor corte</span>
-            <h1 class="home-data-title">
-              Explore os <br />
-              Melhores <b>Estilos</b>
-            </h1>
-            <a href="#" class="button">Explore</a>
-          </div>
-          <div class="home-social">
-            <a
-              href="https://www.facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="home-social-link"
-              aria-label="Facebook"
-            >
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link"
+              aria-label="Facebook">
               <i class="ri-facebook-box-fill" aria-hidden="true"></i>
             </a>
 
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="home-social-link"
-              aria-label="Instagram"
-            >
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link"
+              aria-label="Instagram">
               <i class="ri-instagram-fill" aria-hidden="true"></i>
             </a>
 
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="home-social-link"
-              aria-label="YouTube"
-            >
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social-link"
+              aria-label="YouTube">
               <i class="ri-youtube-fill" aria-hidden="true"></i>
             </a>
           </div>
-          <div class="home-info">
-            <div>
-              <span class="home-info-title">5 melhores cortes para você</span>
-              <a
-                href="#"
-                class="button button-flex button-link home-info-button"
-              >
-                Veja <i class="ri-arrow-right-line"></i>
-              </a>
-            </div>
-            <div class="home-info-overlay">
-              <img
-                src="assets/img/info-image.jpg"
-                alt="this image was not found"
-                class="home-info-img"
-              />
-            </div>
-          </div>
         </div>
-      </section>
-      <!-- ABOUT US -->
-      <section class="about section" id="about">
-        <div class="about-container container grid">
-          <div class="about-data">
-            <h2 class="section-title about-title">
-              Mais Informações <br />
-              Sobre os Melhores Estilos
-            </h2>
-            <p class="about-description">
-              Você pode encontrar os mais lindos e agradáveis cortes de cabelos
-              nos seus melhores preços com descontos especiais, basta você
-              escolher o estilo e nós vamos guiar você em todo o caminho para te
-              trazer o seu melhor estilo agora.
-            </p>
-            <a href="#" class="button">Agenda de Horários</a>
-          </div>
-          <div class="about-img">
-            <div class="about-img-overlay">
-              <img
-                src="assets/img/agendamento-1.jpg"
-                alt="this image was not found"
-                class="about-img-one"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="about-img-overlay">
-              <img
-                src="assets/img/agendamento-2.jpg"
-                alt="this image was not found"
-                class="about-img-two"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
+        <div class="footer-data">
+          <h3 class="footer-subtitle">Sobre</h3>
+          <ul>
+            <li class="footer-item">
+              <a href="" class="footer-link">Sobre Nós</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Explore nosso Portfólio</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Novidades & Blog </a>
+            </li>
+          </ul>
         </div>
-      </section>
-      <!-- SERVICES -->
-      <section class="services section" id="services">
-        <h2 class="section-title">Serviços</h2>
-        <div class="services-container container swiper-container">
-          <div class="swiper-wrapper">
-            <!-- SERVICES 1 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-1.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Corte Fem</h2>
-                <span class="services-description"
-                  >Estilo, forma & personalidade</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 2 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-2.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Manicure</h2>
-                <span class="services-description"
-                  >Cuidados, beleza & unhas</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 3 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-3.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Barba</h2>
-                <span class="services-description"
-                  >Estilo, cuidado & identidade</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 4 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-5.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Maquiagem</h2>
-                <span class="services-description"
-                  >Realce, expressão & beleza</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 5 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-4.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Corte Masc</h2>
-                <span class="services-description"
-                  >Estilo, precisão & personalidade</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 6 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-7.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Babyliss</h2>
-                <span class="services-description"
-                  >Ondas, volume & textura</span
-                >
-              </div>
-            </div>
-            <!-- SERVICES 7 -->
-            <div class="services-card swiper-slide">
-              <img
-                src="assets/img/services-11.jpg"
-                alt="this imagem was not found"
-                class="services-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="services-data">
-                <h3 class="services-title">Tatuagem</h2>
-                <span class="services-description"
-                  >Arte, criatividade & expressão</span
-                >
-              </div>
-            </div>
-          </div>
+        <div class="footer-data">
+          <h3 class="footer-subtitle">Serviços</h3>
+          <ul>
+            <li class="footer-item">
+              <a href="" class="footer-link">Serviços</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Planos & Preços</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Se Torne um Membro</a>
+            </li>
+          </ul>
         </div>
-        <!-- Autoplay control -->
-        <button
-          type="button"
-          class="services-autoplay"
-          id="services-autoplay"
-          hidden
-        >
-          <i class="ri-pause-line" aria-hidden="true"></i>
-          <span>Pausar animação</span>
-        </button>
-      </section>
-      <div class="services-info-container container grid">
-        <div class="services-info-data">
-          <a href="#" class="button button-services-info">Serviços</a>
+        <div class="footer-data">
+          <h3 class="footer-subtitle">Benefícios</h3>
+          <ul>
+            <li class="footer-item">
+              <a href="" class="footer-link">Cadastre-se</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Cashback</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Agendamentos</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-data">
+          <h3 class="footer-subtitle">Contato</h3>
+          <ul>
+            <li class="footer-item">
+              <a href="" class="footer-link">FAQ</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Suporte</a>
+            </li>
+            <li class="footer-item">
+              <a href="" class="footer-link">Trabalhe Conosco</a>
+            </li>
+          </ul>
         </div>
       </div>
-      <!-- HAIRS -->
-      <section class="hairs section" id="hairs">
-        <h2 class="section-title">Estilos</h2>
-        <div class="hair-container container grid">
-          <!-- HAIRS CARD 1 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-1.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 2 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-2.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 3 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-4.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 4 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-3.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 5 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-5.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 6 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-6.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 7 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-7.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
-          <!-- HAIRS CARD 8 -->
-          <div class="hair-card">
-            <img
-              src="assets/img/style-8.jpg"
-              alt="this image was not found"
-              class="hair-img"
-            />
-            <div class="hair-content">
-              <span class="hair-rating">
-                <i class="ri-star-line hair-rating-icon"></i>
-                <span class="hair-rating-number">4,8</span>
-              </span>
-              <div class="hair-data">
-                <h3 class="hair-title">Bali</h3>
-                <span class="hair-subtitle">Indones</span>
-                <span class="hair-price">$2499</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="button button-flex hair-button"
-              aria-label="Ver detalhes do estilo"
-            >
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </button>
-          </div>
+      <div class="footer-rights">
+        <p class="footer-copy">
+          &#169; shippc. Todos os Direitos Reservados.
+        </p>
+        <div class="footer-terms">
+          <a href="" class="footer-terms-link">Termos & Condições</a>
+          <a href="" class="footer-terms-link">Política Privada</a>
         </div>
-      </section>
-      <div class="hair-info-container container grid">
-        <div class="hair-info-data">
-          <a href="#" class="button button-hair-info">Estilos</a>
-        </div>
-      </div>
-      <!-- FEATURES -->
-      <section class="features section" id="features">
-        <h2 class="section-title">Experiência</h2>
-        <div class="features-container container grid">
-          <div class="features-content grid">
-            <div class="features-data">
-              <h2 class="features-number">20</h2>
-              <span class="features-description"
-                >Anos <br />
-                de Experiência</span
-              >
-            </div>
-            <div class="features-data">
-              <h2 class="features-number">5873</h2>
-              <span class="features-description"
-                >Serviços <br />
-                Completados</span
-              >
-            </div>
-            <div class="features-data">
-              <h2 class="features-number">+2150</h2>
-              <span class="features-description"
-                >Clientes <br />
-                Satisfeitos</span
-              >
-            </div>
-          </div>
-          <div class="features-img grid">
-            <div class="features-overlay">
-              <img
-                src="assets/img/features-2.jpg"
-                alt="this image was not found"
-                class="features-img-one"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="features-overlay">
-              <img
-                src="assets/img/features-1.jpg"
-                alt="this image was not found"
-                class="features-img-two"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- CONCTACT -->
-      <!--==================== CONTACT ====================-->
-      <section class="contact section" id="contact">
-        <div class="contact-container container grid">
-          <!-- Contact content -->
-          <div class="contact-data">
-            <span class="contact-subtitle"> Prime Hairs </span>
-
-            <h2 class="contact-title">Pronto para transformar seu estilo?</h2>
-
-            <p class="contact-description">
-              Agende seu próximo atendimento e tenha uma experiência
-              personalizada.
-            </p>
-
-            <!-- Appointment button -->
-            <a
-              href="https://wa.me/55SEUNUMERO"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="button contact-button"
-            >
-              <i class="ri-calendar-line" aria-hidden="true"></i>
-              <span>Agendar horário</span>
-            </a>
-
-            <!-- Social media -->
-            <div class="contact-social">
-              <a
-                href="https://wa.me/55SEUNUMERO"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-social-link"
-                aria-label="WhatsApp"
-              >
-                <i class="ri-whatsapp-line" aria-hidden="true"></i>
-              </a>
-
-              <a
-                href="https://www.instagram.com/SEUUSUARIO/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-social-link"
-                aria-label="Instagram"
-              >
-                <i class="ri-instagram-line" aria-hidden="true"></i>
-              </a>
-
-              <a
-                href="mailto:SEUEMAIL"
-                class="contact-social-link"
-                aria-label="E-mail"
-              >
-                <i class="ri-mail-line" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Contact image -->
-          <div class="contact-image">
-            <img
-              src="assets/img/contact-1.jfif"
-              alt="Interior do salão Prime Hairs"
-              class="contact-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-      </section>
-    </main>
-    <!-- FOOTER -->
-    <footer class="footer section" id="footer">
-      <div class="footer-container container grid">
-        <div class="footer-content grid">
-          <div class="footer-data">
-            <h3 class="footer-title">Prime Hairs</h3>
-            <p class="footer-description">
-              Os melhores estilos <br />
-              de todos os <br />
-              lugares.
-            </p>
-            <div>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-link"
-                aria-label="Facebook"
-              >
-                <i class="ri-facebook-box-fill" aria-hidden="true"></i>
-              </a>
-
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-link"
-                aria-label="Instagram"
-              >
-                <i class="ri-instagram-fill" aria-hidden="true"></i>
-              </a>
-
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-social-link"
-                aria-label="YouTube"
-              >
-                <i class="ri-youtube-fill" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-          <div class="footer-data">
-            <h3 class="footer-subtitle">Sobre</h3>
-            <ul>
-              <li class="footer-item">
-                <a href="" class="footer-link">Sobre Nós</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Explore nosso Portfólio</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Novidades & Blog </a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-data">
-            <h3 class="footer-subtitle">Serviços</h3>
-            <ul>
-              <li class="footer-item">
-                <a href="" class="footer-link">Serviços</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Planos & Preços</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Se Torne um Membro</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-data">
-            <h3 class="footer-subtitle">Benefícios</h3>
-            <ul>
-              <li class="footer-item">
-                <a href="" class="footer-link">Cadastre-se</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Cashback</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Agendamentos</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-data">
-            <h3 class="footer-subtitle">Contato</h3>
-            <ul>
-              <li class="footer-item">
-                <a href="" class="footer-link">FAQ</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Suporte</a>
-              </li>
-              <li class="footer-item">
-                <a href="" class="footer-link">Trabalhe Conosco</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-rights">
-          <p class="footer-copy">
-            &#169; shippc. Todos os Direitos Reservados.
-          </p>
-          <div class="footer-terms">
-            <a href="" class="footer-terms-link">Termos & Condições</a>
-            <a href="" class="footer-terms-link">Política Privada</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-    <!-- PRE LOADER -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader-content">
-        <div class="loader"></div>
-
-        <span class="preloader-brand">Prime Hairs</span>
-
-        <span class="preloader-text">Carregando...</span>
       </div>
     </div>
-    <!-- SCROLL UP -->
-    <a
-      href="#home"
-      class="scrollup"
-      id="scroll-up"
-      aria-label="Voltar ao início"
-    >
-      <i class="ri-arrow-up-line scrollup-icon" aria-hidden="true"></i>
-    </a>
-    <!-- SWIPER JS -->
-    <script src="assets/js/swiper-bundle.min.js"></script>
-    <!-- EMAIL JS -->
-    <!-- Disabled until the contact form is required again. -->
-    <!--
+  </footer>
+  <!-- PRE LOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-content">
+      <div class="loader"></div>
+
+      <span class="preloader-brand">Prime Hairs</span>
+
+      <span class="preloader-text">Carregando...</span>
+    </div>
+  </div>
+  <!-- SCROLL UP -->
+  <a href="#home" class="scrollup" id="scroll-up" aria-label="Voltar ao início">
+    <i class="ri-arrow-up-line scrollup-icon" aria-hidden="true"></i>
+  </a>
+  <!-- SWIPER JS -->
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <!-- EMAIL JS -->
+  <!-- Disabled until the contact form is required again. -->
+  <!--
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     -->
-    <!-- MAIN JS -->
-    <script src="assets/js/main.js"></script>
-  </body>
+  <!-- MAIN JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+
 </html>

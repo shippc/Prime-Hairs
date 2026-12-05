@@ -99,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const loginMessage = document.getElementById("login-message");
   const loginForgot = document.getElementById("login-forgot");
-  const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
 
   // Validate required elements
@@ -121,7 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
     login.showModal();
     document.body.classList.add("login-open");
 
-    emailInput?.focus();
+    // Focus the close button to prevent the virtual keyboard from opening
+    loginClose.focus({ preventScroll: true });
   };
 
   // Close the login modal
