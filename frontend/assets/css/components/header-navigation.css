@@ -1,0 +1,206 @@
+/*---------- Fixed header ----------*/
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--body-color);
+  box-shadow: var(--shadow-header);
+  z-index: var(--z-fixed);
+}
+
+/*---------- Navigation layout ----------*/
+
+.nav {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(var(--space-0-5), 2vw, var(--space-1));
+}
+
+/*---------- Brand ----------*/
+
+.container-logo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-logo {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  font-size: clamp(0.8rem, 4vw, 1rem);
+  white-space: nowrap;
+  transition: color var(--transition-normal);
+}
+
+/*---------- Navigation controls ----------*/
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  column-gap: clamp(var(--space-0-5), 3vw, var(--space-1));
+}
+
+.nav-search,
+.nav-login,
+.nav-toggle,
+.nav-close {
+  font-size: var(--icon-size-sm);
+  color: var(--title-color);
+  cursor: pointer;
+  transition: color var(--transition-normal);
+}
+
+/*---------- Login control ----------*/
+
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  padding: 0;
+  border: none;
+}
+
+.nav-login i {
+  line-height: 1;
+}
+
+.nav-login:focus-visible {
+  outline: var(--focus-width) solid var(--first-color);
+  outline-offset: 5px;
+}
+
+/*---------- Theme control ----------*/
+
+.nav-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  font-size: var(--icon-size-sm);
+  color: var(--title-color);
+  cursor: pointer;
+  transition: color var(--transition-normal);
+}
+
+/*---------- Navigation hover ----------*/
+
+:is(
+  .nav-logo,
+  .nav-search,
+  .nav-login,
+  .nav-toggle,
+  .nav-link,
+  .nav-theme
+):hover {
+  color: var(--first-color);
+}
+
+/*---------- Theme accessibility ----------*/
+
+.nav-theme:focus-visible {
+  outline: var(--focus-width) solid var(--first-color);
+  outline-offset: 5px;
+}
+
+.nav-theme i {
+  line-height: 1;
+}
+
+/*---------- Mobile menu layout ----------*/
+
+/* Desktop navigation is enabled at 1024px */
+
+.container-menu,
+.container-icons {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.nav-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  background-color: var(--body-color);
+  box-shadow: var(--shadow-menu);
+  padding: var(--space-4-5) var(--page-gutter) var(--space-4);
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--transition-normal),
+    visibility var(--transition-normal);
+}
+
+/*---------- Mobile menu controls ----------*/
+
+.nav-toggle,
+.nav-close {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.nav-toggle:focus-visible,
+.nav-close:focus-visible {
+  outline: var(--focus-width) solid var(--first-color-lighter);
+  outline-offset: 4px;
+}
+
+/*---------- Navigation links ----------*/
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--space-2-5);
+  text-align: center;
+}
+
+.nav-link {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  transition: color var(--transition-normal);
+}
+
+/*---------- Close control positioning ----------*/
+
+.nav-close {
+  position: absolute;
+  top: 1.15rem;
+  right: var(--space-1-5);
+}
+
+/*---------- Menu visibility state ----------*/
+
+.show-menu {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/*---------- Active navigation state ----------*/
+
+.active-link {
+  position: relative;
+  color: var(--title-color);
+}
+
+.active-link::before {
+  content: "";
+  position: absolute;
+  background-color: var(--title-color);
+  width: 100%;
+  height: 2px;
+  bottom: calc(-1 * var(--space-0-75));
+  left: 0;
+}
