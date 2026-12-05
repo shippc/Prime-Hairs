@@ -1,7 +1,43 @@
-/*=============== GOOGLE FONTS ===============*/
+/*====================================================================
+  PRIME HAIRS | MAIN STYLESHEET
+  Architecture: mobile-first, section-based, single stylesheet.
+  Maintenance: edit the base component in its numbered section; add
+  responsive overrides only in Section 24. Keep existing public classes
+  and state selectors compatible with the HTML and JavaScript.
+
+  TABLE OF CONTENTS
+  01. GOOGLE FONTS
+  02. DESIGN TOKENS
+  03. DARK THEME
+  04. BASE & RESET
+  05. SHARED LAYOUT
+  06. BUTTON COMPONENTS
+  07. DISPLAY UTILITIES
+  08. HEADER & NAVIGATION
+  09. SEARCH OVERLAY
+  10. LOGIN MODAL
+  11. HOME
+  12. ABOUT
+  13. SERVICES
+  14. HAIRS
+  15. FEATURES / EXPERIENCE
+  16. CONTACT
+  17. NEWSLETTER
+  18. FOOTER
+  19. SCROLL UP
+  20. SCROLLBAR
+  21. PRELOADER
+  22. SIGN IN & SIGN UP PAGE
+  23. GENERAL FORMS
+  24. RESPONSIVE BREAKPOINTS
+====================================================================*/
+
+/*=============== 01. GOOGLE FONTS ===============*/
+
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&display=swap");
 
-/*=============== VARIABLES CSS ===============*/
+/*=============== 02. DESIGN TOKENS ===============*/
+
 :root {
   --header-height: 3.5rem;
   --nav-width: 68px;
@@ -65,7 +101,8 @@
   --img-scale: scale(1.1);
 }
 
-/*=============== BUTTON DARK/LIGHT ===============*/
+/*=============== 03. DARK THEME ===============*/
+
 body.dark-theme {
   --first-color-second: hsl(230, 60%, 40%);
   --title-color: hsl(230, 100%, 98%);
@@ -80,7 +117,8 @@ body.dark-theme {
   --scroll-thumb-color: hsl(230, 12%, 36%);
 }
 
-/*=============== BASE ===============*/
+/*=============== 04. BASE & RESET ===============*/
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -92,6 +130,7 @@ body.dark-theme {
   box-sizing: border-box;
 }
 
+/*---------- Document ----------*/
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
@@ -102,12 +141,14 @@ body {
   color: var(--text-color);
 }
 
+/*---------- Media ----------*/
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
+/*---------- Headings ----------*/
 h1,
 h2,
 h3 {
@@ -116,6 +157,7 @@ h3 {
   font-family: var(--title-font);
 }
 
+/*---------- Lists and links ----------*/
 ul {
   list-style: none;
 }
@@ -125,6 +167,7 @@ a {
   color: var(--white-color);
 }
 
+/*---------- Form and font defaults ----------*/
 body,
 input,
 button {
@@ -138,6 +181,7 @@ input {
   outline: none;
 }
 
+/*---------- Keyboard accessibility ----------*/
 /* Visible keyboard focus without changing the default appearance */
 :where(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--first-color-lighter);
@@ -148,7 +192,14 @@ input {
   max-width: 100%;
 }
 
-/*=============== REUSABLE CSS CLASSES ===============*/
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/*=============== 05. SHARED LAYOUT ===============*/
+
+/*---------- Section layout ----------*/
 .section {
   padding: 4.5rem 0 2.5rem;
 }
@@ -161,6 +212,7 @@ input {
   margin-bottom: var(--mb-2);
 }
 
+/*---------- Content container and grid ----------*/
 .container {
   width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
   min-width: 0;
@@ -173,39 +225,56 @@ input {
   gap: 1.5rem;
 }
 
+/*---------- Main content ----------*/
 .main {
   position: relative;
   min-height: 100vh;
 }
 
-.search {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: var(--z-modal);
-  background-color: hsla(230, 75%, 32%, 1);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  /* Safari support */
-  padding: 8rem 1.5rem 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s;
+/*=============== 06. BUTTON COMPONENTS ===============*/
+
+.button {
+  display: inline-block;
+  background-color: var(--first-color);
+  padding: 1rem 2rem;
+  font-weight: var(--font-semi-bold);
+  transition: 0.3s;
 }
 
-.search-close {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  font-size: 1.5rem;
-  color: var(--title-color);
-  cursor: pointer;
+.button:hover {
+  background: var(--first-color);
 }
 
-/*=============== HEADER & NAV ===============*/
+.button-flex {
+  display: flex;
+  align-items: center;
+  column-gap: 0.25rem;
+}
 
+.button-link {
+  background: none;
+  padding: 0;
+}
+
+.button-link:hover {
+  background: none;
+}
+
+/*=============== 07. DISPLAY UTILITIES ===============*/
+
+/*=== Show Sign In ===*/
+.block {
+  display: block;
+}
+
+/*=== Hidden Sign In ===*/
+.none {
+  display: none;
+}
+
+/*=============== 08. HEADER & NAVIGATION ===============*/
+
+/*---------- Fixed header ----------*/
 .header {
   position: fixed;
   top: 0;
@@ -224,6 +293,7 @@ input {
   gap: clamp(0.5rem, 2vw, 1rem);
 }
 
+/*---------- Brand ----------*/
 .container-logo {
   flex: 1 1 auto;
   min-width: 0;
@@ -237,6 +307,7 @@ input {
   transition: color 0.4s;
 }
 
+/*---------- Navigation controls ----------*/
 .nav-actions {
   display: flex;
   align-items: center;
@@ -304,6 +375,7 @@ input {
   line-height: 1;
 }
 
+/*---------- Mobile menu ----------*/
 /* Mobile navigation: the desktop layout is enabled at 1024px */
 .container-menu,
 .container-icons {
@@ -344,6 +416,7 @@ input {
   outline-offset: 4px;
 }
 
+/*---------- Navigation links ----------*/
 .nav-list {
   display: flex;
   flex-direction: column;
@@ -363,6 +436,7 @@ input {
   right: 1.5rem;
 }
 
+/*---------- Menu states ----------*/
 /* Show menu */
 .show-menu {
   transform: translateY(0);
@@ -385,7 +459,36 @@ input {
   left: 0;
 }
 
-/*=============== SEARCH ===============*/
+/*=============== 09. SEARCH OVERLAY ===============*/
+
+/*---------- Overlay ----------*/
+.search {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-modal);
+  background-color: hsla(230, 75%, 32%, 1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  /* Safari support */
+  padding: 8rem 1.5rem 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.search-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 1.5rem;
+  color: var(--title-color);
+  cursor: pointer;
+}
+
+/*---------- Search form ----------*/
 .search-form {
   display: flex;
   align-items: center;
@@ -414,6 +517,7 @@ input {
   color: var(--text-color);
 }
 
+/*---------- Search state ----------*/
 /* Show search */
 .show-search {
   opacity: 1;
@@ -424,8 +528,9 @@ input {
   transform: translate(0);
 }
 
-/*=============== LOGIN ===============*/
+/*=============== 10. LOGIN MODAL ===============*/
 
+/*---------- Dialog and backdrop ----------*/
 .login {
   position: fixed;
   inset: 0;
@@ -450,6 +555,7 @@ input {
   -webkit-backdrop-filter: blur(8px);
 }
 
+/*---------- Form and close control ----------*/
 .login-form {
   position: relative;
   display: grid;
@@ -478,6 +584,7 @@ input {
   color: var(--first-color);
 }
 
+/*---------- Dialog heading ----------*/
 .login-header {
   text-align: center;
 }
@@ -508,6 +615,7 @@ input {
   line-height: 1.5;
 }
 
+/*---------- Form fields ----------*/
 .login-group {
   display: grid;
   row-gap: 1.25rem;
@@ -561,6 +669,7 @@ input {
   opacity: 0.8;
 }
 
+/*---------- Password recovery ----------*/
 .login-forgot {
   justify-self: end;
   background-color: transparent;
@@ -574,6 +683,7 @@ input {
   text-decoration: underline;
 }
 
+/*---------- Submit button ----------*/
 .login-button {
   width: 100%;
   padding: 1rem;
@@ -592,6 +702,7 @@ input {
   box-shadow: 0 4px 20px hsla(230, 75%, 40%, 0.25);
 }
 
+/*---------- Feedback ----------*/
 .login-message {
   color: var(--text-color);
   font-size: var(--small-font-size);
@@ -603,6 +714,7 @@ input {
   display: none;
 }
 
+/*---------- Registration link ----------*/
 .login-signup {
   display: flex;
   justify-content: center;
@@ -626,6 +738,7 @@ input {
   text-decoration: underline;
 }
 
+/*---------- Accessibility and theme ----------*/
 .login button:focus-visible {
   outline: 2px solid var(--first-color);
   outline-offset: 4px;
@@ -637,6 +750,7 @@ body.dark-theme .login-signup button {
   color: var(--first-color-lighter);
 }
 
+/*---------- Dialog states and animation ----------*/
 body.login-open {
   overflow: hidden;
 }
@@ -661,8 +775,9 @@ body.login-open {
   }
 }
 
-/*=============== HOME ===============*/
+/*=============== 11. HOME ===============*/
 
+/*---------- Hero background ----------*/
 /* Keep the background attached to the full hero, not the document */
 .home {
   position: relative;
@@ -680,6 +795,7 @@ body.login-open {
   z-index: -1;
 }
 
+/*---------- Hero layout ----------*/
 .home-container {
   position: relative;
   min-height: 100vh;
@@ -692,6 +808,7 @@ body.login-open {
   padding-block: calc(var(--header-height) + 1.5rem) 1.5rem;
 }
 
+/*---------- Hero content ----------*/
 /* The heading spans both columns; social links and the teaser share a row */
 .home-data {
   grid-column: 1 / -1;
@@ -704,6 +821,7 @@ body.login-open {
 }
 
 .home-social-link,
+/*---------- Featured style teaser ----------*/
 .home-info {
   color: var(--first-color);
 }
@@ -722,6 +840,7 @@ body.login-open {
   overflow-wrap: anywhere;
 }
 
+/*---------- Social links ----------*/
 .home-social {
   display: flex;
   flex-direction: column;
@@ -786,35 +905,9 @@ body.login-open {
   transform: var(--img-scale);
 }
 
-/*=============== BUTTONS ===============*/
-.button {
-  display: inline-block;
-  background-color: var(--first-color);
-  padding: 1rem 2rem;
-  font-weight: var(--font-semi-bold);
-  transition: 0.3s;
-}
+/*=============== 12. ABOUT ===============*/
 
-.button:hover {
-  background: var(--first-color);
-}
-
-.button-flex {
-  display: flex;
-  align-items: center;
-  column-gap: 0.25rem;
-}
-
-.button-link {
-  background: none;
-  padding: 0;
-}
-
-.button-link:hover {
-  background: none;
-}
-
-/*=============== ABOUT ===============*/
+/*---------- Section content ----------*/
 .about-data {
   text-align: center;
 }
@@ -827,6 +920,7 @@ body.login-open {
   margin-bottom: var(--mb-2);
 }
 
+/*---------- Image composition ----------*/
 .about-img {
   display: flex;
   column-gap: 1rem;
@@ -852,8 +946,9 @@ body.login-open {
   transform: var(--img-scale);
 }
 
-/*=============== SERVICES ===============*/
+/*=============== 13. SERVICES ===============*/
 
+/*---------- Carousel viewport ----------*/
 /* Clip only the carousel viewport, not the entire document */
 .services-container {
   width: min(calc(100% - 2 * var(--page-gutter)), 610px);
@@ -868,6 +963,7 @@ body.login-open {
   align-items: stretch;
 }
 
+/*---------- Service cards ----------*/
 .services-card {
   position: relative;
   flex-shrink: 0;
@@ -901,6 +997,7 @@ body.login-open {
   font-size: var(--smaller-font-size);
 }
 
+/*---------- Service images ----------*/
 .services-img {
   width: 100%;
   height: 100%;
@@ -913,11 +1010,13 @@ body.login-open {
   transform: var(--img-scale);
 }
 
+/*---------- Swiper integration ----------*/
 .swiper-container-3d .swiper-slide-shadow-left,
 .swiper-container-3d .swiper-slide-shadow-right {
   background-image: none;
 }
 
+/*---------- Section action ----------*/
 .services-info-container {
   row-gap: 2.5rem;
 }
@@ -931,7 +1030,112 @@ body.login-open {
   align-items: center;
 }
 
-/*=============== FEATURES ===============*/
+/*=============== 14. HAIRS ===============*/
+
+/*---------- Card grid ----------*/
+.hair-container {
+  grid-template-columns: minmax(0, 310px);
+  justify-content: center;
+}
+
+/*---------- Card layout ----------*/
+.hair-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 31 / 35;
+  overflow: var(--img-hidden);
+}
+
+.hair-content,
+.hair-title {
+  color: var(--white-color);
+}
+
+.hair-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem 0.75rem 0.1rem;
+}
+
+/*---------- Rating and metadata ----------*/
+.hair-rating {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+}
+
+.hair-rating-icon,
+.hair-ratting-icon {
+  font-size: 0.75rem;
+  margin-right: var(--mb-0-25);
+}
+
+.hair-rating-number,
+.hair-ratting-number {
+  font-size: var(--small-font-size);
+}
+
+.hair-subtitle,
+.hair-price {
+  display: block;
+  margin-bottom: var(--mb-0-5);
+}
+
+.hair-title {
+  font-size: var(--h3-font-size);
+  margin-bottom: var(--mb-0-25);
+}
+
+.hair-subtitle {
+  font-size: var(--smaller-font-size);
+  margin-bottom: var(--mb-1-25);
+}
+
+/*---------- Card action and image ----------*/
+.hair-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+}
+
+.hair-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: var(--img-transition);
+}
+
+.hair-card:hover .hair-img {
+  transform: var(--img-scale);
+}
+
+/*---------- Section action ----------*/
+.hair-info-container {
+  row-gap: 2.5rem;
+}
+
+.hair-info-data {
+  text-align: center;
+}
+
+.button-hair-info {
+  text-align: center;
+  align-items: center;
+}
+
+/*=============== 15. FEATURES / EXPERIENCE ===============*/
+
+/*---------- Section layout and statistics ----------*/
 .features-container {
   row-gap: 2.5rem;
   justify-items: center;
@@ -958,6 +1162,7 @@ body.login-open {
   font-size: var(--small-font-size);
 }
 
+/*---------- Image composition ----------*/
 .features-img {
   position: relative;
   width: min(100%, 315px);
@@ -996,104 +1201,9 @@ body.login-open {
   overflow: var(--img-hidden);
 }
 
-/*=============== HAIRS ===============*/
-.hair-container {
-  grid-template-columns: minmax(0, 310px);
-  justify-content: center;
-}
+/*=============== 16. CONTACT ===============*/
 
-.hair-card {
-  position: relative;
-  min-width: 0;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 31 / 35;
-  overflow: var(--img-hidden);
-}
-
-.hair-content,
-.hair-title {
-  color: var(--white-color);
-}
-
-.hair-content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.75rem 0.75rem 0.1rem;
-}
-
-.hair-rating {
-  align-self: flex-end;
-  display: flex;
-  align-items: center;
-}
-
-.hair-rating-icon,
-.hair-ratting-icon {
-  font-size: 0.75rem;
-  margin-right: var(--mb-0-25);
-}
-
-.hair-rating-number,
-.hair-ratting-number {
-  font-size: var(--small-font-size);
-}
-
-.hair-subtitle,
-.hair-price {
-  display: block;
-  margin-bottom: var(--mb-0-5);
-}
-
-.hair-title {
-  font-size: var(--h3-font-size);
-  margin-bottom: var(--mb-0-25);
-}
-
-.hair-subtitle {
-  font-size: var(--smaller-font-size);
-  margin-bottom: var(--mb-1-25);
-}
-
-.hair-button {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  padding: 0.75rem 1rem;
-}
-
-.hair-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: var(--img-transition);
-}
-
-.hair-card:hover .hair-img {
-  transform: var(--img-scale);
-}
-
-.hair-info-container {
-  row-gap: 2.5rem;
-}
-
-.hair-info-data {
-  text-align: center;
-}
-
-.button-hair-info {
-  text-align: center;
-  align-items: center;
-}
-
-/*=============== CONTACT ===============*/
+/*---------- Form layout ----------*/
 .contact-container {
   row-gap: 4rem;
 }
@@ -1107,6 +1217,7 @@ body.login-open {
   position: relative;
 }
 
+/*---------- Form fields ----------*/
 .contact-input {
   width: 100%;
   min-width: 0;
@@ -1131,6 +1242,7 @@ body.login-open {
   cursor: pointer;
 }
 
+/*---------- Social links ----------*/
 .contact-social {
   margin-top: var(--mb-1-5);
   display: flex;
@@ -1161,6 +1273,7 @@ body.login-open {
   color: var(--first-color);
 }
 
+/*---------- Feedback states ----------*/
 .contact-message {
   position: absolute;
   left: 0;
@@ -1175,7 +1288,9 @@ body.login-open {
   display: block;
 }
 
-/*=============== SUBSCRIBE ===============*/
+/*=============== 17. NEWSLETTER ===============*/
+
+/*---------- Section background and copy ----------*/
 .subscribe-bg {
   background-color: var(--first-color);
   padding: 2.5rem var(--page-gutter);
@@ -1191,6 +1306,7 @@ body.login-open {
   margin-bottom: var(--mb-2-5);
 }
 
+/*---------- Subscription form ----------*/
 .subscribe-form {
   width: 100%;
   max-width: 470px;
@@ -1223,7 +1339,9 @@ body.login-open {
   color: var(--text-color);
 }
 
-/*=============== FOOTER ===============*/
+/*=============== 18. FOOTER ===============*/
+
+/*---------- Footer layout ----------*/
 .footer-container {
   row-gap: 5rem;
   text-align: center;
@@ -1235,7 +1353,9 @@ body.login-open {
   overflow-wrap: anywhere;
 }
 
+/*---------- Brand and headings ----------*/
 .footer-title,
+/*---------- Navigation links ----------*/
 .footer-subtitle {
   font-size: var(--h3-font-size);
 }
@@ -1248,6 +1368,7 @@ body.login-open {
   margin-bottom: var(--mb-0-75);
 }
 
+/*---------- Social links ----------*/
 .footer-social-link {
   font-size: 1.48rem;
   color: var(--title-color);
@@ -1276,6 +1397,7 @@ body.login-open {
   transition: 0.5s;
 }
 
+/*---------- Copyright and legal links ----------*/
 .footer-rights {
   display: flex;
   flex-direction: column;
@@ -1301,7 +1423,8 @@ body.login-open {
   transition: 0.5s;
 }
 
-/*=============== SCROLL UP ===============*/
+/*=============== 19. SCROLL UP ===============*/
+
 .scrollup {
   position: fixed;
   right: 1rem;
@@ -1327,7 +1450,8 @@ body.login-open {
   bottom: 5rem;
 }
 
-/*=============== SCROLL BAR ===============*/
+/*=============== 20. SCROLLBAR ===============*/
+
 ::-webkit-scrollbar {
   width: 0.6rem;
   background-color: var(--scroll-bar-color);
@@ -1342,7 +1466,53 @@ body.login-open {
   transition: 0.6s;
 }
 
-/*=============== SIGN IN UP FORM ===============*/
+/*=============== 21. PRELOADER ===============*/
+
+/*---------- Loading overlay ----------*/
+/* Preloader styles */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/*---------- Spinner ----------*/
+/* Loader animation */
+.loader {
+  border: 16px solid #f3f3f3;
+  border-top: 16px solid var(--first-color);
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*---------- Loading state ----------*/
+/* Content hidden until preloader is gone */
+.content {
+  display: none;
+}
+
+/*=============== 22. SIGN IN & SIGN UP PAGE ===============*/
+
+/*---------- Page layout ----------*/
 .sign-in-up {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1374,6 +1544,7 @@ body.login-open {
   justify-self: center;
 }
 
+/*---------- Authentication panels ----------*/
 .sign-in,
 .sign-up {
   position: relative;
@@ -1399,6 +1570,7 @@ body.login-open {
   }
 }
 
+/*---------- Fields and headings ----------*/
 .title-sign-up {
   font-size: var(--h1-font-size);
   margin-bottom: 2rem;
@@ -1436,6 +1608,7 @@ body.login-open {
   color: var(--first-color-lighter);
 }
 
+/*---------- Actions ----------*/
 .sign-in-forgot {
   display: block;
   width: max-content;
@@ -1475,16 +1648,9 @@ body.login-open {
   cursor: pointer;
 }
 
-/*=== Show Sign In ===*/
-.block {
-  display: block;
-}
+/*=============== 23. GENERAL FORMS ===============*/
 
-/*=== Hidden Sign In ===*/
-.none {
-  display: none;
-}
-
+/*---------- Form layout ----------*/
 .form-container {
   margin-top: 10rem;
   padding: 0;
@@ -1504,6 +1670,7 @@ body.login-open {
   border-radius: 10px;
 }
 
+/*---------- Field groups ----------*/
 .form-section-title {
   margin-top: 30px;
   font-size: 1.2em;
@@ -1528,11 +1695,7 @@ body.login-open {
   /* Minimum field width */
 }
 
-label {
-  display: block;
-  margin-bottom: 5px;
-}
-
+/*---------- Form controls ----------*/
 .form-input {
   width: 100%;
   padding: 10px;
@@ -1540,6 +1703,7 @@ label {
   border-radius: 5px;
 }
 
+/*---------- Form actions ----------*/
 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -1565,49 +1729,13 @@ label {
   color: #fff;
 }
 
-/* Preloader styles */
-.preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-/* Loader animation */
-.loader {
-  border: 16px solid #f3f3f3;
-  border-top: 16px solid var(--first-color);
-  border-radius: 50%;
-  width: 120px;
-  height: 120px;
-  animation: spin 2s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Content hidden until preloader is gone */
-.content {
-  display: none;
-}
-
-/*=============== RESPONSIVE BREAKPOINTS ===============*/
+/*=============== 24. RESPONSIVE BREAKPOINTS ===============*/
 
 /* Medium phones and small tablets */
+
 @media screen and (min-width: 568px) {
+  /*---------- Search ----------*/
+
   .search {
     padding-top: 10rem;
   }
@@ -1626,13 +1754,19 @@ label {
     font-size: 2rem;
   }
 
+  /*---------- Login modal ----------*/
+
   .login-form {
     padding: 3rem 2rem 2rem;
   }
 
+  /*---------- Services ----------*/
+
   .services-card {
     width: min(65%, 315px);
   }
+
+  /*---------- Hairs ----------*/
 
   .hair-container {
     grid-template-columns: repeat(2, minmax(0, 265px));
@@ -1642,6 +1776,8 @@ label {
     aspect-ratio: 265 / 315;
   }
 
+  /*---------- Features ----------*/
+
   .features-img {
     width: min(100%, 532px);
   }
@@ -1650,6 +1786,8 @@ label {
     width: 38%;
   }
 
+  /*---------- Footer ----------*/
+
   .footer-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 2.25rem;
@@ -1657,14 +1795,21 @@ label {
 }
 
 /* Tablets and small landscape layouts */
+
 @media screen and (min-width: 768px) {
+  /*---------- Design tokens ----------*/
+
   :root {
     --page-gutter: 1.5rem;
   }
 
+  /*---------- Shared layout ----------*/
+
   .section {
     padding: 7rem 0 2rem;
   }
+
+  /*---------- Home ----------*/
 
   .home-container {
     align-content: end;
@@ -1676,6 +1821,8 @@ label {
     flex-wrap: wrap;
     column-gap: 1.75rem;
   }
+
+  /*---------- About ----------*/
 
   .about-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1691,10 +1838,19 @@ label {
     margin-bottom: var(--mb-1-5);
   }
 
-  .services-container,
+  /*---------- Services ----------*/
+
+  .services-container {
+    padding-top: 2rem;
+  }
+
+  /*---------- Hairs ----------*/
+
   .hair-container {
     padding-top: 2rem;
   }
+
+  /*---------- Features ----------*/
 
   .features-img {
     width: min(100%, 664px);
@@ -1703,6 +1859,8 @@ label {
   .features-overlay:nth-child(2) {
     width: 38%;
   }
+
+  /*---------- Newsletter ----------*/
 
   .subscribe-bg {
     background: none;
@@ -1713,6 +1871,8 @@ label {
     background-color: var(--first-color);
     padding: 3.5rem var(--page-gutter);
   }
+
+  /*---------- Footer ----------*/
 
   .footer-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1728,7 +1888,10 @@ label {
 }
 
 /* Original desktop typography */
+
 @media screen and (min-width: 968px) {
+  /*---------- Design tokens ----------*/
+
   :root {
     --biggest-font-size: 4rem;
     --h1-font-size: 2.25rem;
@@ -1741,11 +1904,16 @@ label {
 }
 
 /* Desktops: match the navigation breakpoint used by JavaScript */
+
 @media screen and (min-width: 1024px) {
+  /*---------- Design tokens ----------*/
+
   :root {
     --header-height: 5.5rem;
     --h2-font-size: 1.5rem;
   }
+
+  /*---------- Header and navigation ----------*/
 
   .nav {
     column-gap: clamp(1rem, 2vw, 2rem);
@@ -1789,6 +1957,8 @@ label {
     display: none;
   }
 
+  /*---------- Home ----------*/
+
   .home-info {
     width: min(100%, 328px);
     column-gap: 1.5rem;
@@ -1798,6 +1968,8 @@ label {
     font-size: var(--normal-font-size);
   }
 
+  /*---------- About ----------*/
+
   .about-img-overlay:first-child {
     flex-basis: 240px;
   }
@@ -1805,6 +1977,8 @@ label {
   .about-img-overlay:last-child {
     flex-basis: 290px;
   }
+
+  /*---------- Services ----------*/
 
   .services-container {
     width: min(calc(100% - 2 * var(--page-gutter)), 920px);
@@ -1826,6 +2000,19 @@ label {
     font-size: var(--h2-font-size);
   }
 
+  /*---------- Hairs ----------*/
+
+  .hair-container {
+    grid-template-columns: repeat(3, minmax(0, 315px));
+    gap: 1rem 1.5rem;
+  }
+
+  .hair-card {
+    aspect-ratio: 315 / 325;
+  }
+
+  /*---------- Features ----------*/
+
   .features-content {
     margin-block: var(--mb-1);
     column-gap: 3.5rem;
@@ -1839,14 +2026,7 @@ label {
     width: 33%;
   }
 
-  .hair-container {
-    grid-template-columns: repeat(3, minmax(0, 315px));
-    gap: 1rem 1.5rem;
-  }
-
-  .hair-card {
-    aspect-ratio: 315 / 325;
-  }
+  /*---------- Footer ----------*/
 
   .footer-content {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1854,7 +2034,10 @@ label {
 }
 
 /* Wide desktops */
+
 @media screen and (min-width: 1150px) {
+  /*---------- Header and navigation ----------*/
+
   .nav-logo {
     font-size: var(--h2-font-size);
   }
@@ -1865,9 +2048,13 @@ label {
 }
 
 @media screen and (min-width: 1200px) {
+  /*---------- Design tokens ----------*/
+
   :root {
     --content-width: 1024px;
   }
+
+  /*---------- Header and navigation ----------*/
 
   .nav-logo {
     font-size: 1.45rem;
@@ -1882,9 +2069,13 @@ label {
     font-size: 1.58rem;
   }
 
+  /*---------- Search ----------*/
+
   .search-form {
     max-width: 650px;
   }
+
+  /*---------- Home ----------*/
 
   .home-info {
     width: min(100%, 300px);
@@ -1893,6 +2084,8 @@ label {
   .home-data-title {
     font-size: 3rem;
   }
+
+  /*---------- About ----------*/
 
   .about-img-overlay:first-child {
     flex-basis: 220px;
@@ -1907,6 +2100,8 @@ label {
     object-fit: cover;
   }
 
+  /*---------- Hairs ----------*/
+
   .hair-container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
@@ -1917,6 +2112,8 @@ label {
     height: 275px;
   }
 
+  /*---------- Features ----------*/
+
   .features-img {
     width: min(100%, 797px);
   }
@@ -1924,6 +2121,8 @@ label {
   .features-overlay:nth-child(2) {
     width: 33%;
   }
+
+  /*---------- Footer ----------*/
 
   .footer-content {
     row-gap: 2.5rem;
@@ -1938,6 +2137,7 @@ label {
 /* Extra-wide screens retain the same content width and component sizing. */
 
 /* Reduced motion preference */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
