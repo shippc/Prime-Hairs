@@ -1,0 +1,251 @@
+/*=============== 10. LOGIN MODAL ===============*/
+
+/*---------- Dialog and backdrop ----------*/
+
+.login {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - var(--space-2)), 420px);
+  height: fit-content;
+  max-height: calc(100vh - var(--space-2));
+  max-height: calc(100dvh - var(--space-2));
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  background-color: var(--container-color);
+  color: var(--text-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  z-index: var(--z-modal);
+}
+
+.login::backdrop {
+  background-color: var(--modal-backdrop-color);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/*---------- Form and close control ----------*/
+
+.login-form {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1-25);
+  padding: var(--space-2-5) clamp(0.85rem, 5vw, var(--space-1-5)) var(--space-2);
+}
+
+.login-close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: transparent;
+  color: var(--title-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--icon-size-md);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.login-close:hover {
+  color: var(--first-color);
+}
+
+/*---------- Dialog heading ----------*/
+
+.login-header {
+  text-align: center;
+}
+
+.login-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-1);
+  background-color: var(--input-color);
+  border: var(--border-width) solid var(--border-color);
+  color: var(--accent-text-color);
+  border-radius: 50%;
+  font-size: 1.75rem;
+}
+
+.login-title {
+  color: var(--title-color);
+  font-size: var(--h1-font-size);
+  font-weight: var(--font-semi-bold);
+  margin-bottom: var(--mb-0-5);
+}
+
+.login-description {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
+}
+
+/*---------- Form fields ----------*/
+
+.login-group {
+  display: grid;
+  row-gap: var(--space-1-25);
+}
+
+.login-label {
+  display: block;
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  margin-bottom: var(--mb-0-5);
+}
+
+.login-field {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-0-75);
+  padding-inline: var(--space-1);
+  background-color: var(--input-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.login-field:focus-within {
+  border-color: var(--first-color);
+  box-shadow: var(--shadow-focus);
+}
+
+.login-field i {
+  flex-shrink: 0;
+  color: var(--text-color);
+  font-size: var(--icon-size-sm);
+}
+
+.login-input {
+  width: 100%;
+  min-width: 0;
+  padding-block: var(--space-1);
+  background-color: transparent;
+  color: var(--title-color);
+  border: none;
+  outline: none;
+  font-size: var(--input-font-size);
+}
+
+.login-input::placeholder {
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+/*---------- Password recovery ----------*/
+
+.login-forgot {
+  justify-self: end;
+  background-color: transparent;
+  color: var(--accent-text-color);
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+.login-forgot:hover {
+  text-decoration: underline;
+}
+
+/*---------- Submit button ----------*/
+
+.login-button {
+  width: 100%;
+  padding: var(--space-1);
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.login-button:hover {
+  background-color: var(--first-color-second);
+  box-shadow: var(--shadow-button);
+}
+
+/*---------- Feedback ----------*/
+
+.login-message {
+  color: var(--text-color);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.login-message:empty {
+  display: none;
+}
+
+/*---------- Registration link ----------*/
+
+.login-signup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: var(--space-1-25);
+  border-top: var(--border-width) solid var(--border-color);
+  font-size: var(--small-font-size);
+}
+
+.login-signup :is(button, a) {
+  background-color: transparent;
+  color: var(--accent-text-color);
+  font-size: inherit;
+  font-weight: var(--font-semi-bold);
+  cursor: pointer;
+}
+
+.login-signup :is(button, a):hover {
+  text-decoration: underline;
+}
+
+/*---------- Accessibility ----------*/
+
+.login button:focus-visible {
+  outline: var(--focus-width) solid var(--first-color);
+  outline-offset: 4px;
+}
+
+/*---------- Dialog states and animation ----------*/
+
+body.login-open {
+  overflow: hidden;
+}
+
+/* Keep the modal visible after the entrance animation */
+
+.login[open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: login-appear 0.35s ease-out;
+}
+
+@keyframes login-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
