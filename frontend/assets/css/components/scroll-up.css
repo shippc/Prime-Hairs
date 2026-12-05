@@ -1,0 +1,43 @@
+/*=============== 19. SCROLL UP ===============*/
+
+/*---------- Scroll control ----------*/
+
+.scrollup {
+  position: fixed;
+  right: var(--space-1);
+  bottom: -20%;
+  background-color: var(--first-color);
+  padding: var(--space-0-5);
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+  transition:
+    bottom var(--transition-normal),
+    opacity var(--transition-normal),
+    visibility var(--transition-normal);
+}
+
+/*---------- Scroll icon ----------*/
+
+.scrollup-icon {
+  color: var(--white-color);
+}
+
+/*---------- Interactive states ----------*/
+
+.scrollup:hover,
+.scrollup:focus-visible {
+  background-color: var(--first-color-second);
+  opacity: 1;
+}
+
+/*---------- Visible state ----------*/
+
+.show-scroll {
+  bottom: var(--space-5);
+  opacity: 0.9;
+  visibility: visible;
+  pointer-events: auto;
+}
