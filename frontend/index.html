@@ -13,6 +13,16 @@
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <title>Prime Hairs</title>
+
+    <!--==================== PRELOADER INITIALIZATION ====================-->
+    <script>
+      document.documentElement.classList.add("is-loading");
+
+      // Prevent the loading screen from blocking the page indefinitely.
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("is-loading");
+      }, 3000);
+    </script>
   </head>
 
   <body>
@@ -776,8 +786,14 @@
       </footer>
     </main>
     <!-- PRE LOADER -->
-    <div id="preloader" class="preloader">
-      <div class="loader"></div>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-content">
+        <div class="loader"></div>
+
+        <span class="preloader-brand">Prime Hairs</span>
+
+        <span class="preloader-text">Carregando...</span>
+      </div>
     </div>
     <!-- SCROLL UP -->
     <a href="#home" class="scrollup" id="scroll-up"
