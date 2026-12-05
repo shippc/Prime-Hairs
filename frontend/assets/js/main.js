@@ -1,68 +1,160 @@
-// Wait for DOM content to be fully loaded
+/*==================== MENU TOGGLE ====================*/
 document.addEventListener("DOMContentLoaded", () => {
-  /*==================== MENU TOGGLE ====================*/
   const navMenu = document.getElementById("nav-menu");
   const navToggle = document.getElementById("nav-toggle");
   const navClose = document.getElementById("nav-close");
 
-  const toggleMenu = (action) => {
-    navMenu.classList[action]("show-menu");
-  };
+  if (!navMenu) return;
 
-  navToggle.addEventListener("click", () => toggleMenu("add"));
-  navClose.addEventListener("click", () => toggleMenu("remove"));
+  // Open the mobile menu
+  navToggle?.addEventListener("click", () => {
+    navMenu.classList.add("show-menu");
+  });
 
-  /*==================== LOGIN TOGGLE ====================*/
+  // Close the mobile menu
+  navClose?.addEventListener("click", () => {
+    navMenu.classList.remove("show-menu");
+  });
+});
+
+/*==================== LOGIN MODAL ====================*/
+
+document.addEventListener("DOMContentLoaded", () => {
   const login = document.getElementById("login");
   const loginBtn = document.getElementById("login-btn");
   const loginClose = document.getElementById("login-close");
+  const loginForm = document.getElementById("login-form");
+  const loginMessage = document.getElementById("login-message");
+  const loginForgot = document.getElementById("login-forgot");
+  const loginSignup = document.getElementById("login-signup");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
-  const toggleLogin = (action) => {
-    login.classList[action]("show-login");
+  // Validate required elements
+  if (!login || !loginBtn || !loginClose) return;
+
+  // Display feedback messages
+  const showMessage = (message) => {
+    if (loginMessage) {
+      loginMessage.textContent = message;
+    }
   };
 
-  loginBtn.addEventListener("click", () => toggleLogin("add"));
-  loginClose.addEventListener("click", () => toggleLogin("remove"));
+  // Open the login modal
+  const openLogin = () => {
+    if (login.open) return;
 
-  /*==================== SEARCH TOGGLE ====================*/
-  // Uncomment and update if search functionality is needed
-  /*
-    const search = document.getElementById('search');
-    const searchBtn = document.getElementById('search-btn');
-    const searchClose = document.getElementById('search-close');
+    showMessage("");
 
-    searchBtn.addEventListener('click', () => search.classList.add('show-search'));
-    searchClose.addEventListener('click', () => search.classList.remove('show-search'));
-    */
+    login.showModal();
+    document.body.classList.add("login-open");
+
+    emailInput?.focus();
+  };
+
+  // Close the login modal
+  const closeLogin = () => {
+    if (login.open) {
+      login.close();
+    }
+  };
+
+  // Register modal events
+  loginBtn.addEventListener("click", openLogin);
+  loginClose.addEventListener("click", closeLogin);
+
+  // Close the modal when clicking outside its bounds
+  login.addEventListener("click", (event) => {
+    if (event.target !== login) return;
+
+    const rect = login.getBoundingClientRect();
+    const isOutside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (isOutside) closeLogin();
+  });
+
+  // Restore the page state after closing
+  login.addEventListener("close", () => {
+    document.body.classList.remove("login-open");
+
+    if (passwordInput) {
+      passwordInput.value = "";
+    }
+
+    showMessage("");
+    loginBtn.focus();
+  });
+
+  // Handle login submission
+  loginForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    showMessage("O serviço de autenticação ainda não está disponível.");
+  });
+
+  // Handle password recovery
+  loginForgot?.addEventListener("click", () => {
+    showMessage("A recuperação de senha ainda não está disponível.");
+  });
+
+  // Handle account registration
+  loginSignup?.addEventListener("click", () => {
+    showMessage("O cadastro ainda não está disponível.");
+  });
 });
+
+/*==================== SEARCH TOGGLE ====================*/
+// Search is disabled until the search button is available.
+/*
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("search");
+  const searchBtn = document.getElementById("search-btn");
+  const searchClose = document.getElementById("search-close");
+
+  if (!search || !searchBtn || !searchClose) return;
+
+  searchBtn.addEventListener("click", () => search.classList.add("show-search"));
+  searchClose.addEventListener("click", () => search.classList.remove("show-search"));
+});
+*/
 
 /*==================== SWIPER SERVICES ====================*/
 document.addEventListener("DOMContentLoaded", () => {
+  if (
+    !document.querySelector(".services-container") ||
+    typeof Swiper !== "function"
+  )
+    return;
+
   new Swiper(".services-container", {
-    // Configuração do efeito de transição
+    // Transition effect settings
     effect: "coverflow",
     coverflowEffect: {
-      rotate: 0, // Define o ângulo de rotação dos slides
-      stretch: 0, // Ajusta a largura dos slides (padrão: 0)
-      depth: 100, // Profundidade da transição (padrão: 100)
-      modifier: 1, // Modificador para a intensidade do efeito (padrão: 1)
+      rotate: 0, // Slide rotation angle
+      stretch: 0, // Slide stretch (default: 0)
+      depth: 100, // Transition depth (default: 100)
+      modifier: 1, // Effect intensity modifier (default: 1)
     },
 
-    // Configurações gerais do Swiper
-    grabCursor: true, // Altera o cursor para um "mão" quando estiver sobre o swiper
-    centeredSlides: true, // Centraliza o slide ativo
-    slidesPerView: "auto", // Define a quantidade de slides visíveis (automático baseado no conteúdo)
-    loop: true, // Habilita o loop infinito dos slides
-    spaceBetween: 32, // Espaçamento entre os slides
+    // General Swiper settings
+    grabCursor: true, // Show a grab cursor over the carousel
+    centeredSlides: true, // Center the active slide
+    slidesPerView: "auto", // Determine visible slides from their widths
+    loop: true, // Enable continuous slide looping
+    spaceBetween: 32, // Space between slides
 
-    // Configurações adicionais (opcionais)
+    // Optional controls
     pagination: {
-      el: ".swiper-pagination", // Se houver, adicione um elemento para a paginação
-      clickable: true, // Permite clicar na paginação para navegar
+      el: ".swiper-pagination", // Pagination element, if present
+      clickable: true, // Enable clickable pagination
     },
     navigation: {
-      nextEl: ".swiper-button-next", // Botão para o próximo slide
-      prevEl: ".swiper-button-prev", // Botão para o slide anterior
+      nextEl: ".swiper-button-next", // Next slide button
+      prevEl: ".swiper-button-prev", // Previous slide button
     },
   });
 });
@@ -72,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contact-form");
   const contactMessage = document.getElementById("contact-message");
 
-  // Verifica se os elementos existem antes de adicionar o ouvinte de evento
+  // Validate elements before registering the event listener
   if (contactForm && contactMessage) {
     const serviceID = "service_jovs1ae";
     const templateID = "template_ngtimpg";
@@ -80,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sendEmail = async (e) => {
       e.preventDefault();
-      contactMessage.textContent = "Sending..."; // Feedback enquanto envia
+      contactMessage.textContent = "Sending..."; // Display feedback while sending
 
       try {
         await emailjs.sendForm(serviceID, templateID, contactForm, userID);
@@ -100,10 +192,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /*==================== SCROLL UP ====================*/
 const scrollUpButton = document.getElementById("scroll-up");
-const scrollThreshold = 200; // Ponto de rolagem para mostrar o botão
+const scrollThreshold = 200; // Scroll threshold for showing the button
 
 const handleScrollUp = () => {
-  // Verifica se a rolagem da janela atingiu o ponto de threshold
+  if (!scrollUpButton) return;
+
+  // Check whether the scroll threshold has been reached
   if (window.scrollY >= scrollThreshold) {
     scrollUpButton.classList.add("show-scroll");
   } else {
@@ -111,17 +205,17 @@ const handleScrollUp = () => {
   }
 };
 
-// Adiciona um ouvinte de evento para rolar a página
+// Register the scroll event listener
 window.addEventListener("scroll", handleScrollUp);
 
-// Executa a função uma vez para definir o estado inicial do botão
+// Set the initial button state
 handleScrollUp();
 
 /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
 const sections = document.querySelectorAll("section[id]");
 
 const handleScrollActive = () => {
-  const scrollY = window.scrollY + 50; // Ajusta o ponto de ativação para o meio da tela
+  const scrollY = window.scrollY + 50; // Apply an activation offset of 50 pixels
 
   sections.forEach((section) => {
     const sectionTop = section.offsetTop;
@@ -129,21 +223,21 @@ const handleScrollActive = () => {
     const sectionId = section.getAttribute("id");
     const link = document.querySelector(`.nav-menu a[href*="${sectionId}"]`);
 
-    // Verifica se o scroll está dentro da área da seção
+    // Check whether the scroll position is inside the section
     const isActive =
       scrollY > sectionTop && scrollY <= sectionTop + sectionHeight;
 
-    // Adiciona ou remove a classe de link ativo
+    // Toggle the active link class
     if (link) {
       link.classList.toggle("active-link", isActive);
     }
   });
 };
 
-// Adiciona o evento de rolagem
+// Register the scroll event listener
 window.addEventListener("scroll", handleScrollActive);
 
-// Executa a função uma vez para definir o estado inicial dos links
+// Set the initial navigation link state
 handleScrollActive();
 
 /*==================== DARK LIGHT THEME ====================*/
@@ -157,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const darkThemeClass = "dark-theme";
   const storageKey = "prime-hairs-theme";
 
-  /* Aplicar tema */
+  /* Apply the selected theme */
 
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
@@ -175,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   };
 
-  /* Recuperar preferência salva */
+  /* Restore the saved theme preference */
 
   let savedTheme = "light";
 
@@ -190,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyTheme(savedTheme);
 
-  /* Alternar tema */
+  /* Toggle the theme */
 
   themeButton.addEventListener("click", () => {
     const isDark = document.body.classList.contains(darkThemeClass);
@@ -206,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/*===== LOGIN SHOW AND HIDDEN ====*/
+/*===== SIGN IN AND SIGN UP VIEWS ====*/
 document.addEventListener("DOMContentLoaded", () => {
   const signUp = document.getElementById("sign-up");
   const signIn = document.getElementById("sign-in");
@@ -234,12 +328,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// JavaScript para remover o preloader após a página carregar
+/*==================== PRELOADER ====================*/
+// Hide the preloader after the page has loaded
 window.addEventListener("load", function () {
   const preloader = document.getElementById("preloader");
-  preloader.style.display = "none";
+  if (preloader) preloader.style.display = "none";
 
-  // Exibir o conteúdo principal após o preloader ser removido
+  // Show the content wrapper if it exists
   const content = document.querySelector(".content");
-  content.style.display = "block";
+  if (content) content.style.display = "block";
 });
