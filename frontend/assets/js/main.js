@@ -1,19 +1,49 @@
 /*==================== MENU TOGGLE ====================*/
+
 document.addEventListener("DOMContentLoaded", () => {
   const navMenu = document.getElementById("nav-menu");
   const navToggle = document.getElementById("nav-toggle");
   const navClose = document.getElementById("nav-close");
+  const navLinks = document.querySelectorAll(".nav-menu .nav-link");
 
   if (!navMenu) return;
 
   // Open the mobile menu
-  navToggle?.addEventListener("click", () => {
+  const openMenu = () => {
     navMenu.classList.add("show-menu");
-  });
+    navToggle?.setAttribute("aria-expanded", "true");
+  };
 
   // Close the mobile menu
-  navClose?.addEventListener("click", () => {
+  const closeMenu = () => {
     navMenu.classList.remove("show-menu");
+    navToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  // Register menu controls
+  navToggle?.addEventListener("click", openMenu);
+  navClose?.addEventListener("click", closeMenu);
+
+  // Close the menu when selecting a navigation link
+  navLinks.forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Close the menu when pressing Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("show-menu")) {
+      closeMenu();
+      navToggle?.focus();
+    }
+  });
+
+  // Close the mobile menu when switching to desktop
+  const desktopMedia = window.matchMedia("(min-width: 1024px)");
+
+  desktopMedia.addEventListener("change", (event) => {
+    if (event.matches) {
+      closeMenu();
+    }
   });
 });
 

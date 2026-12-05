@@ -5,12 +5,15 @@
 :root {
   --header-height: 3.5rem;
   --nav-width: 68px;
+  --page-gutter: clamp(0.75rem, 4vw, 1rem);
+  --content-width: 968px;
 
   /*========== Colors ==========*/
-  /*Color mode HSL(hue, saturation, lightness)*/
+  /* HSL color values */
   --hue-color: 190;
   --first-color: hsl(230, 75%, 56%);
   --first-color-lighter: hsl(230, 75%, 70%);
+  --first-color-second: hsl(230, 60%, 40%);
   --input-color-sign-in-up: hsl(0, 0%, 92%);
   --title-color: hsl(230, 75%, 15%);
   --text-color: hsl(230, 12%, 40%);
@@ -62,26 +65,6 @@
   --img-scale: scale(1.1);
 }
 
-/*========== Responsive typography ==========*/
-@media screen and (min-width: 968px) {
-  :root {
-    --biggest-font-size: 4rem;
-    --h1-font-size: 2.25rem;
-    --h2-font-size: 1.75rem;
-    --h3-font-size: 1.25rem;
-    --normal-font-size: 1rem;
-    --small-font-size: 0.875rem;
-    --smaller-font-size: 0.838rem;
-  }
-}
-
-@media screen and (min-width: 1023px) {
-  :root {
-    --h2-font-size: 1.5rem;
-    --normal-font-size: 1rem;
-  }
-}
-
 /*=============== BUTTON DARK/LIGHT ===============*/
 body.dark-theme {
   --first-color-second: hsl(230, 60%, 40%);
@@ -111,6 +94,7 @@ body.dark-theme {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -154,6 +138,16 @@ input {
   outline: none;
 }
 
+/* Visible keyboard focus without changing the default appearance */
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--first-color-lighter);
+  outline-offset: 3px;
+}
+
+:where(input, textarea, button) {
+  max-width: 100%;
+}
+
 /*=============== REUSABLE CSS CLASSES ===============*/
 .section {
   padding: 4.5rem 0 2.5rem;
@@ -168,20 +162,20 @@ input {
 }
 
 .container {
-  max-width: 968px;
-  margin-inline: 1.5rem;
-  margin-left: var(--mb-1);
-  margin-right: var(--mb-1);
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+  min-width: 0;
+  margin-inline: auto;
 }
 
 .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
 .main {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .search {
@@ -227,22 +221,26 @@ input {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
 }
 
 .container-logo {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .nav-logo {
   color: var(--title-color);
   font-weight: var(--font-semi-bold);
+  font-size: clamp(0.8rem, 4vw, 1rem);
+  white-space: nowrap;
   transition: color 0.4s;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  column-gap: 1rem;
+  column-gap: clamp(0.5rem, 3vw, 1rem);
 }
 
 .nav-search,
@@ -306,18 +304,44 @@ input {
   line-height: 1;
 }
 
-/* Navigation for mobile devices */
-@media screen and (max-width: 1023px) {
-  .nav-menu {
-    position: fixed;
-    top: -100%;
-    left: 0;
-    background-color: var(--body-color);
-    box-shadow: 0 8px 16px hsla(230, 75%, 32%, 0.15);
-    width: 100%;
-    padding-block: 4.5rem 4rem;
-    transition: top 0.4s;
-  }
+/* Mobile navigation: the desktop layout is enabled at 1024px */
+.container-menu,
+.container-icons {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.nav-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  background-color: var(--body-color);
+  box-shadow: 0 8px 16px hsla(230, 75%, 32%, 0.15);
+  padding: 4.5rem var(--page-gutter) 4rem;
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.4s,
+    visibility 0.4s;
+}
+
+.nav-toggle,
+.nav-close {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.nav-toggle:focus-visible,
+.nav-close:focus-visible {
+  outline: 2px solid var(--first-color-lighter);
+  outline-offset: 4px;
 }
 
 .nav-list {
@@ -341,7 +365,9 @@ input {
 
 /* Show menu */
 .show-menu {
-  top: 0;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .active-link {
@@ -427,8 +453,9 @@ input {
 .login-form {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 1.25rem;
-  padding: 2.5rem 1.5rem 2rem;
+  padding: 2.5rem clamp(0.85rem, 5vw, 1.5rem) 2rem;
 }
 
 .login-close {
@@ -636,21 +663,39 @@ body.login-open {
 
 /*=============== HOME ===============*/
 
+/* Keep the background attached to the full hero, not the document */
+.home {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--title-color);
+}
+
 .home-img {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   object-fit: cover;
   object-position: 83%;
+  z-index: -1;
 }
 
 .home-container {
   position: relative;
-  height: calc(100vh - var(--header-height));
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-content: center;
-  row-gap: 3rem;
+  align-items: end;
+  column-gap: clamp(0.5rem, 3vw, 1.5rem);
+  row-gap: clamp(1.5rem, 5vh, 3rem);
+  padding-block: calc(var(--header-height) + 1.5rem) 1.5rem;
+}
+
+/* The heading spans both columns; social links and the teaser share a row */
+.home-data {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
 .home-data-subtitle,
@@ -670,15 +715,18 @@ body.login-open {
 }
 
 .home-data-title {
-  font-size: var(--biggest-font-size);
+  font-size: clamp(1.75rem, 9vw, var(--biggest-font-size));
   font-weight: var(--font-medium);
+  line-height: 1.15;
   margin-bottom: var(--mb-2-5);
+  overflow-wrap: anywhere;
 }
 
 .home-social {
   display: flex;
   flex-direction: column;
   row-gap: 1.5rem;
+  align-self: end;
 }
 
 .home-social-link {
@@ -695,13 +743,19 @@ body.login-open {
 .home-info {
   background-color: var(--first-color);
   display: flex;
-  padding: 1.5rem 1rem;
+  padding: clamp(0.75rem, 4vw, 1.5rem) clamp(0.65rem, 3vw, 1rem);
   align-items: center;
   column-gap: 0.5rem;
-  position: absolute;
-  right: 0;
-  bottom: 1rem;
-  width: 278px;
+  justify-self: end;
+  align-self: end;
+  width: min(100%, 278px);
+  min-width: 0;
+}
+
+.home-info > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .home-info-title {
@@ -718,11 +772,13 @@ body.login-open {
 }
 
 .home-info-overlay {
+  flex: 0 1 48%;
+  min-width: 0;
   overflow: var(--img-hidden);
 }
 
 .home-info-img {
-  width: 145px;
+  width: 100%;
   transition: var(--img-transition);
 }
 
@@ -776,15 +832,18 @@ body.login-open {
   column-gap: 1rem;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 
 .about-img-overlay {
-  overlay: var(--img-hidden);
+  flex: 0 1 200px;
+  min-width: 0;
+  overflow: var(--img-hidden);
 }
 
 .about-img-one,
 .about-img-two {
-  width: 200px;
+  width: 100%;
   transition: var(--img-transition);
 }
 
@@ -795,9 +854,27 @@ body.login-open {
 
 /*=============== SERVICES ===============*/
 
+/* Clip only the carousel viewport, not the entire document */
+.services-container {
+  width: min(calc(100% - 2 * var(--page-gutter)), 610px);
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.services-container .swiper-wrapper {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+}
+
 .services-card {
   position: relative;
-  width: 200px;
+  flex-shrink: 0;
+  width: min(75%, 200px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
   overflow: var(--img-hidden);
 }
 
@@ -805,6 +882,8 @@ body.login-open {
   position: absolute;
   bottom: 1.5rem;
   left: 1rem;
+  right: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .services-title,
@@ -823,6 +902,10 @@ body.login-open {
 }
 
 .services-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: var(--img-transition);
 }
 
@@ -851,15 +934,18 @@ body.login-open {
 /*=============== FEATURES ===============*/
 .features-container {
   row-gap: 2.5rem;
-  justify-content: center;
   justify-items: center;
 }
 
 .features-content {
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 1rem;
+  width: 100%;
+  max-width: 650px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(0.5rem, 3vw, 1rem);
   justify-items: center;
-  padding: 0 2rem;
+  padding-inline: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .features-number {
@@ -874,23 +960,30 @@ body.login-open {
 
 .features-img {
   position: relative;
-  padding-bottom: 2rem;
+  width: min(100%, 315px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
 .features-overlay:nth-child(1) {
-  width: 283px;
-  margin-right: 2rem;
+  grid-area: 1 / 1;
+  width: 90%;
+  align-self: start;
+  justify-self: start;
 }
 
 .features-overlay:nth-child(2) {
-  width: 220px;
-  position: absolute;
-  top: 2rem;
-  right: 0;
+  grid-area: 1 / 1;
+  width: 65%;
+  align-self: end;
+  justify-self: end;
+  margin-top: 2rem;
 }
 
 .features-img-one,
 .features-img-two {
+  width: 100%;
   transition: var(--img-transition);
 }
 
@@ -904,18 +997,17 @@ body.login-open {
 }
 
 /*=============== HAIRS ===============*/
-.hair-card,
-.hair-img {
-  height: 350px;
-}
-
 .hair-container {
-  grid-template-columns: repeat(1, max-content);
+  grid-template-columns: minmax(0, 310px);
   justify-content: center;
 }
 
 .hair-card {
   position: relative;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 31 / 35;
   overflow: var(--img-hidden);
 }
 
@@ -942,12 +1034,14 @@ body.login-open {
   align-items: center;
 }
 
-.hair-rating-icon {
+.hair-rating-icon,
+.hair-ratting-icon {
   font-size: 0.75rem;
   margin-right: var(--mb-0-25);
 }
 
-.hair-rating-number {
+.hair-rating-number,
+.hair-ratting-number {
   font-size: var(--small-font-size);
 }
 
@@ -975,6 +1069,10 @@ body.login-open {
 }
 
 .hair-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: var(--img-transition);
 }
 
@@ -1010,9 +1108,12 @@ body.login-open {
 }
 
 .contact-input {
+  width: 100%;
+  min-width: 0;
   padding: 1.25rem;
   background-color: var(--container-color);
   color: var(--title-color);
+  font-family: var(--body-font);
   font-weight: var(--font-semi-bold);
 }
 
@@ -1032,9 +1133,11 @@ body.login-open {
 
 .contact-social {
   margin-top: var(--mb-1-5);
-  grid-template-columns: repeat(3, max-content);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  column-gap: 2rem;
+  align-items: center;
+  gap: 0.75rem clamp(0.65rem, 4vw, 2rem);
 }
 
 .contact-social-link {
@@ -1075,7 +1178,7 @@ body.login-open {
 /*=============== SUBSCRIBE ===============*/
 .subscribe-bg {
   background-color: var(--first-color);
-  padding: 2.5rem;
+  padding: 2.5rem var(--page-gutter);
 }
 
 .subscribe-title,
@@ -1089,17 +1192,31 @@ body.login-open {
 }
 
 .subscribe-form {
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
   background-color: var(--input-color);
   padding: 0.5rem;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
 }
 
 .subscribe-input {
-  width: 70%;
-  padding-right: 0.5rem;
+  flex: 1 1 140px;
+  min-width: 0;
+  width: 100%;
+  padding: 0.75rem 0.5rem;
   background-color: var(--input-color);
   color: var(--text-color);
+}
+
+.subscribe-form .button {
+  flex: 1 0 auto;
+  padding-inline: 1rem;
+  color: var(--white-color);
+  cursor: pointer;
 }
 
 .subscribe-input::placeholder {
@@ -1113,8 +1230,9 @@ body.login-open {
 }
 
 .footer-content {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   row-gap: 3.5rem;
+  overflow-wrap: anywhere;
 }
 
 .footer-title,
@@ -1173,7 +1291,8 @@ body.login-open {
 
 .footer-terms {
   display: flex;
-  column-gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   justify-content: center;
 }
 
@@ -1226,15 +1345,16 @@ body.login-open {
 /*=============== SIGN IN UP FORM ===============*/
 .sign-in-up {
   display: grid;
-  grid-template-columns: 100%;
-  height: 70vh;
-  padding-top: 14rem;
-  margin-left: 1.5rem;
-  margin-right: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 70vh;
+  padding-top: calc(var(--header-height) + 2rem);
+  margin-inline: var(--page-gutter);
 }
 
 .sign-in-up-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
 .sign-in-up-img {
@@ -1249,20 +1369,20 @@ body.login-open {
 
 .sign-in-up-forms {
   position: relative;
-  height: 368px;
+  width: min(100%, 400px);
+  min-width: 0;
+  justify-self: center;
 }
 
 .sign-in,
 .sign-up {
-  position: absolute;
-  bottom: 1rem;
+  position: relative;
   width: 100%;
   padding: 2rem 1rem;
   border-radius: 1rem;
   text-align: center;
   box-shadow: 0 8px 20px rgba(35, 0, 77, 0.2);
-  animation-duration: 0.4s;
-  animation-name: animate-login;
+  animation: animate-login 0.4s;
 }
 
 @keyframes animate-login {
@@ -1271,11 +1391,11 @@ body.login-open {
   }
 
   50% {
-    transform: scale(1.1, 1.1);
+    transform: scale(0.98);
   }
 
   100% {
-    transform: scale(1.1);
+    transform: scale(1);
   }
 }
 
@@ -1286,7 +1406,7 @@ body.login-open {
 
 .sign-in-up-box {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 0.5rem;
   padding: 1.125rem 1rem;
   background-color: var(--input-color-sign-in-up);
@@ -1300,6 +1420,8 @@ body.login-open {
 }
 
 .sign-in-up-input {
+  width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
   font-size: var(--normal-font-size);
@@ -1402,7 +1524,7 @@ body.login-open {
 .grid-item {
   flex: 1 1 calc(25% - 15px);
   /* Each field takes 25% of the available space, accounting for the gap */
-  min-width: 220px;
+  min-width: min(100%, 220px);
   /* Minimum field width */
 }
 
@@ -1420,6 +1542,8 @@ label {
 
 .buttons {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: space-between;
 }
 
@@ -1480,69 +1604,9 @@ label {
   display: none;
 }
 
-/*=============== BREAKPOINTS ===============*/
-/* For small devices */
-@media screen and (max-width: 345px) {
-  .hair-container {
-    grid-template-columns: max-content;
-    justify-content: center;
-  }
+/*=============== RESPONSIVE BREAKPOINTS ===============*/
 
-  .hair-card {
-    width: 310px;
-    height: 300px;
-  }
-
-  .scrollup {
-    right: 0.95rem;
-    bottom: 1.5%;
-  }
-
-  .services-card {
-    width: 75%;
-    height: 100%;
-  }
-
-  .features-content {
-    padding: 0;
-  }
-
-  .features-overlay:nth-child(1) {
-    width: 275px;
-    height: 300px;
-  }
-
-  .features-overlay:nth-child(2) {
-    width: 130px;
-  }
-
-  .contact-container,
-  .contact-social {
-    width: 300px;
-    align-items: center;
-  }
-
-  .contact-social {
-    column-gap: 0.68rem;
-  }
-
-  .contact-social-link {
-    text-align: center;
-    display: flex;
-    font-size: 0.28rem;
-  }
-
-  .home-info {
-    width: 225px;
-    padding: 1rem;
-  }
-
-  .features-img {
-    padding: 0;
-  }
-}
-
-/* For medium devices */
+/* Medium phones and small tablets */
 @media screen and (min-width: 568px) {
   .search {
     padding-top: 10rem;
@@ -1566,49 +1630,36 @@ label {
     padding: 3rem 2rem 2rem;
   }
 
-  .sign-in-up-forms {
-    width: 348px;
-    justify-self: center;
+  .services-card {
+    width: min(65%, 315px);
   }
 
   .hair-container {
-    grid-template-columns: repeat(2, max-content);
-    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 265px));
   }
 
   .hair-card {
-    width: 265px;
-    height: 315px;
+    aspect-ratio: 265 / 315;
   }
 
-  .features-overlay:nth-child(1) {
-    width: 500px;
-    height: auto;
+  .features-img {
+    width: min(100%, 532px);
   }
 
   .features-overlay:nth-child(2) {
-    width: 180px;
-  }
-
-  .subscribe-form {
-    width: 470px;
-    margin: 0 auto;
+    width: 38%;
   }
 
   .footer-content {
-    grid-template-columns: repeat(1, minmax(180px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 2.25rem;
-  }
-
-  .services-card,
-  .services-img {
-    width: 315px;
   }
 }
 
+/* Tablets and small landscape layouts */
 @media screen and (min-width: 768px) {
-  body {
-    margin: 0;
+  :root {
+    --page-gutter: 1.5rem;
   }
 
   .section {
@@ -1616,26 +1667,18 @@ label {
   }
 
   .home-container {
-    height: 100vh;
-  }
-
-  .home-data {
-    align-self: flex-end;
+    align-content: end;
+    padding-bottom: 3rem;
   }
 
   .home-social {
     flex-direction: row;
-    align-self: flex-end;
-    margin-bottom: 3rem;
+    flex-wrap: wrap;
     column-gap: 1.75rem;
   }
 
-  .home-info {
-    bottom: 3rem;
-  }
-
   .about-container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
   }
 
@@ -1648,28 +1691,17 @@ label {
     margin-bottom: var(--mb-1-5);
   }
 
-  .about-description {
-    margin-bottom: var(--mb-2);
-  }
-
-  .services-container {
-    width: 610px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   .services-container,
   .hair-container {
     padding-top: 2rem;
   }
 
-  .features-overlay:nth-child(1) {
-    width: 600px;
-    margin-right: 4rem;
+  .features-img {
+    width: min(100%, 664px);
   }
 
   .features-overlay:nth-child(2) {
-    width: 230px;
+    width: 38%;
   }
 
   .subscribe-bg {
@@ -1679,125 +1711,115 @@ label {
 
   .subscribe-container {
     background-color: var(--first-color);
-    padding: 3.5rem 0;
-  }
-
-  .subscribe-input {
-    padding: 0 0.5rem;
+    padding: 3.5rem var(--page-gutter);
   }
 
   .footer-content {
-    grid-template-columns: repeat(5, minmax(95px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 1.5rem;
   }
 
   .footer-rights {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 1.5rem;
   }
 }
 
-/* For large devices */
+/* Original desktop typography */
+@media screen and (min-width: 968px) {
+  :root {
+    --biggest-font-size: 4rem;
+    --h1-font-size: 2.25rem;
+    --h2-font-size: 1.75rem;
+    --h3-font-size: 1.25rem;
+    --normal-font-size: 1rem;
+    --small-font-size: 0.875rem;
+    --smaller-font-size: 0.838rem;
+  }
+}
+
+/* Desktops: match the navigation breakpoint used by JavaScript */
 @media screen and (min-width: 1024px) {
-  .container {
-    margin-left: auto;
-    margin-right: auto;
+  :root {
+    --header-height: 5.5rem;
+    --h2-font-size: 1.5rem;
   }
 
   .nav {
-    height: calc(var(--header-height) + 2rem);
-    column-gap: 3rem;
+    column-gap: clamp(1rem, 2vw, 2rem);
   }
 
-  .nav-close,
-  .nav-toggle {
-    display: none;
+  .container-logo {
+    flex: 0 0 auto;
+  }
+
+  .container-menu {
+    flex: 1 1 auto;
   }
 
   .nav-menu {
-    margin-left: auto;
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
   }
 
   .nav-list {
     flex-direction: row;
-    column-gap: 3rem;
-  }
-
-  .sign-in-up {
-    height: 100vh;
-    overflow: hidden;
-    margin: 1rem 0;
-    padding-top: 1.75rem;
-  }
-
-  .sign-in-up-content {
-    grid-template-columns: repeat(1, max-content);
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    column-gap: clamp(0.8rem, 2vw, 2rem);
   }
 
-  .sign-up {
-    height: 75vh;
+  .nav-link {
+    white-space: nowrap;
   }
 
-  .title-sign-in,
-  .title-sign-up {
-    font-size: var(--h2-font-size);
-    margin-bottom: 0.25rem;
-  }
-
-  .sign-in-up-forms {
-    width: 350px;
-    height: 250px;
-    margin-top: 15rem;
-  }
-
-  .sign-in-up-input {
-    font-size: var(--small-font-size);
+  .nav-toggle,
+  .nav-close {
+    display: none;
   }
 
   .home-info {
-    width: 328px;
-    grid-template-columns: 1fr 2fr;
-    column-gap: 2rem;
+    width: min(100%, 328px);
+    column-gap: 1.5rem;
   }
 
   .home-info-title {
     font-size: var(--normal-font-size);
   }
 
-  .home-info-img {
-    width: 240px;
+  .about-img-overlay:first-child {
+    flex-basis: 240px;
   }
 
-  .about-img-one {
-    width: 240px;
-  }
-
-  .about-img-two {
-    width: 290px;
-  }
-
-  .services-card {
-    width: 400px;
-    height: 420px;
-  }
-
-  .services-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+  .about-img-overlay:last-child {
+    flex-basis: 290px;
   }
 
   .services-container {
-    width: 700px;
+    width: min(calc(100% - 2 * var(--page-gutter)), 920px);
+  }
+
+  .services-card {
+    width: min(100%, 400px);
+    height: 420px;
+    aspect-ratio: auto;
   }
 
   .services-data {
     left: 1.5rem;
     bottom: 2rem;
+    right: 1.5rem;
   }
 
   .services-title {
@@ -1805,73 +1827,54 @@ label {
   }
 
   .features-content {
-    margin: var(--mb-1) 0;
+    margin-block: var(--mb-1);
     column-gap: 3.5rem;
   }
 
-  .features-overlay:nth-child(1) {
-    width: 800px;
-    margin-right: 7rem;
+  .features-img {
+    width: min(100%, 912px);
   }
 
   .features-overlay:nth-child(2) {
-    width: 300px;
+    width: 33%;
   }
 
   .hair-container {
+    grid-template-columns: repeat(3, minmax(0, 315px));
     gap: 1rem 1.5rem;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
   }
 
   .hair-card {
-    width: 315px;
-    height: 325px;
+    aspect-ratio: 315 / 325;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
+/* Wide desktops */
 @media screen and (min-width: 1150px) {
-  .container {
-    margin-inline: auto;
-  }
-
-  .nav-container,
   .nav-logo {
     font-size: var(--h2-font-size);
   }
 
-  .nav-container,
-  .nav-menu,
-  .nav-list,
-  .nav-item,
   .nav-link {
-    font-size: var(--h3-font-size);
-  }
-
-  .nav-container,
-  .nav-actions {
     font-size: var(--h3-font-size);
   }
 }
 
 @media screen and (min-width: 1200px) {
-  .container {
-    max-width: 1024px;
+  :root {
+    --content-width: 1024px;
   }
 
-  .container-logo .nav-logo {
+  .nav-logo {
     font-size: 1.45rem;
   }
 
   .nav-link {
     font-size: 1.15rem;
-  }
-
-  .nav-list,
-  .nav-link {
-    align-content: center;
-    align-items: center;
-    text-align: center;
   }
 
   .nav-theme,
@@ -1883,74 +1886,46 @@ label {
     max-width: 650px;
   }
 
-  .sign-in-up {
-    height: 75vh;
-    margin: 1rem 0;
-    padding-top: 2rem;
-  }
-
-  .sign-up {
-    height: 50vh;
-  }
-
-  .sign-in-up-forms {
-    width: 400px;
-    height: 375px;
-    margin-top: 2rem;
-  }
-
-  .sign-in-up-form-page {
-    height: 30vh;
-  }
-
-  .home-data {
-    padding-top: 10rem;
-  }
-
-  .container-icons {
-    padding-left: 2rem;
-  }
-
   .home-info {
-    width: 300px;
+    width: min(100%, 300px);
   }
 
   .home-data-title {
     font-size: 3rem;
   }
 
-  .about-img-one {
-    width: 220px;
+  .about-img-overlay:first-child {
+    flex-basis: 220px;
+  }
+
+  .about-img-overlay:last-child {
+    flex-basis: 260px;
   }
 
   .about-img-two {
-    width: 260px;
     height: 400px;
+    object-fit: cover;
   }
 
   .hair-container {
-    gap: 0.5rem 0.5rem;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
-  .hair-card,
-  .hair-img {
+  .hair-card {
+    aspect-ratio: auto;
     height: 275px;
-    width: auto;
   }
 
-  .features-overlay:nth-child(1) {
-    height: auto;
-    width: 685px;
+  .features-img {
+    width: min(100%, 797px);
   }
 
   .features-overlay:nth-child(2) {
-    width: 260px;
-    height: 400px;
+    width: 33%;
   }
 
   .footer-content {
-    grid-template-columns: repeat(5, minmax(180px, 1fr));
     row-gap: 2.5rem;
   }
 
@@ -1960,31 +1935,42 @@ label {
   }
 }
 
-@media screen and (min-width: 1300px) {
-  .sign-in-up {
-    height: 100vh;
-  }
+/* Extra-wide screens retain the same content width and component sizing. */
 
-  .sign-in-up-content {
-    height: 95vh;
-  }
-
-  .sign-up {
-    height: 70vh;
-  }
-
-  .sign-in-up-forms {
-    height: 75vh;
-  }
-}
-
+/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .login[open] {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .login[open],
+  .sign-in,
+  .sign-up {
     animation: none;
   }
 
+  .nav-menu,
   .login button,
-  .login-field {
+  .login-field,
+  .button,
+  .home-info-img,
+  .about-img-one,
+  .about-img-two,
+  .services-img,
+  .features-img-one,
+  .features-img-two,
+  .hair-img,
+  .scrollup {
     transition: none;
+  }
+
+  .home-info-img:hover,
+  .about-img-one:hover,
+  .about-img-two:hover,
+  .services-img:hover,
+  .features-img-one:hover,
+  .features-img-two:hover,
+  .hair-card:hover .hair-img {
+    transform: none;
   }
 }
