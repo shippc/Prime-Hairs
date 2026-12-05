@@ -123,38 +123,47 @@ document.addEventListener("DOMContentLoaded", () => {
 */
 
 /*==================== SWIPER SERVICES ====================*/
+
 document.addEventListener("DOMContentLoaded", () => {
-  if (
-    !document.querySelector(".services-container") ||
-    typeof Swiper !== "function"
-  )
-    return;
+  if (typeof Swiper !== "function") return;
+
+  if (!document.querySelector(".services-container")) return;
 
   new Swiper(".services-container", {
-    // Transition effect settings
+    // Coverflow effect
     effect: "coverflow",
     coverflowEffect: {
-      rotate: 0, // Slide rotation angle
-      stretch: 0, // Slide stretch (default: 0)
-      depth: 100, // Transition depth (default: 100)
-      modifier: 1, // Effect intensity modifier (default: 1)
+      rotate: 0,
+      stretch: 0,
+      depth: 100,
+      modifier: 1,
     },
 
-    // General Swiper settings
-    grabCursor: true, // Show a grab cursor over the carousel
-    centeredSlides: true, // Center the active slide
-    slidesPerView: "auto", // Determine visible slides from their widths
-    loop: true, // Enable continuous slide looping
-    spaceBetween: 32, // Space between slides
+    // General settings
+    grabCursor: true,
+    centeredSlides: true,
+    slidesPerView: "auto",
+    loop: true,
+    spaceBetween: 32,
+    speed: 800,
 
-    // Optional controls
+    // Automatic slide transition
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+
+    // Pagination
     pagination: {
-      el: ".swiper-pagination", // Pagination element, if present
-      clickable: true, // Enable clickable pagination
+      el: ".swiper-pagination",
+      clickable: true,
     },
+
+    // Navigation
     navigation: {
-      nextEl: ".swiper-button-next", // Next slide button
-      prevEl: ".swiper-button-prev", // Previous slide button
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
     },
   });
 });
