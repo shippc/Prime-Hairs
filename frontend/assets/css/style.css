@@ -128,86 +128,9 @@
 
 /*=============== 22. GENERAL FORMS ===============*/
 
-/*---------- Form layout ----------*/
-.form-container {
-  margin-top: var(--space-10);
-  padding: 0;
-}
+@import url("components/forms.css");
 
-.form-title {
-  text-align: center;
-  margin: 20px 0;
-}
-
-.form {
-  max-width: 1200px;
-  /* Increase the maximum form width */
-  margin: 0 auto;
-  padding: 20px;
-  border: var(--border-width) solid var(--border-color);
-  border-radius: 10px;
-}
-
-/*---------- Field groups ----------*/
-.form-section-title {
-  margin-top: 30px;
-  font-size: 1.2em;
-  font-weight: var(--font-bold);
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.grid-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  /* Spacing between fields */
-}
-
-.grid-item {
-  flex: 1 1 calc(25% - 15px);
-  /* Each field takes 25% of the available space, accounting for the gap */
-  min-width: min(100%, 220px);
-  /* Minimum field width */
-}
-
-/*---------- Form controls ----------*/
-.form-input {
-  width: 100%;
-  padding: 10px;
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-form-control);
-}
-
-/*---------- Form actions ----------*/
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-0-75);
-  justify-content: space-between;
-}
-
-.form-submit,
-.form-reset {
-  padding: 10px 20px;
-  border: none;
-  border-radius: var(--radius-form-control);
-  cursor: pointer;
-}
-
-.form-submit {
-  background-color: var(--success-color);
-  color: var(--white-color);
-}
-
-.form-reset {
-  background-color: var(--danger-color);
-  color: var(--white-color);
-}
-
-/*=============== 24. PRODUCTS & SHARED ADMINISTRATION ===============*/
+/*=============== 23. PRODUCTS & SHARED ADMINISTRATION ===============*/
 
 /*---------- Product administration page ----------*/
 :is(.products-page, .admin-page) {
