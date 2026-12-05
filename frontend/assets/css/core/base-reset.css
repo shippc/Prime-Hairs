@@ -1,0 +1,90 @@
+/*=============== 04. BASE & RESET ===============*/
+
+/*---------- Box model ----------*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/*---------- Reset ----------*/
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/*---------- Document ----------*/
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background-color: var(--body-color);
+  color: var(--text-color);
+}
+
+/*---------- Media ----------*/
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/*---------- Headings ----------*/
+
+h1,
+h2,
+h3 {
+  color: var(--title-color);
+  font-family: var(--title-font);
+  font-weight: var(--font-semi-bold);
+}
+
+/*---------- Lists ----------*/
+
+ul {
+  list-style: none;
+}
+
+/*---------- Links ----------*/
+
+a {
+  color: var(--white-color);
+  text-decoration: none;
+}
+
+/*---------- Form and font defaults ----------*/
+
+body,
+input,
+button {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  border: none;
+  outline: none;
+}
+
+/*---------- Keyboard accessibility ----------*/
+
+:is(a, button, input, textarea, select):focus-visible {
+  outline: var(--focus-width) solid var(--accent-text-color);
+  outline-offset: var(--space-0-25);
+}
+
+/*---------- Form element constraints ----------*/
+
+:where(input, textarea, button) {
+  max-width: 100%;
+}
+
+/*---------- Form labels ----------*/
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
