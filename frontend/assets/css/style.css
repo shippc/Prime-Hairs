@@ -68,33 +68,7 @@
 
 /*=============== 07. DISPLAY UTILITIES ===============*/
 
-/*=== Show Sign In ===*/
-.block {
-  display: block;
-}
-
-/*=== Hidden Sign In ===*/
-.none {
-  display: none;
-}
-
-/*---------- Skip navigation ----------*/
-
-.skip-link {
-  position: fixed;
-  top: var(--space-1);
-  left: var(--page-gutter);
-  padding: var(--space-0-75) var(--space-1);
-  background-color: var(--first-color);
-  color: var(--white-color);
-  font-weight: var(--font-semi-bold);
-  transform: translateY(calc(-100% - var(--space-2)));
-  z-index: var(--z-modal);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
+@import url("utilities/display.css");
 
 /*=============== 08. HEADER & NAVIGATION ===============*/
 
