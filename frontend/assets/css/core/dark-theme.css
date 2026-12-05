@@ -1,0 +1,24 @@
+/*=============== 03. DARK THEME ===============*/
+
+html.dark-theme {
+  /*---------- Color palette ----------*/
+
+  --first-color-second: hsl(230, 60%, 40%);
+  --title-color: hsl(230, 100%, 98%);
+  --text-color: hsl(230, 20%, 85%);
+  --text-color-light: hsl(230, 15%, 70%);
+  --body-color: hsl(233, 91%, 14%);
+  --container-color: hsl(233, 55%, 20%);
+  --border-color: hsl(230, 25%, 35%);
+  --input-color: hsl(233, 55%, 20%);
+  --input-color-sign-in-up: hsl(233, 55%, 20%);
+
+  /*---------- Scrollbar colors ----------*/
+
+  --scroll-bar-color: hsl(230, 12%, 48%);
+  --scroll-thumb-color: hsl(230, 12%, 36%);
+
+  /*---------- Semantic colors ----------*/
+
+  --accent-text-color: var(--first-color-lighter);
+}
