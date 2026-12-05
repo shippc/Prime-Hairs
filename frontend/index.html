@@ -10,6 +10,27 @@
     />
     <!-- SWIPER CSS -->
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+
+    <!--==================== THEME INITIALIZATION ====================-->
+
+    <script>
+      (() => {
+        try {
+          const savedTheme =
+            localStorage.getItem("prime-hairs-theme") ||
+            localStorage.getItem("selected-theme") ||
+            "light";
+
+          document.documentElement.classList.toggle(
+            "dark-theme",
+            savedTheme === "dark",
+          );
+        } catch (error) {
+          console.warn("Não foi possível recuperar o tema.", error);
+        }
+      })();
+    </script>
+    
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <title>Prime Hairs</title>
