@@ -88,44 +88,7 @@
 
 /*=============== 12. ABOUT ===============*/
 
-/*---------- Section content ----------*/
-.about-data {
-  text-align: center;
-}
-
-.about-container {
-  row-gap: var(--space-2-5);
-}
-
-.about-description {
-  margin-bottom: var(--mb-2);
-}
-
-/*---------- Image composition ----------*/
-.about-img {
-  display: flex;
-  column-gap: var(--space-1);
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-}
-
-.about-img-overlay {
-  flex: 0 1 200px;
-  min-width: 0;
-  overflow: var(--img-hidden);
-}
-
-.about-img-one,
-.about-img-two {
-  width: 100%;
-  transition: var(--img-transition);
-}
-
-.about-img-one:hover,
-.about-img-two:hover {
-  transform: var(--img-scale);
-}
+@import url("pages/about.css");
 
 /*=============== 13. SERVICES ===============*/
 
