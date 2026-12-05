@@ -31,7 +31,14 @@
   23. GENERAL FORMS
   24. PRODUCTS & SHARED ADMINISTRATION
   25. CUTS
-
+  26. HAIRCUT SCHEDULING
+  27. SERVICE SCHEDULING
+  28. CUSTOMER LOYALTY
+  29. CUSTOMER HISTORY (SALES & SERVICES)
+  30. CUSTOMER FEEDBACK
+  31. CASHBACK
+  32. LOYALTY DISCOUNTS (POINTS & CASHBACK)
+  33. RESERVED
   34. RESPONSIVE BREAKPOINTS
 ====================================================================*/
 
@@ -1759,11 +1766,15 @@ body.login-open {
 }
 
 /*---------- Authentication panels ----------*/
+
 .sign-in,
 .sign-up {
   position: relative;
   width: 100%;
   padding: var(--space-2) var(--space-1);
+  background-color: var(--container-color);
+  color: var(--text-color);
+  border: var(--border-width) solid var(--border-color);
   border-radius: var(--radius-md);
   text-align: center;
   box-shadow: var(--shadow-auth);
@@ -1892,22 +1903,6 @@ body.login-open {
   text-decoration: underline;
 }
 
-/*---------- Authentication panels ----------*/
-
-.sign-in,
-.sign-up {
-  position: relative;
-  width: 100%;
-  padding: var(--space-2) var(--space-1);
-  background-color: var(--container-color);
-  color: var(--text-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-md);
-  text-align: center;
-  box-shadow: var(--shadow-auth);
-  animation: animate-login var(--transition-normal);
-}
-
 /*---------- Authentication descriptions ----------*/
 
 .auth-description {
@@ -1930,29 +1925,6 @@ body.login-open {
 
 .auth-label + .sign-in-up-box {
   margin-top: 0;
-}
-
-/*---------- Authentication buttons ----------*/
-
-.sign-in-button {
-  width: 100%;
-  cursor: pointer;
-}
-
-.sign-in-now,
-.sign-up-now {
-  background-color: transparent;
-  color: var(--accent-text-color);
-}
-
-.sign-in-now:hover,
-.sign-up-now:hover {
-  text-decoration: underline;
-}
-
-.sign-in-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 /*---------- Authentication notice ----------*/
@@ -3161,7 +3133,104 @@ html.dark-theme .products-page .stock-workspace select {
   grid-column: 1 / -1;
 }
 
+/*=============== 26. HAIRCUT SCHEDULING ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Calendar and date navigation ----------*/
+
+/*---------- Haircut and professional selection ----------*/
+
+/*---------- Available time slots ----------*/
+
+/*---------- Booking summary and confirmation ----------*/
+
+/*---------- Appointment states ----------*/
+
+/*=============== 27. SERVICE SCHEDULING ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Calendar and date navigation ----------*/
+
+/*---------- Service and professional selection ----------*/
+
+/*---------- Available time slots ----------*/
+
+/*---------- Booking summary and confirmation ----------*/
+
+/*---------- Appointment states ----------*/
+
+/*=============== 28. CUSTOMER LOYALTY ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Customer overview and loyalty metrics ----------*/
+
+/*---------- Loyalty tiers and progress ----------*/
+
+/*---------- Points balance and rewards ----------*/
+
+/*---------- Loyalty activity and empty states ----------*/
+
+/*=============== 29. CUSTOMER HISTORY (SALES & SERVICES) ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Customer selection and filters ----------*/
+
+/*---------- Sales and service history ----------*/
+
+/*---------- Transaction details ----------*/
+
+/*---------- Pagination and empty states ----------*/
+
+/*=============== 30. CUSTOMER FEEDBACK ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Feedback overview and filters ----------*/
+
+/*---------- Rating and review cards ----------*/
+
+/*---------- Feedback details and responses ----------*/
+
+/*---------- Empty and loading states ----------*/
+
+/*=============== 31. CASHBACK ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Balance and summary cards ----------*/
+
+/*---------- Cashback transaction history ----------*/
+
+/*---------- Credit and redemption details ----------*/
+
+/*---------- Expiration and transaction states ----------*/
+
+/*=============== 32. LOYALTY DISCOUNTS (POINTS & CASHBACK) ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Available benefits and eligibility ----------*/
+
+/*---------- Points and cashback redemption ----------*/
+
+/*---------- Discount preview and totals ----------*/
+
+/*---------- Confirmation and feedback states ----------*/
+
+/*=============== 33. RESERVED ===============*/
+
+/* Reserved for future implementation. Reuse existing shared components. */
+
+/*---------- Future module ----------*/
+
 /*=============== 34. RESPONSIVE BREAKPOINTS ===============*/
+
+/* Keep all responsive overrides for modules 26-32 in the existing media queries.
+   Add module-specific rules only when the corresponding HTML is implemented. */
 
 /* Medium phones and small tablets */
 
@@ -3317,9 +3386,7 @@ html.dark-theme .products-page .stock-workspace select {
   .products-page .product-tabs {
     display: flex;
   }
-  :is(.products-page, .admin-page) .product-panel {
-    min-height: 22rem;
-  }
+
   .products-page .product-toolbar {
     flex-wrap: wrap;
     margin-bottom: var(--space-1);
@@ -3402,6 +3469,7 @@ html.dark-theme .products-page .stock-workspace select {
 
   /*---------- Product administration ----------*/
   :is(.products-page, .admin-page) .product-panel {
+    min-height: 22rem;
     padding: var(--space-1-5);
   }
 
