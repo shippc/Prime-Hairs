@@ -211,3 +211,16 @@ html.dark-theme :is(.products-page, .admin-page) {
   font-size: var(--small-font-size);
   line-height: 1.6;
 }
+
+/*---------- Compact administration layout ----------*/
+
+:is(.products-page, .admin-page) .product-breadcrumb,
+:is(.products-page, .admin-page) .product-heading-desktop {
+  display: none;
+}
+
+:is(.products-page, .admin-page) .product-mobile-brand {
+  color: var(--title-color);
+  font-weight: var(--font-semi-bold);
+  font-size: var(--small-font-size);
+}
