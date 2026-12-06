@@ -1,0 +1,235 @@
+/*=============== 24. CUTS ===============*/
+
+/*---------- Workspace ----------*/
+
+.cuts-page [hidden] {
+  display: none;
+}
+
+.cuts-page .cuts-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-0-5);
+  margin-bottom: var(--space-1);
+}
+
+.cuts-page .cuts-navigation .product-action {
+  flex-direction: column;
+  min-height: var(--space-4);
+  min-width: 0;
+  padding: var(--space-0-5);
+}
+
+.cuts-page .cuts-navigation .product-action i {
+  font-size: var(--icon-size-sm);
+}
+
+.cuts-page .cuts-navigation [aria-pressed="true"] {
+  background: var(--first-color);
+  border-color: var(--first-color);
+  color: var(--white-color);
+}
+
+.cuts-page .product-panel.cuts-panel {
+  min-height: 0;
+}
+
+.cuts-page .cuts-full {
+  grid-column: 1 / -1;
+}
+
+.cuts-page .product-grid.cuts-info-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cuts-page .cuts-footer {
+  justify-content: flex-end;
+}
+
+.cuts-page .cuts-feedback {
+  margin-block: var(--space-0-75);
+  overflow-wrap: anywhere;
+}
+
+.cuts-page .cuts-feedback:empty,
+.cuts-page .cuts-error:empty {
+  display: none;
+}
+
+/*---------- Image gallery ----------*/
+
+.cuts-page .cuts-gallery {
+  margin-top: var(--space-1-5);
+  padding-top: var(--space-1-5);
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.cuts-page .cuts-gallery-heading,
+.cuts-page .cuts-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-0-75);
+  margin-bottom: var(--space-1);
+}
+
+.cuts-page .cuts-gallery-heading h3 {
+  font-size: var(--h3-font-size);
+}
+
+.cuts-page .cuts-count {
+  color: var(--accent-text-color);
+  font-weight: var(--font-semi-bold);
+  white-space: nowrap;
+}
+
+.cuts-page .cuts-upload {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-0-5);
+  padding: var(--space-1);
+  border: var(--border-width) dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--body-color);
+  text-align: center;
+  min-width: 0;
+}
+
+.cuts-page .cuts-upload > i {
+  font-size: var(--big-font-size);
+  color: var(--accent-text-color);
+}
+
+.cuts-page .cuts-upload label {
+  color: var(--accent-text-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.cuts-page .cuts-upload .form-input {
+  max-width: 25rem;
+  font-size: var(--small-font-size);
+}
+
+.cuts-page .cuts-error {
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  margin-top: var(--space-0-75);
+}
+
+.cuts-page .cuts-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-0-75);
+  margin-top: var(--space-1);
+}
+
+.cuts-page .cuts-image-slot {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--body-color);
+}
+
+.cuts-page .cuts-image-slot.is-empty {
+  border-style: dashed;
+}
+
+.cuts-page .cuts-image-slot img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.cuts-page .cuts-empty-icon {
+  display: grid;
+  place-items: center;
+  font-size: var(--big-font-size);
+  color: var(--text-color);
+}
+
+.cuts-page .cuts-image-label {
+  background: var(--container-color);
+  color: var(--text-color);
+  font-size: var(--smaller-font-size);
+  padding: var(--space-0-5);
+  text-align: center;
+}
+
+.cuts-page .cuts-remove-image {
+  position: absolute;
+  top: var(--space-0-25);
+  right: var(--space-0-25);
+  display: grid;
+  place-items: center;
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  background: var(--container-color);
+  color: var(--title-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/*---------- Demonstration list ----------*/
+
+.cuts-page .cuts-search {
+  margin-bottom: var(--space-1);
+}
+
+.cuts-page .cuts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.cuts-page .cuts-card {
+  min-width: 0;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--container-color);
+}
+
+.cuts-page .cuts-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cuts-page .cuts-card-content {
+  padding: var(--space-1);
+  display: grid;
+  gap: var(--space-0-5);
+  overflow-wrap: anywhere;
+}
+
+.cuts-page .cuts-card-content h3 {
+  font-size: var(--h3-font-size);
+}
+
+.cuts-page .cuts-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-75);
+  font-size: var(--small-font-size);
+}
+
+.cuts-page .cuts-card-price {
+  color: var(--accent-text-color);
+  font-weight: var(--font-semi-bold);
+}
+
+.cuts-page .cuts-empty {
+  padding: var(--space-2);
+  text-align: center;
+  border: var(--border-width) dashed var(--border-color);
+  border-radius: var(--radius-md);
+  grid-column: 1 / -1;
+}
