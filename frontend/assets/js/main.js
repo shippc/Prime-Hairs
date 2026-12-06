@@ -18,23 +18,39 @@ import { initHaircutScheduling } from "./pages/haircut-scheduling.js";
 import { initProductAdministration } from "./pages/product-administration.js";
 import { initProfileCompletion } from "./pages/profile-completion.js";
 
+/*==================== APPLICATION MODULES ====================*/
+
+const modules = [
+  initNavigation,
+  initLoginModal,
+  initProfileCompletion,
+  initAdminSidebar,
+  initProductAdministration,
+  initSwiperServices,
+  initScrollUp,
+  initScrollActiveLink,
+  initTheme,
+  initAuthViews,
+  initProductStock,
+  initCutRegistration,
+  initHaircutScheduling,
+  initPreloader,
+];
+
 /*==================== APPLICATION INITIALIZATION ====================*/
 
 function initApplication() {
-  initNavigation();
-  initLoginModal();
-  initProfileCompletion();
-  initAdminSidebar();
-  initProductAdministration();
-  initSwiperServices();
-  initScrollUp();
-  initScrollActiveLink();
-  initTheme();
-  initAuthViews();
-  initProductStock();
-  initCutRegistration();
-  initHaircutScheduling();
-  initPreloader();
+  // Initialize each module independently.
+  modules.forEach((initialize) => {
+    try {
+      initialize();
+    } catch (error) {
+      console.error(
+        `[Prime Hairs] Failed to initialize ${initialize.name}:`,
+        error,
+      );
+    }
+  });
 }
 
 /*==================== DOM READY ====================*/
