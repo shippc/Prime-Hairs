@@ -56,14 +56,14 @@
 .home-data-subtitle {
   display: block;
   font-weight: var(--font-semi-bold);
-  margin-bottom: var(--mb-0-75);
+  margin-bottom: var(--space-0-75);
 }
 
 .home-data-title {
   font-size: clamp(1.75rem, 9vw, var(--biggest-font-size));
   font-weight: var(--font-medium);
   line-height: 1.15;
-  margin-bottom: var(--mb-2-5);
+  margin-bottom: var(--space-2-5);
   overflow-wrap: anywhere;
 }
 
@@ -112,7 +112,7 @@
   display: block;
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: var(--mb-0-75);
+  margin-bottom: var(--space-0-75);
   color: var(--white-color);
 }
 

@@ -23,7 +23,7 @@
 .features-number {
   font-size: var(--h2-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .features-description {

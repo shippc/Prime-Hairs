@@ -73,7 +73,7 @@
 .title-sign-up {
   color: var(--title-color);
   font-size: var(--h1-font-size);
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .sign-in-up-box {

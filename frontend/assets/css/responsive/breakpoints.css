@@ -171,7 +171,7 @@
   }
 
   .about-title {
-    margin-bottom: var(--mb-1-5);
+    margin-bottom: var(--space-1-5);
   }
 
   .about-container {
@@ -194,7 +194,7 @@
   /*---------- 15. FEATURES / EXPERIENCE ----------*/
 
   .features-content {
-    margin-block: var(--mb-1);
+    margin-block: var(--space-1);
     column-gap: var(--space-3-5);
   }
 
@@ -700,7 +700,7 @@
 
   .footer-social-link {
     font-size: 1.28rem;
-    margin-right: var(--mb-0-5);
+    margin-right: var(--space-0-5);
   }
 }
 

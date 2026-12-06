@@ -46,7 +46,7 @@
 
 .services-title {
   font-size: var(--h3-font-size);
-  margin-bottom: var(--mb-0-25);
+  margin-bottom: var(--space-0-25);
 }
 
 .services-description {

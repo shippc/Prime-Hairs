@@ -21,11 +21,11 @@
 }
 
 .footer-title {
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .footer-description {
-  margin-bottom: var(--mb-0-75);
+  margin-bottom: var(--space-0-75);
 }
 
 /*---------- Social links ----------*/
@@ -33,7 +33,7 @@
 .footer-social-link {
   font-size: 1.48rem;
   color: var(--title-color);
-  margin-right: var(--mb-0-75);
+  margin-right: var(--space-0-75);
 }
 
 .footer-social-link:hover {
@@ -44,11 +44,11 @@
 /*---------- Navigation links ----------*/
 
 .footer-subtitle {
-  margin-bottom: var(--mb-1);
+  margin-bottom: var(--space-1);
 }
 
 .footer-item {
-  margin-bottom: var(--mb-0-75);
+  margin-bottom: var(--space-0-75);
 }
 
 .footer-link {

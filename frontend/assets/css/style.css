@@ -1,9 +1,14 @@
 /*====================================================================
   PRIME HAIRS | MAIN STYLESHEET
-  Architecture: mobile-first, section-based, single stylesheet.
-  Maintenance: reuse semantic tokens and edit base styles in their numbered section.
-  Keep responsive overrides in Section 34, in ascending module order.
-  Preserve public selectors and their HTML/JavaScript contracts.
+
+  Architecture: modular CSS, mobile-first.
+  Entry point: style.css.
+
+  Maintenance:
+  - Reuse existing design tokens and shared components.
+  - Preserve module order and public selectors.
+  - Keep responsive overrides in Section 33.
+  - Preserve HTML and JavaScript contracts.
 
   TABLE OF CONTENTS
   01. GOOGLE FONTS
@@ -22,24 +27,23 @@
   14. HAIRS
   15. FEATURES / EXPERIENCE
   16. CONTACT
-  17. NEWSLETTER
-  18. FOOTER
-  19. SCROLL UP
-  20. SCROLLBAR
-  21. PRELOADER
-  22. SIGN IN & SIGN UP PAGE
-  23. GENERAL FORMS
-  24. PRODUCTS & SHARED ADMINISTRATION
-  25. CUTS
-  26. HAIRCUT SCHEDULING
-  27. SERVICE OPERATIONS
-  28. CUSTOMER LOYALTY
-  29. CUSTOMER HISTORY (SALES & SERVICES)
-  30. CUSTOMER FEEDBACK
-  31. CASHBACK
-  32. LOYALTY DISCOUNTS (POINTS & CASHBACK)
-  33. RESERVED
-  34. RESPONSIVE BREAKPOINTS
+  17. FOOTER
+  18. SCROLL UP
+  19. SCROLLBAR
+  20. PRELOADER
+  21. SIGN IN & SIGN UP PAGE
+  22. GENERAL FORMS
+  23. PRODUCTS & SHARED ADMINISTRATION
+  24. CUTS
+  25. HAIRCUT SCHEDULING
+  26. SERVICE OPERATIONS
+  27. CUSTOMER LOYALTY
+  28. CUSTOMER HISTORY (SALES & SERVICES)
+  29. CUSTOMER FEEDBACK
+  30. CASHBACK
+  31. LOYALTY DISCOUNTS (POINTS & CASHBACK)
+  32. RESERVED
+  33. RESPONSIVE BREAKPOINTS
 ====================================================================*/
 
 /*=============== 01. GOOGLE FONTS ===============*/

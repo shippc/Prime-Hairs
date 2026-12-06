@@ -79,7 +79,7 @@
   color: var(--title-color);
   font-size: var(--h1-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .login-description {
@@ -100,7 +100,7 @@
   color: var(--title-color);
   font-size: var(--small-font-size);
   font-weight: var(--font-semi-bold);
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .login-field {

@@ -46,7 +46,7 @@
 .hair-rating-icon,
 .hair-ratting-icon {
   font-size: 0.75rem;
-  margin-right: var(--mb-0-25);
+  margin-right: var(--space-0-25);
 }
 
 .hair-rating-number,
@@ -57,17 +57,17 @@
 .hair-subtitle,
 .hair-price {
   display: block;
-  margin-bottom: var(--mb-0-5);
+  margin-bottom: var(--space-0-5);
 }
 
 .hair-title {
   font-size: var(--h3-font-size);
-  margin-bottom: var(--mb-0-25);
+  margin-bottom: var(--space-0-25);
 }
 
 .hair-subtitle {
   font-size: var(--smaller-font-size);
-  margin-bottom: var(--mb-1-25);
+  margin-bottom: var(--space-1-25);
 }
 
 /*---------- Card action and image ----------*/

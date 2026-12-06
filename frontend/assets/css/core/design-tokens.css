@@ -80,17 +80,6 @@
   --space-5: 5rem;
   --space-10: 10rem;
 
-  /*---------- Legacy margin aliases ----------*/
-
-  --mb-0-25: var(--space-0-25);
-  --mb-0-5: var(--space-0-5);
-  --mb-0-75: var(--space-0-75);
-  --mb-1: var(--space-1);
-  --mb-1-25: var(--space-1-25);
-  --mb-1-5: var(--space-1-5);
-  --mb-2: var(--space-2);
-  --mb-2-5: var(--space-2-5);
-
   /*---------- Borders and radii ----------*/
 
   --border-width: 1px;
