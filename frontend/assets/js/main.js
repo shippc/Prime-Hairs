@@ -8,6 +8,7 @@ import { initScrollUp } from "./components/scroll-up.js";
 import { initScrollActiveLink } from "./components/scroll-active-link.js";
 import { initTheme } from "./components/theme.js";
 import { initAuthViews } from "./components/auth-views.js";
+import { initPreloader } from "./components/preloader.js";
 import { initProductStock } from "./pages/product-stock.js";
 import { initCutRegistration } from "./pages/cut-registration.js";
 import { initHaircutScheduling } from "./pages/haircut-scheduling.js";
@@ -111,48 +112,11 @@ document.addEventListener("DOMContentLoaded", initHaircutScheduling);
 
 /*==================== PRELOADER ====================*/
 
-const initializePreloader = () => {
-  const preloader = document.getElementById("preloader");
-  const heroImage = document.querySelector(".home-img");
-
-  // Hide the loading overlay.
-  const hidePreloader = () => {
-    document.documentElement.classList.remove("is-loading");
-  };
-
-  // Validate the loading overlay.
-  if (!preloader) {
-    hidePreloader();
-    return;
-  }
-
-  // Release the overlay when keyboard navigation begins.
-  document.addEventListener("focusin", hidePreloader, {
-    once: true,
-  });
-
-  // Hide immediately when the main image is already available.
-  if (!heroImage || heroImage.complete) {
-    hidePreloader();
-    return;
-  }
-
-  // Wait only for the main image instead of all page resources.
-  heroImage.addEventListener("load", hidePreloader, {
-    once: true,
-  });
-
-  // Release the overlay if the main image fails to load.
-  heroImage.addEventListener("error", hidePreloader, {
-    once: true,
-  });
-};
-
 // Initialize when the DOM is available.
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializePreloader, {
+  document.addEventListener("DOMContentLoaded", initPreloader, {
     once: true,
   });
 } else {
-  initializePreloader();
+  initPreloader();
 }
