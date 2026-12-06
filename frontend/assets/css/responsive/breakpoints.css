@@ -354,10 +354,6 @@
     padding: var(--space-0-5) var(--space-1);
   }
 
-  .cuts-page .product-panel.cuts-panel {
-    min-height: 0;
-  }
-
   /*---------- 25. HAIRCUT SCHEDULING ----------*/
 
   .scheduling-page .booking-navigation {
@@ -575,10 +571,6 @@
   }
 
   /*---------- 24. CUTS ----------*/
-
-  .cuts-page .product-grid.cuts-info-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .cuts-page .cuts-image-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
