@@ -43,13 +43,11 @@
   align-items: center;
 }
 
-.hair-rating-icon,
 .hair-rating-icon {
   font-size: 0.75rem;
   margin-right: var(--space-0-25);
 }
 
-.hair-rating-number,
 .hair-rating-number {
   font-size: var(--small-font-size);
 }
