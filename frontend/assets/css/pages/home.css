@@ -129,7 +129,7 @@
 
 .home-info-img {
   width: 100%;
-  transition: var(--img-transition);
+  transition: transform var(--img-transition) ease;
 }
 
 .home-info-img:hover {

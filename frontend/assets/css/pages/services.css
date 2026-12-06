@@ -61,7 +61,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: var(--img-transition);
+  transition: transform var(--img-transition) ease;
 }
 
 .services-img:hover {

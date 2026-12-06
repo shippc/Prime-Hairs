@@ -35,7 +35,7 @@
 .about-img-one,
 .about-img-two {
   width: 100%;
-  transition: var(--img-transition);
+  transition: transform var(--img-transition) ease;
 }
 
 /*---------- Image interaction ----------*/

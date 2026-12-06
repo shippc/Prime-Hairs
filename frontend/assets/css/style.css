@@ -1,16 +1,17 @@
 /*====================================================================
   PRIME HAIRS | MAIN STYLESHEET
 
-  Architecture: modular CSS, mobile-first.
-  Entry point: style.css.
+  Architecture: modular, mobile-first and component-based.
 
   Maintenance:
-  - Reuse existing design tokens and shared components.
-  - Preserve module order and public selectors.
+  - Reuse semantic design tokens.
+  - Keep styles within their respective modules.
+  - Preserve the stylesheet import order.
   - Keep responsive overrides in Section 33.
   - Preserve HTML and JavaScript contracts.
 
   TABLE OF CONTENTS
+
   01. GOOGLE FONTS
   02. DESIGN TOKENS
   03. DARK THEME
