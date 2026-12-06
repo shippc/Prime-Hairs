@@ -32,55 +32,9 @@ document.addEventListener("DOMContentLoaded", initAdminSidebar);
 
 document.addEventListener("DOMContentLoaded", initProductAdministration);
 
-/*==================== SEARCH TOGGLE ====================*/
-// Search is disabled until the search button is available.
-/*
-document.addEventListener("DOMContentLoaded", () => {
-  const search = document.getElementById("search");
-  const searchBtn = document.getElementById("search-btn");
-  const searchClose = document.getElementById("search-close");
-
-  if (!search || !searchBtn || !searchClose) return;
-
-  searchBtn.addEventListener("click", () => search.classList.add("show-search"));
-  searchClose.addEventListener("click", () => search.classList.remove("show-search"));
-});
-*/
-
 /*==================== SWIPER SERVICES ====================*/
 
 document.addEventListener("DOMContentLoaded", initSwiperServices);
-
-/*==================== EMAIL JS ====================*/
-/*document.addEventListener("DOMContentLoaded", () => {
-  const contactForm = document.getElementById("contact-form");
-  const contactMessage = document.getElementById("contact-message");
-
-  // Validate elements before registering the event listener
-  if (contactForm && contactMessage) {
-    const serviceID = "service_jovs1ae";
-    const templateID = "template_ngtimpg";
-    const userID = "dGNXLaxyY9AODOLkj";
-
-    const sendEmail = async (e) => {
-      e.preventDefault();
-      contactMessage.textContent = "Sending..."; // Display feedback while sending
-
-      try {
-        await emailjs.sendForm(serviceID, templateID, contactForm, userID);
-        contactMessage.textContent = "Message sent successfully";
-      } catch (error) {
-        console.error("EmailJS error:", error);
-        contactMessage.textContent = "Message not sent (service error)";
-      } finally {
-        setTimeout(() => (contactMessage.textContent = ""), 5000);
-        contactForm.reset();
-      }
-    };
-
-    contactForm.addEventListener("submit", sendEmail);
-  }
-});*/
 
 /*==================== SCROLL UP ====================*/
 
