@@ -21,16 +21,6 @@
   gap: var(--space-1-5);
 }
 
-.sign-in-up-img {
-  justify-self: center;
-}
-
-.sign-in-up-img img {
-  width: 310px;
-  margin-top: var(--space-1-5);
-  padding-top: 3.75rem;
-}
-
 .sign-in-up-forms {
   position: relative;
   width: min(100%, 400px);
@@ -120,16 +110,6 @@
 
 /*---------- Actions ----------*/
 
-.sign-in-forgot {
-  display: block;
-  width: fit-content;
-  margin-left: auto;
-  margin-top: var(--space-0-5);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
-  color: var(--accent-text-color);
-}
-
 .sign-in-button {
   display: block;
   width: 100%;
@@ -170,8 +150,7 @@
 }
 
 .sign-in-now:hover,
-.sign-up-now:hover,
-.sign-in-forgot:hover {
+.sign-up-now:hover {
   text-decoration: underline;
 }
 
