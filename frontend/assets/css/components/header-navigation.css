@@ -55,39 +55,36 @@
   transition: color var(--transition-normal);
 }
 
-/*---------- Login control ----------*/
+/*---------- Login and theme controls ----------*/
 
-.nav-login {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  padding: 0;
-  border: none;
-}
-
-.nav-login i {
-  line-height: 1;
-}
-
-.nav-login:focus-visible {
-  outline: var(--focus-width) solid var(--first-color);
-  outline-offset: 5px;
-}
-
-/*---------- Theme control ----------*/
-
+.nav-login,
 .nav-theme {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: transparent;
-  border: none;
   padding: 0;
+  border: none;
+}
+
+.nav-theme {
   font-size: var(--icon-size-sm);
   color: var(--title-color);
   cursor: pointer;
   transition: color var(--transition-normal);
+}
+
+.nav-login i,
+.nav-theme i {
+  line-height: 1;
+}
+
+/*---------- Control accessibility ----------*/
+
+.nav-login:focus-visible,
+.nav-theme:focus-visible {
+  outline: var(--focus-width) solid var(--first-color);
+  outline-offset: 5px;
 }
 
 /*---------- Navigation hover ----------*/
@@ -101,17 +98,6 @@
   .nav-theme
 ):hover {
   color: var(--first-color);
-}
-
-/*---------- Theme accessibility ----------*/
-
-.nav-theme:focus-visible {
-  outline: var(--focus-width) solid var(--first-color);
-  outline-offset: 5px;
-}
-
-.nav-theme i {
-  line-height: 1;
 }
 
 /*---------- Mobile menu layout ----------*/

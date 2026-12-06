@@ -24,10 +24,6 @@
   margin-bottom: var(--space-0-5);
 }
 
-.footer-description {
-  margin-bottom: var(--space-0-75);
-}
-
 /*---------- Social links ----------*/
 
 .footer-social-link {
@@ -36,28 +32,19 @@
   margin-right: var(--space-0-75);
 }
 
-.footer-social-link:hover {
-  color: var(--accent-text-color);
-  transition: var(--transition-slow);
-}
-
 /*---------- Navigation links ----------*/
 
 .footer-subtitle {
   margin-bottom: var(--space-1);
 }
 
-.footer-item {
-  margin-bottom: var(--space-0-75);
-}
-
 .footer-link {
   color: var(--text-color);
 }
 
-.footer-link:hover {
-  color: var(--accent-text-color);
-  transition: var(--transition-slow);
+.footer-description,
+.footer-item {
+  margin-bottom: var(--space-0-75);
 }
 
 /*---------- Copyright and legal links ----------*/
@@ -82,6 +69,10 @@
   justify-content: center;
 }
 
+/*---------- Link interaction ----------*/
+
+.footer-social-link:hover,
+.footer-link:hover,
 .footer-terms-link:hover {
   color: var(--accent-text-color);
   transition: var(--transition-slow);

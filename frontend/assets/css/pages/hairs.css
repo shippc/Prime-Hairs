@@ -57,6 +57,9 @@
 .hair-subtitle,
 .hair-price {
   display: block;
+}
+
+.hair-price {
   margin-bottom: var(--space-0-5);
 }
 

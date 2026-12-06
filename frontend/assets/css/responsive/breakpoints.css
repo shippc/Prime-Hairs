@@ -570,10 +570,6 @@
     display: none;
   }
 
-  :is(.products-page, .admin-page) .product-main {
-    margin-inline: auto;
-  }
-
   :is(.products-page, .admin-page) .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
