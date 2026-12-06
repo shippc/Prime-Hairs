@@ -36,6 +36,10 @@
   padding: var(--space-2-5) clamp(0.85rem, 5vw, var(--space-1-5)) var(--space-2);
 }
 
+.login-form[hidden] {
+  display: none;
+}
+
 .login-close {
   position: absolute;
   top: var(--space-1);

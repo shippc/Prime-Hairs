@@ -247,6 +247,68 @@
           <a href="register.html" id="login-signup">Cadastre-se</a>
         </div>
       </form>
+      <!-- Password Recovery Form -->
+      <form class="login-form" id="recovery-form" method="dialog" hidden>
+        <!-- Close Modal -->
+        <button
+          type="button"
+          class="login-close"
+          id="recovery-close"
+          aria-label="Fechar recuperação de senha"
+        >
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+
+        <!-- Header -->
+        <div class="login-header">
+          <div class="login-icon">
+            <i class="ri-lock-password-line" aria-hidden="true"></i>
+          </div>
+
+          <h2 class="login-title" id="recovery-title">Recuperar senha</h2>
+
+          <p class="login-description" id="recovery-description">
+            Informe o e-mail cadastrado em sua conta.
+          </p>
+        </div>
+
+        <!-- Fields -->
+        <div class="login-group">
+          <div>
+            <label for="recovery-email" class="login-label"> E-mail </label>
+
+            <div class="login-field">
+              <i class="ri-mail-line" aria-hidden="true"></i>
+
+              <input
+                type="email"
+                name="email"
+                id="recovery-email"
+                class="login-input"
+                placeholder="Digite seu e-mail"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="login-button">
+          Enviar link de recuperação
+        </button>
+
+        <!-- Feedback -->
+        <p class="login-message" id="recovery-message" role="status"></p>
+
+        <!-- Back to Login -->
+        <div class="login-signup">
+          <button type="button" id="recovery-back">
+            <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            Voltar para o login
+          </button>
+        </div>
+      </form>
     </dialog>
     <!-- MAIN -->
     <main class="main" id="main-content" tabindex="-1">
