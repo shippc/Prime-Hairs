@@ -131,56 +131,97 @@
       </div>
     </nav>
   </header>
-  
-  <!--==================== LOGIN ====================-->
-  <dialog class="login" id="login" aria-labelledby="login-title">
-    <form class="login-form" id="login-form" method="post">
-      <!-- Close Modal -->
-      <button type="button" class="login-close" id="login-close" aria-label="Fechar login" autofocus>
-        <i class="ri-close-line" aria-hidden="true"></i>
-      </button>
-      <!-- Header -->
-      <div class="login-header">
-        <div class="login-icon">
-          <i class="ri-user-line" aria-hidden="true"></i>
-        </div>
-        <h2 class="login-title" id="login-title">Bem-vindo!</h2>
-        <p class="login-description">Acesse sua conta Prime Hairs.</p>
+
+  <!--==================== LOGIN MODAL ====================-->
+
+<dialog
+  class="login"
+  id="login"
+  aria-labelledby="login-title"
+  aria-describedby="login-description"
+>
+  <form class="login-form" id="login-form" method="post">
+    <!-- Close Modal -->
+    <button
+      type="button"
+      class="login-close"
+      id="login-close"
+      aria-label="Fechar login"
+      autofocus
+    >
+      <i class="ri-close-line" aria-hidden="true"></i>
+    </button>
+
+    <!-- Header -->
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="ri-user-line" aria-hidden="true"></i>
       </div>
-      <!-- Fields -->
-      <div class="login-group">
-        <div>
-          <label for="email" class="login-label"> E-mail </label>
-          <div class="login-field">
-            <i class="ri-mail-line" aria-hidden="true"></i>
-            <input type="email" name="email" id="email" class="login-input" placeholder="Digite seu e-mail"
-              autocomplete="email" required />
-          </div>
-        </div>
-        <div>
-          <label for="password" class="login-label"> Senha </label>
-          <div class="login-field">
-            <i class="ri-lock-line" aria-hidden="true"></i>
-            <input type="password" name="password" id="password" class="login-input" placeholder="Digite sua senha"
-              autocomplete="current-password" required />
-          </div>
+
+      <h2 class="login-title" id="login-title">Bem-vindo!</h2>
+
+      <p class="login-description" id="login-description">
+        Acesse sua conta Prime Hairs.
+      </p>
+    </div>
+
+    <!-- Fields -->
+    <div class="login-group">
+      <div>
+        <label for="email" class="login-label">E-mail</label>
+
+        <div class="login-field">
+          <i class="ri-mail-line" aria-hidden="true"></i>
+
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="login-input"
+            placeholder="Digite seu e-mail"
+            autocomplete="username"
+            required
+          />
         </div>
       </div>
-      <!-- Password Recovery -->
-      <button type="button" class="login-forgot" id="login-forgot">
-        Esqueceu sua senha?
-      </button>
-      <!-- Sign In -->
-      <button type="submit" class="login-button">Entrar</button>
-      <!-- Feedback -->
-      <p class="login-message" id="login-message" role="status"></p>
-      <!-- Sign Up -->
-      <div class="login-signup">
-        <p>Ainda não possui conta?</p>
-        <a href="register.html" id="login-signup">Cadastre-se</a>
+
+      <div>
+        <label for="password" class="login-label">Senha</label>
+
+        <div class="login-field">
+          <i class="ri-lock-line" aria-hidden="true"></i>
+
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="login-input"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+          />
+        </div>
       </div>
-    </form>
-  </dialog>
+    </div>
+
+    <!-- Password Recovery -->
+    <button type="button" class="login-forgot" id="login-forgot">
+      Esqueceu sua senha?
+    </button>
+
+    <!-- Sign In -->
+    <button type="submit" class="login-button">Entrar</button>
+
+    <!-- Feedback -->
+    <p class="login-message" id="login-message" role="status"></p>
+
+    <!-- Sign Up -->
+    <div class="login-signup">
+      <p>Ainda não possui conta?</p>
+      <a href="register.html" id="login-signup">Cadastre-se</a>
+    </div>
+  </form>
+</dialog>
   <!-- MAIN -->
   <main class="main" id="main-content" tabindex="-1">
     <!-- HOME -->
