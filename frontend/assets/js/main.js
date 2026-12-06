@@ -4,6 +4,7 @@ import { initNavigation } from "./components/navigation.js";
 import { initLoginModal } from "./components/login-modal.js";
 import { initAdminSidebar } from "./components/admin-sidebar.js";
 import { initSwiperServices } from "./components/swiper-services.js";
+import { initScrollUp } from "./components/scroll-up.js";
 
 /*==================== APPLICATION INITIALIZATION ====================*/
 
@@ -424,25 +425,8 @@ document.addEventListener("DOMContentLoaded", initSwiperServices);
 });*/
 
 /*==================== SCROLL UP ====================*/
-const scrollUpButton = document.getElementById("scroll-up");
-const scrollThreshold = 200; // Scroll threshold for showing the button
 
-const handleScrollUp = () => {
-  if (!scrollUpButton) return;
-
-  // Check whether the scroll threshold has been reached
-  if (window.scrollY >= scrollThreshold) {
-    scrollUpButton.classList.add("show-scroll");
-  } else {
-    scrollUpButton.classList.remove("show-scroll");
-  }
-};
-
-// Register the scroll event listener
-window.addEventListener("scroll", handleScrollUp);
-
-// Set the initial button state
-handleScrollUp();
+initScrollUp();
 
 /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
 
