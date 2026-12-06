@@ -7,6 +7,7 @@ import { initSwiperServices } from "./components/swiper-services.js";
 import { initScrollUp } from "./components/scroll-up.js";
 import { initScrollActiveLink } from "./components/scroll-active-link.js";
 import { initTheme } from "./components/theme.js";
+import { initAuthViews } from "./components/auth-views.js";
 
 /*==================== APPLICATION INITIALIZATION ====================*/
 
@@ -438,33 +439,9 @@ document.addEventListener("DOMContentLoaded", initScrollActiveLink);
 
 document.addEventListener("DOMContentLoaded", initTheme);
 
-/*===== SIGN IN AND SIGN UP VIEWS ====*/
-document.addEventListener("DOMContentLoaded", () => {
-  const signUp = document.getElementById("sign-up");
-  const signIn = document.getElementById("sign-in");
-  const loginIn = document.getElementById("login-in");
-  const loginUp = document.getElementById("login-up");
+/*==================== SIGN IN AND SIGN UP VIEWS ====================*/
 
-  if (signUp && signIn && loginIn && loginUp) {
-    const toggleLoginView = (showSignUp) => {
-      // Remove and add classes based on the showSignUp flag
-      if (showSignUp) {
-        loginIn.classList.add("none");
-        loginIn.classList.remove("block");
-        loginUp.classList.add("block");
-        loginUp.classList.remove("none");
-      } else {
-        loginIn.classList.add("block");
-        loginIn.classList.remove("none");
-        loginUp.classList.add("none");
-        loginUp.classList.remove("block");
-      }
-    };
-
-    signUp.addEventListener("click", () => toggleLoginView(true));
-    signIn.addEventListener("click", () => toggleLoginView(false));
-  }
-});
+document.addEventListener("DOMContentLoaded", initAuthViews);
 
 /*==================== PRODUCT STOCK OPERATIONS ====================*/
 
