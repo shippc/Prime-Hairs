@@ -21,6 +21,8 @@
 }
 
 .features-number {
+  color: var(--title-color);
+  font-family: var(--title-font);
   font-size: var(--h2-font-size);
   font-weight: var(--font-semi-bold);
   margin-bottom: var(--space-0-5);
