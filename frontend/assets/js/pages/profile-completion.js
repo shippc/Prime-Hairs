@@ -24,10 +24,23 @@ export function initProfileCompletion() {
 
   const maskPhone = (value) => {
     const number = digits(value, 11);
+
     if (!number) return "";
-    if (number.length <= 2) return `(${number}`;
-    if (number.length <= 7) return `(${number.slice(0, 2)}) ${number.slice(2)}`;
-    return `(${number.slice(0, 2)}) ${number.slice(2, 7)}-${number.slice(7)}`;
+
+    if (number.length <= 2) {
+      return `(${number}`;
+    }
+
+    const areaCode = number.slice(0, 2);
+    const phoneNumber = number.slice(2);
+
+    if (phoneNumber.length <= 4) {
+      return `(${areaCode}) ${phoneNumber}`;
+    }
+
+    const splitIndex = phoneNumber.length === 9 ? 5 : 4;
+
+    return `(${areaCode}) ${phoneNumber.slice(0, splitIndex)}-${phoneNumber.slice(splitIndex)}`;
   };
 
   const maskCEP = (value) => digits(value, 8).replace(/^(\d{5})(\d)/, "$1-$2");
