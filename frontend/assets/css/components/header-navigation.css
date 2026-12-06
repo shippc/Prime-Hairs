@@ -45,7 +45,6 @@
   column-gap: clamp(var(--space-0-5), 3vw, var(--space-1));
 }
 
-.nav-search,
 .nav-login,
 .nav-toggle,
 .nav-close {
@@ -89,14 +88,7 @@
 
 /*---------- Navigation hover ----------*/
 
-:is(
-  .nav-logo,
-  .nav-search,
-  .nav-login,
-  .nav-toggle,
-  .nav-link,
-  .nav-theme
-):hover {
+:is(.nav-logo, .nav-login, .nav-toggle, .nav-link, .nav-theme):hover {
   color: var(--first-color);
 }
 

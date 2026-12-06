@@ -29,7 +29,6 @@
   /*---------- Semantic colors ----------*/
 
   --accent-text-color: var(--first-color);
-  --search-overlay-color: hsl(230, 75%, 32%);
   --modal-backdrop-color: hsla(230, 75%, 10%, 0.55);
   --success-color: #4caf50;
   --danger-color: #f44336;
@@ -98,7 +97,6 @@
 
   --shadow-header: 0 2px 16px hsla(230, 75%, 32%, 0.15);
   --shadow-menu: 0 8px 16px hsla(230, 75%, 32%, 0.15);
-  --shadow-search: 0 8px 32px hsla(230, 75%, 15%, 0.2);
   --shadow-modal: 0 16px 48px hsla(230, 75%, 15%, 0.25);
 
   --shadow-focus: 0 0 0 3px

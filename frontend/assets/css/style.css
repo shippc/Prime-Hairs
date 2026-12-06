@@ -20,7 +20,7 @@
   06. BUTTON COMPONENTS
   07. DISPLAY UTILITIES
   08. HEADER & NAVIGATION
-  09. SEARCH OVERLAY
+
   10. LOGIN MODAL
   11. HOME
   12. ABOUT
@@ -78,10 +78,6 @@
 /*=============== 08. HEADER & NAVIGATION ===============*/
 
 @import url("components/header-navigation.css");
-
-/*=============== 09. SEARCH OVERLAY ===============*/
-
-@import url("components/search-overlay.css");
 
 /*=============== 10. LOGIN MODAL ===============*/
 

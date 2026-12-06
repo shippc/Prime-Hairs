@@ -6,26 +6,6 @@
 /* Medium phones and small tablets */
 
 @media screen and (min-width: 568px) {
-  /*---------- 09. SEARCH OVERLAY ----------*/
-
-  .search {
-    padding-top: var(--space-10);
-  }
-
-  .search-close {
-    width: max-content;
-    top: var(--space-5);
-    left: 0;
-    right: 0;
-    margin-inline: auto;
-    font-size: 2rem;
-  }
-
-  .search-form {
-    max-width: 450px;
-    margin-inline: auto;
-  }
-
   /*---------- 10. LOGIN MODAL ----------*/
 
   .login-form {
@@ -625,12 +605,6 @@
 
   .nav-link {
     font-size: 1.15rem;
-  }
-
-  /*---------- 09. SEARCH OVERLAY ----------*/
-
-  .search-form {
-    max-width: 650px;
   }
 
   /*---------- 11. HOME ----------*/
