@@ -1,9 +1,8 @@
 /*=============== 23. PRODUCTS & SHARED ADMINISTRATION ===============*/
 
-/*---------- Product workspace ----------*/
+/*---------- Product toolbar ----------*/
 
-.products-page .product-toolbar,
-:is(.products-page, .admin-page) .product-footer-actions {
+.products-page .product-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-0-5);
@@ -15,169 +14,13 @@
   margin-bottom: var(--space-0-75);
 }
 
-:is(.products-page, .admin-page) .product-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-0-5);
-  min-height: var(--space-2-5);
-  padding: var(--space-0-5) var(--space-1);
-  background: var(--container-color);
-  color: var(--title-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-sm);
-  font-size: var(--small-font-size);
-  font-weight: var(--font-semi-bold);
-  cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-:is(.products-page, .admin-page) .product-action:hover:not(:disabled) {
-  border-color: var(--accent-text-color);
-}
-
-:is(.products-page, .admin-page) .product-primary {
-  background: var(--first-color);
-  border-color: var(--first-color);
-  color: var(--white-color);
-}
-
-:is(.products-page, .admin-page) .product-primary:hover:not(:disabled) {
-  background: var(--first-color-second);
-  border-color: var(--first-color-second);
-}
-
-:is(.products-page, .admin-page) .product-action:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-:is(.products-page, .admin-page) .product-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-0-5);
-  margin-bottom: var(--space-0-75);
-  padding: var(--space-0-5) var(--space-0-75);
-  background: var(--container-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-sm);
-}
-
-:is(.products-page, .admin-page) .product-notice i {
-  color: var(--accent-text-color);
-}
-
-/*---------- Product form panels ----------*/
-
-:is(.products-page, .admin-page) .product-form {
-  display: grid;
-  gap: 0;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  background: var(--container-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-md);
-}
-
-:is(.products-page, .admin-page) .product-fields {
-  display: grid;
-  min-width: 0;
-  gap: 0;
-  border: 0;
-  padding: 0;
-}
-
-:is(.products-page, .admin-page) .product-panel {
-  min-width: 0;
-  padding: var(--space-1);
-  min-height: 0;
-}
-
-:is(.products-page, .admin-page) .product-section-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-0-75);
-  padding-bottom: var(--space-1);
-  margin-bottom: var(--space-1);
-  border-bottom: var(--border-width) solid var(--border-color);
-}
-
-:is(.products-page, .admin-page) .product-section-heading > i {
-  font-size: var(--icon-size-md);
-  color: var(--accent-text-color);
-}
-
-:is(.products-page, .admin-page) .product-section-heading h2 {
-  font-size: var(--h3-font-size);
-  margin-bottom: var(--space-0-25);
-}
-
-:is(.products-page, .admin-page) .product-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1);
-}
-
-:is(.products-page, .admin-page) .product-field {
-  min-width: 0;
-}
-
-:is(.products-page, .admin-page) .product-field label {
-  color: var(--title-color);
-  font-weight: var(--font-medium);
-  font-size: var(--small-font-size);
-  margin-bottom: var(--space-0-5);
-}
-
-:is(.products-page, .admin-page) .form-input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  min-height: var(--space-3);
-  padding: var(--space-0-75);
-  background: var(--body-color);
-  color: var(--title-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-sm);
-  font-family: var(--body-font);
-  font-size: var(--input-font-size);
-}
-
-:is(.products-page, .admin-page) .form-input::placeholder {
-  color: var(--text-color);
-  opacity: 1;
-}
-
-:is(.products-page, .admin-page) .form-input:focus-visible {
-  outline-offset: 2px;
-  outline-color: var(--accent-text-color);
-  border-color: var(--accent-text-color);
-}
-
-:is(.products-page, .admin-page) .form-input:disabled {
-  opacity: 0.65;
-}
+/*---------- Product form controls ----------*/
 
 .products-page textarea.form-input {
   resize: vertical;
 }
 
-:is(.products-page, .admin-page) .form-input::file-selector-button {
-  background: var(--container-color);
-  color: var(--title-color);
-  border: var(--border-width) solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: var(--space-0-25) var(--space-0-5);
-  margin-inline-end: var(--space-0-5);
-  font: inherit;
-  cursor: pointer;
-}
+/*---------- Product image preview ----------*/
 
 .products-page .product-image-preview {
   margin-bottom: var(--space-0-75);
@@ -193,30 +36,13 @@
   object-fit: contain;
 }
 
-:is(.products-page, .admin-page) .product-hint {
-  display: block;
-  margin-top: var(--space-0-25);
-}
-
-/*---------- Product form navigation ----------*/
-
-:is(.products-page, .admin-page) .product-footer-actions {
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-1);
-  border-top: var(--border-width) solid var(--border-color);
-}
+/*---------- Product step actions ----------*/
 
 .products-page .product-step-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-0-5);
   margin-inline-start: auto;
-}
-
-:is(.products-page, .admin-page) .product-form > .product-hint,
-:is(.products-page, .admin-page) .product-form > .product-message {
-  padding: var(--space-0-75) var(--space-1);
 }
 
 /*---------- Product tabs ----------*/
