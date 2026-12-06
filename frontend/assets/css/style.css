@@ -136,9 +136,12 @@
 
 /*=============== 23. PRODUCTS & SHARED ADMINISTRATION ===============*/
 
+@import url("layouts/admin-layout.css");
 @import url("pages/products-administration.css");
 
 /*=============== 24. CUTS ===============*/
+
+@import url("pages/cuts.css");
 
 @import url("pages/cuts.css");
 
