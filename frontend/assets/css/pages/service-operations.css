@@ -1,0 +1,49 @@
+/*=============== 26. SERVICE OPERATIONS ===============*/
+
+/*---------- Detail heading ----------*/
+
+.scheduling-page .booking-detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-0-5);
+  justify-content: space-between;
+}
+
+/*---------- Service operation details ----------*/
+
+.scheduling-page #operations-detail {
+  margin-top: var(--space-1);
+  scroll-margin-top: var(--header-height);
+}
+
+.scheduling-page #operations-body {
+  padding: 0;
+}
+
+/*---------- Attendance confirmation ----------*/
+
+.scheduling-page .booking-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  color: var(--title-color);
+}
+
+.scheduling-page .booking-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--first-color);
+}
+
+/*---------- Additional products ----------*/
+
+.scheduling-page .booking-product-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-0-5);
+  padding-block: var(--space-0-5);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
