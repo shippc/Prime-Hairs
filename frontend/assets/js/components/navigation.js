@@ -1,4 +1,4 @@
-/*==================== NAVIGATION ====================*/
+/*==================== MENU TOGGLE ====================*/
 
 export function initNavigation() {
   const navMenu = document.getElementById("nav-menu");
