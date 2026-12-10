@@ -2,7 +2,7 @@
   "name": "prime-hairs-backend",
   "version": "0.1.0",
   "description": "REST API for the Prime Hairs application.",
-  "author": "Wilith Agency",
+  "author": "Wilhan Mac'Arthur",
   "license": "UNLICENSED",
   "private": true,
   "type": "module",
