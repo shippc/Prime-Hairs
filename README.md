@@ -1,4 +1,3 @@
-
 # Prime Hairs
 
 ![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
@@ -64,11 +63,19 @@ escalabilidade e facilidade de manutenção.
 
 ```text
 prime-hairs/
+├── frontend/
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── js/
+│   │   ├── images/
+│   │   └── fonts/
+│   └── index.html
+│
 ├── backend/
 │   ├── .gitignore
 │   ├── package.json
 │   └── package-lock.json
-├── frontend/
+│
 └── README.md
 ```
 
@@ -96,17 +103,17 @@ para gerenciamento do repositório.
 As mensagens de commit são escritas em inglês, seguindo
 o padrão Conventional Commits.
 
-| Prefixo | Finalidade |
-| --- | --- |
-| feat | Novas funcionalidades |
-| fix | Correções |
-| refactor | Refatoração de código |
-| style | Alterações de formatação |
-| docs | Documentação |
-| chore | Configurações e manutenção |
-| test | Testes |
-| perf | Melhorias de desempenho |
-| build | Dependências e build |
+| Prefixo  | Finalidade                 |
+| -------- | -------------------------- |
+| feat     | Novas funcionalidades      |
+| fix      | Correções                  |
+| refactor | Refatoração de código      |
+| style    | Alterações de formatação   |
+| docs     | Documentação               |
+| chore    | Configurações e manutenção |
+| test     | Testes                     |
+| perf     | Melhorias de desempenho    |
+| build    | Dependências e build       |
 
 ## Status do desenvolvimento
 
