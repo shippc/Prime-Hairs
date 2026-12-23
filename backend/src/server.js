@@ -1,6 +1,6 @@
 import app from "./app.js";
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 const APP_NAME = "Prime Hairs API";
 
 app.listen(PORT, (error) => {
