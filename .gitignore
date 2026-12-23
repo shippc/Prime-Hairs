@@ -6,6 +6,10 @@ node_modules/
 .env.*
 !.env.example
 
+# Database credentials
+*.pem
+*.key
+
 # Log files
 *.log
 logs/
